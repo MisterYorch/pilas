@@ -106,9 +106,8 @@ test('valida una pregunta vacía y deja elegir una sugerencia con teclado', asyn
   await entrada.press('Enter');
   await expect(dialogo.getByRole('alert')).toContainText('Escribe una pregunta o elige una sugerencia');
   await expect(entrada).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
+  // Entre las sugerencias y la pregunta están los dos enlaces de créditos de los iconos.
+  for (let i = 0; i < 5; i += 1) await page.keyboard.press('Shift+Tab');
   await expect(dialogo.getByRole('button', { name: 'Qué miro esta noche' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(entrada).toBeFocused();

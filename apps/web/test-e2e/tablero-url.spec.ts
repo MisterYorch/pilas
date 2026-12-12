@@ -143,6 +143,8 @@ test('dentro de Línea, otra noche o quitar las empresas de la Noche cambian el 
 });
 
 test('«Esta noche» fija su rango en la URL y el enlace a la ficha lleva su noche', async ({ page }) => {
+  // Reloj fijo en la noche del fixture: sin él, «Esta noche» depende del día en que corre la prueba.
+  await page.clock.setFixedTime(new Date('2026-12-10T23:00:00-05:00'));
   await montarApi(page);
   await page.goto('/trabajos?seccion=todos');
   const fila = page.getByRole('link', { name: /^IOT-S-0001\b/ });

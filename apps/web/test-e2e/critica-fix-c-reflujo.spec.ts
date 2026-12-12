@@ -88,11 +88,12 @@ for (const { ancho, alto } of tamanos) {
 
         await titulo.scrollIntoViewIfNeeded();
         await expect(titulo).toBeInViewport({ ratio: 0.99 });
-        await page.keyboard.press('Shift+Tab');
+        // Entre las sugerencias y la pregunta están los dos enlaces de créditos de los iconos.
+        for (let i = 0; i < 3; i += 1) await page.keyboard.press('Shift+Tab');
         const sugerencia = guia.locator('.asistente-sugerencias button:focus');
         await expect(sugerencia).toBeFocused();
         await expect(sugerencia).toBeInViewport({ ratio: 0.99 });
-        await page.keyboard.press('Tab');
+        for (let i = 0; i < 3; i += 1) await page.keyboard.press('Tab');
         await expect(pregunta).toBeFocused();
         await expect(pregunta).toBeInViewport({ ratio: 0.99 });
         await page.keyboard.press('Tab');

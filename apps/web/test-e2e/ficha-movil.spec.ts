@@ -481,7 +481,10 @@ for (const caso of [
       const trabajos = await filas.evaluateAll((enlaces) => enlaces.map((enlace) => enlace.getAttribute('href')!));
       const trabajo = trabajos.find((enlace) => enlace.split('?')[0] !== '/trabajo/' + trabajoDelAviso);
       expect(trabajo).toBeTruthy();
+      // El aviso solo emerge si llega en una consulta posterior a la primera; se espera esa primera respuesta.
+      const primeraConsulta = page.waitForResponse((respuesta) => respuesta.url().includes('/api/v2/avisos?'));
       await page.goto(`${montaje.origen}${trabajo}`);
+      await primeraConsulta;
       await esperarBandeja(page);
       publicarCritico = true;
       await page.evaluate(() => window.dispatchEvent(new Event('online')));
