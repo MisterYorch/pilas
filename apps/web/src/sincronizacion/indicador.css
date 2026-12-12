@@ -1,0 +1,130 @@
+/* Indicador de sincronización v4 (TMP-72): botón de icono de 36 px con estados y popover con la cola. */
+.estado-sincronizacion { position: relative; display: inline-flex; }
+
+.estado-sincronizacion__boton.ui-boton-icono { border-radius: var(--radio-pildora); }
+
+.estado-sincronizacion__boton[data-estado="al-dia"] { color: var(--color-activo-icono); }
+.estado-sincronizacion__boton[data-estado="sincronizando"] { color: var(--color-tinta); }
+.estado-sincronizacion__boton[data-estado="pendientes"] { color: var(--color-tinta); }
+.estado-sincronizacion__boton[data-estado="consultando"] { color: var(--color-tinta-tenue); }
+
+.estado-sincronizacion__boton[data-estado="sin-senal"] {
+  border-color: var(--color-conflicto-borde);
+  background: var(--color-conflicto-fondo);
+  color: var(--color-conflicto);
+}
+
+.estado-sincronizacion__boton[data-estado="error"] {
+  border-color: var(--color-bloqueado-borde);
+  background: var(--color-bloqueado-fondo);
+  color: var(--color-bloqueado);
+}
+
+.estado-sincronizacion__boton[data-estado="sin-senal"] .ui-insignia { background: var(--color-conflicto); color: var(--color-conflicto-fondo); }
+.estado-sincronizacion__boton[data-estado="error"] .ui-insignia { background: var(--color-bloqueado); color: var(--color-bloqueado-fondo); }
+
+@container (width >= 75rem) {
+  .barra-controles .estado-sincronizacion__boton {
+    display: inline-flex;
+    gap: var(--espacio-1);
+    inline-size: auto;
+    min-inline-size: var(--boton-icono);
+    padding-inline: var(--espacio-2);
+  }
+
+  .barra-controles .estado-sincronizacion__boton::after {
+    content: attr(title);
+    font-weight: var(--peso-medio);
+    max-inline-size: 12ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .barra-controles .estado-sincronizacion__boton svg { flex: none; }
+}
+
+.senal { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.senal-punto { fill: currentColor; stroke: none; }
+.senal-barra { transition: opacity var(--mov-rapido); }
+.senal[data-estado="consultando"] .senal-barra { opacity: 0.35; }
+.senal[data-estado="sin-senal"] .senal-barra { opacity: 0.45; }
+.senal-tachado { stroke-width: 2; }
+
+/* Sincronizando: barras 1 → 2 → 3 que se llenan en bucle (1,2 s por vuelta) y se vacían juntas. */
+.senal[data-estado="sincronizando"] .senal-barra { opacity: 0.22; animation: senal-llenar var(--mov-senal) infinite; }
+.senal[data-estado="sincronizando"] .senal-barra--2 { animation-name: senal-llenar-2; }
+.senal[data-estado="sincronizando"] .senal-barra--3 { animation-name: senal-llenar-3; }
+
+@keyframes senal-llenar { 0%, 8% { opacity: 0.22; } 12%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
+@keyframes senal-llenar-2 { 0%, 36% { opacity: 0.22; } 42%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
+@keyframes senal-llenar-3 { 0%, 64% { opacity: 0.22; } 70%, 88% { opacity: 1; } 100% { opacity: 0.22; } }
+
+/* Al día: el visto se dibuja en ~400 ms con la curva maestra y queda quieto. */
+.senal--visto .senal-visto { stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.senal--visto .senal-visto[data-dibujar] { animation: senal-dibujar var(--mov-visto) both; }
+@keyframes senal-dibujar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .senal[data-estado="sincronizando"] .senal-barra { animation: none; opacity: 1; }
+  .senal--visto .senal-visto[data-dibujar] { animation-name: senal-aparecer; }
+}
+
+@keyframes senal-aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* Popover: titular, aviso, cola con hora y estado, y reintento. */
+.estado-sincronizacion__titular {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-alta);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1.3 var(--fuente-texto);
+}
+
+.estado-sincronizacion__titular[data-estado="al-dia"] { background: var(--color-aprobado-fondo); color: var(--color-aprobado); }
+.estado-sincronizacion__titular[data-estado="sin-senal"] { background: var(--color-conflicto-fondo); color: var(--color-conflicto); }
+.estado-sincronizacion__titular[data-estado="error"] { background: var(--color-bloqueado-fondo); color: var(--color-bloqueado); }
+
+.estado-sincronizacion__aviso,
+.estado-sincronizacion__vacia { margin: 0; color: var(--color-tinta-suave); font-size: var(--texto-etiqueta); }
+
+.estado-sincronizacion__cola {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+}
+
+.estado-sincronizacion__cola li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "hora tipo" "hora estado";
+  column-gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  font-size: var(--texto-etiqueta);
+}
+
+.estado-sincronizacion__cola li + li { border-block-start: 1px solid var(--color-linea-suave); }
+.estado-sincronizacion__cola time { grid-area: hora; padding-block-start: 1px; color: var(--color-tinta); }
+.estado-sincronizacion__tipo { grid-area: tipo; font-weight: var(--peso-fuerte); overflow-wrap: anywhere; }
+.estado-sincronizacion__fila-estado { grid-area: estado; color: var(--color-tinta-suave); }
+.estado-sincronizacion__cola li[data-estado="revision"] .estado-sincronizacion__fila-estado { color: var(--color-bloqueado); font-weight: var(--peso-fuerte); }
+
+.estado-sincronizacion__reintento { justify-self: start; }
+
+[data-modo="tunel"] .ui-boton.estado-sincronizacion__reintento { --alto: var(--objetivo-min); }
+
+.estado-sincronizacion__muestra {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.estado-sincronizacion__muestra .ui-boton-icono { cursor: default; }

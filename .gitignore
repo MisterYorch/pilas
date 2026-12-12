@@ -1,0 +1,41 @@
+# Dependencias, builds y resultados locales
+node_modules/
+/dist/
+/build/
+/.next/
+/coverage/
+/playwright-report/
+test-results/
+/apps/web/dist/
+
+# Entorno local
+.env*
+!.env.example
+
+# Índice local de CocoIndex Code
+/.cocoindex_code/
+
+# DATOS DEL METRO: NUNCA SE SUBEN (subirlos descalifica al equipo).
+# Si la carpeta real tiene otro nombre, añádela aquí ANTES de copiar los datos.
+/data/
+/datos/
+/datos-metro/
+/datos_metro/
+/metro-data/
+/metro_data/
+/metro/
+*.parquet
+/INFORMATION_ABOUIT_HACKATHON/
+*.zip
+*.rar
+*.7z
+*.csv
+*.xlsx
+*.xls
+
+# Herramientas de los agentes del equipo: viven en cada máquina, no en el repositorio del producto.
+/.agents/
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md

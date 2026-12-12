@@ -1,0 +1,532 @@
+.cumplimiento {
+  --objetivo-min: var(--objetivo-toque);
+  overflow-wrap: anywhere;
+}
+
+.cumplimiento h1 {
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+.cumplimiento .ui-boton {
+  --alto: var(--objetivo-toque);
+}
+
+.cumplimiento-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--espacio-3) var(--espacio-6);
+  margin-block-end: var(--espacio-5);
+}
+
+.cumplimiento-exportar {
+  display: grid;
+  justify-items: end;
+  gap: var(--espacio-1);
+}
+
+.cumplimiento-titulo {
+  flex: 1 1 24rem;
+  min-inline-size: 0;
+}
+
+.cumplimiento-titulo h2 {
+  margin-block-start: var(--espacio-2);
+  max-inline-size: 40ch;
+  font-size: var(--texto-titulo);
+}
+
+.cumplimiento-exportar p,
+.cumplimiento-meta,
+.cumplimiento-contador,
+.cumplimiento-detalles span {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.cumplimiento-periodo,
+.cumplimiento-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--espacio-3);
+}
+
+.cumplimiento-etiqueta {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--espacio-1);
+  color: var(--color-tinta);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.cumplimiento-control,
+.cumplimiento-opcion {
+  min-block-size: var(--objetivo-toque);
+  padding: var(--espacio-1) var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-weight: var(--peso-medio);
+}
+
+.cumplimiento-control {
+  max-inline-size: 100%;
+}
+
+/* v4: los campos (fechas y selector) comunican su límite con el borde, frontera ≥ 3:1 (TMP-72, P1-4) */
+.cumplimiento-select { border-color: var(--color-linea-control); }
+
+[role="combobox"].cumplimiento-control {
+  cursor: pointer;
+}
+
+[role="combobox"].cumplimiento-control:hover {
+  background: var(--color-superficie-alta);
+}
+
+.cumplimiento-filtros {
+  margin-block: var(--espacio-4) var(--espacio-5);
+}
+
+.cumplimiento-filtros > div {
+  flex: 1 1 13rem;
+  max-inline-size: 23rem;
+  min-inline-size: 0;
+}
+
+.cumplimiento-contador {
+  align-self: end;
+  padding-block: var(--espacio-2);
+}
+
+.cumplimiento-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  inline-size: 100%;
+  margin-block-start: var(--espacio-1);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.cumplimiento-select::after,
+.cumplimiento-grupo-abrir::after {
+  content: '';
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.cumplimiento-grupo-abrir[aria-expanded="true"]::after {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.cumplimiento-opciones {
+  max-inline-size: min(23rem, calc(100vw - 2rem));
+  max-block-size: min(20rem, 60dvh);
+  overflow: auto;
+  padding: var(--espacio-1);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--sombra-flotante);
+  overflow-wrap: anywhere;
+}
+
+.cumplimiento-opcion {
+  display: flex;
+  align-items: center;
+  border-color: transparent;
+  cursor: pointer;
+}
+
+.cumplimiento-opcion[aria-selected="true"] {
+  font-weight: var(--peso-fuerte);
+}
+
+.cumplimiento-opcion[data-highlighted] {
+  border-color: var(--color-foco);
+  background: var(--color-superficie-alta);
+}
+
+.cumplimiento-estado {
+  max-inline-size: var(--medida-lectura);
+  margin: 0;
+}
+
+.cumplimiento-estado:not(:empty) {
+  margin-block-start: var(--espacio-3);
+}
+
+.cumplimiento-estado[data-error] {
+  color: var(--color-bloqueado);
+}
+
+/* v4 (TMP-104, P1-3): el resumen ya no es una losa gris; cada pregunta es una tarjeta blanca de radio 20 sobre el
+ * crema, sin borde ni sombra, como las tarjetas del tablero. */
+/* PULIDO-PANTALLAS (TMP-166): las dos tarjetas miden lo mismo y la corta reparte su aire entre sus bloques; antes
+ * quedaba un hueco de 90 a 117 px bajo «¿Cuántas no conformidades siguen abiertas?». */
+.cumplimiento-resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--espacio-4);
+  margin-block: var(--espacio-5) var(--espacio-6);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cumplimiento-resumen > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+.cumplimiento-resumen h2 {
+  font-size: var(--texto-titulo);
+}
+
+.cumplimiento-cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: var(--espacio-2);
+  padding-block-start: var(--espacio-3);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.cumplimiento-cifra-trabajos .ui-boton {
+  justify-content: space-between;
+  text-align: start;
+  text-wrap: wrap;
+}
+
+.cumplimiento-cifra-trabajos .cumplimiento-cifra-principal {
+  font-size: var(--texto-encabezado);
+  font-variant-numeric: tabular-nums;
+}
+
+.cumplimiento-chevron {
+  flex: 0 0 auto;
+}
+
+[aria-expanded="true"] > .cumplimiento-chevron {
+  rotate: 180deg;
+}
+
+.cumplimiento-cifra-trabajos [data-slot="collapsible-panel"] > p {
+  margin-block: var(--espacio-2) 0;
+}
+
+.cumplimiento-resultado {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+}
+
+.cumplimiento-resultado p {
+  margin: 0;
+}
+
+/* Cifra grande en Geist Mono 2rem/1 y el texto a su lado, como las cifras de /sistema (P1-3.4). */
+.cumplimiento-cifra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-2);
+  font-size: var(--texto-cuerpo);
+}
+
+.cumplimiento-cifra strong {
+  font-size: var(--texto-titulo);
+  line-height: var(--interlinea-titulo);
+}
+
+.cumplimiento-cifra .cumplimiento-indicador {
+  font: var(--peso-medio) 2rem/1 var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.cumplimiento-regla {
+  display: grid;
+  gap: var(--espacio-2);
+  align-content: start;
+  max-inline-size: var(--medida-lectura);
+}
+
+.cumplimiento-regla p {
+  margin: 0;
+}
+
+/* La región viva vacía no debe sumar el hueco de la rejilla cuando no hay filtro. */
+.cumplimiento-aviso:empty {
+  display: none;
+}
+
+.cumplimiento data,
+.cumplimiento-meta code,
+.cumplimiento-detalles code,
+.cumplimiento-operacion {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.cumplimiento-listado h2 {
+  margin-block-end: var(--espacio-3);
+  font-size: var(--texto-titulo);
+}
+
+.cumplimiento-grupo {
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+.cumplimiento-grupo + .cumplimiento-grupo {
+  margin-block-start: var(--espacio-2);
+}
+
+.cumplimiento-grupo-abrir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  inline-size: 100%;
+  min-block-size: var(--objetivo-min);
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 0;
+  border-radius: var(--radio-popover);
+  background: transparent;
+  color: var(--color-tinta);
+  font: inherit;
+  font-size: var(--texto-cuerpo);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--mov-rapido);
+}
+
+@media (hover: hover) {
+  .cumplimiento-grupo-abrir:hover {
+    background: var(--color-superficie-alta);
+  }
+}
+
+.cumplimiento-grupo-abrir[aria-expanded="true"] {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cumplimiento-grupo-cifra {
+  flex: 0 1 11rem;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.cumplimiento-grupo-cifra strong {
+  font-size: var(--texto-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.cumplimiento-grupo-cifra span,
+.cumplimiento-sistema {
+  display: block;
+  margin-block-start: var(--espacio-1);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-normal);
+}
+
+.cumplimiento-panel-contenido {
+  padding: var(--espacio-2) var(--espacio-5) var(--espacio-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cumplimiento-panel {
+    height: var(--collapsible-panel-height);
+    overflow: clip;
+    transition: height var(--mov-rapido), opacity var(--mov-rapido);
+  }
+
+  .cumplimiento-panel:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.cumplimiento-panel h4,
+.cumplimiento-panel p {
+  margin: 0 0 var(--espacio-2);
+}
+
+.cumplimiento-conciliar {
+  max-inline-size: var(--medida-lectura);
+  margin-block-end: var(--espacio-4);
+}
+
+.cumplimiento-operacion {
+  font-size: var(--texto-encabezado);
+  font-weight: var(--peso-fuerte);
+}
+
+.cumplimiento-tabla {
+  inline-size: min(100%, 38rem);
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.cumplimiento-tabla th:first-child { overflow-wrap: normal; }
+
+.cumplimiento-tabla caption {
+  margin-block-end: var(--espacio-2);
+  font-weight: var(--peso-fuerte);
+  text-align: start;
+}
+
+.cumplimiento-tabla th,
+.cumplimiento-tabla td {
+  padding: var(--espacio-2);
+  border-block-end: 1px solid var(--color-linea-suave);
+  font-size: var(--texto-etiqueta);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cumplimiento-tabla thead {
+  background: var(--color-superficie-alta);
+}
+
+.cumplimiento-tabla tbody th {
+  text-transform: capitalize;
+}
+
+.cumplimiento-detalles {
+  display: grid;
+  gap: var(--espacio-2);
+  margin-block: var(--espacio-3) 0;
+  padding-inline-start: var(--espacio-4);
+}
+
+.cumplimiento-detalles span {
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .cumplimiento-cabecera,
+  .cumplimiento-resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cumplimiento-exportar {
+    justify-items: start;
+  }
+
+  .cumplimiento-periodo > .cumplimiento-campo {
+    flex: 1 1 9rem;
+  }
+
+  .cumplimiento-filtros > div {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+
+  .cumplimiento-contador {
+    padding-block: 0;
+  }
+
+  .cumplimiento-resumen > section,
+  .cumplimiento-panel-contenido {
+    padding-inline: var(--espacio-4);
+  }
+
+  .cumplimiento-resumen > section {
+    padding-block: var(--espacio-4);
+  }
+
+  .cumplimiento-grupo-abrir {
+    padding-inline: var(--espacio-4);
+  }
+
+  .cumplimiento-resumen {
+    margin-block-end: var(--espacio-4);
+  }
+
+  .cumplimiento-grupo-cifra {
+    flex-basis: auto;
+  }
+
+  .cumplimiento-tabla th,
+  .cumplimiento-tabla td {
+    padding-inline: var(--espacio-1);
+  }
+}
+
+@media (width < 22rem) {
+  .cumplimiento .cumplimiento-periodo > .cumplimiento-campo {
+    flex-basis: 100%;
+  }
+
+  .cumplimiento-grupo-abrir {
+    flex-wrap: wrap;
+  }
+}
+
+.cumplimiento-campo {
+  min-inline-size: min(100%, 9rem);
+}
+
+.cumplimiento .cumplimiento-fecha {
+  --alto-campo-fecha-hora: var(--objetivo-toque);
+  margin-block-start: var(--espacio-1);
+}
+
+.cumplimiento-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-4);
+  margin-block-start: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+}
+
+.cumplimiento-aviso .cumplimiento-estado,
+.cumplimiento-aviso p {
+  margin: 0;
+}
+
+.cumplimiento-estado time {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* PULIDO-PANTALLAS (TMP-166): en tableta y escritorio cada grupo va en una fila de 44 px (antes, dos líneas de 59 en
+ * claro y 64 en Túnel): empresa y sistema a la izquierda, porcentaje y cuenta a la derecha. */
+@media (min-width: 721px) {
+  .cumplimiento-grupo-abrir { padding-block: var(--espacio-1); }
+  .cumplimiento-grupo-abrir > span:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--espacio-3); }
+  .cumplimiento-grupo-abrir .cumplimiento-sistema { display: inline; margin-block-start: 0; }
+  .cumplimiento-grupo-cifra { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; column-gap: var(--espacio-3); }
+  .cumplimiento-grupo-cifra span { display: inline; margin-block-start: 0; }
+}

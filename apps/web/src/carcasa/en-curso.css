@@ -1,0 +1,123 @@
+.en-curso-cabecera { display: contents; }
+
+.en-curso {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-block-size: max(var(--objetivo-min), var(--objetivo-toque));
+  padding-inline: var(--espacio-3);
+  border-radius: var(--radio-pildora);
+  color: var(--color-activo-texto);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / var(--interlinea-etiqueta) var(--fuente-texto);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.en-curso::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--espacio-1) 0;
+  border: 1px solid var(--color-activo-borde);
+  border-radius: inherit;
+  background: var(--color-activo-fondo);
+}
+
+.en-curso-sin-red {
+  color: var(--color-tinta-suave);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+}
+
+.en-curso-ver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  margin-inline-start: auto;
+}
+
+.en-curso-en-flujo:not(:empty) {
+  inline-size: min(var(--dock-ancho-max), calc(100% - 2 * var(--dock-separacion)));
+  margin-inline: auto;
+  margin-block-end: var(--espacio-5);
+}
+
+@media (hover: hover) {
+  .en-curso:hover::before { border-color: var(--color-acento-borde); }
+}
+
+@media (width > 720px) {
+  .carcasa:has(.en-curso) .contenido { padding-block-end: var(--espacio-5); }
+  .en-curso-cabecera .en-curso { gap: var(--espacio-1); }
+  .en-curso-cabecera .en-curso-rotulo { flex: none; white-space: nowrap; }
+  .en-curso-cabecera .pilas-rieles--compactos { display: none; }
+}
+
+@media (width >= 1000px) {
+  @container (width >= 56rem) {
+    .en-curso-cabecera .en-curso { padding-inline: var(--espacio-2); }
+    .en-curso-cabecera .pilas-rieles--compactos { display: inline-block; }
+    .barra-controles:has(.en-curso-cabecera .en-curso) { gap: var(--espacio-1); }
+  }
+
+  /* En Túnel, la mascota conserva el acceso en el tramo estrecho. El enlace lleva el nombre entero. */
+  @container (56rem <= width < 80rem) {
+    [data-modo="tunel"] .en-curso-cabecera .en-curso-rotulo { display: none; }
+    .en-curso-cabecera .pilas-rieles--compactos { inline-size: var(--boton-icono); }
+  }
+}
+
+@media (max-width: 720px) {
+  .carcasa:has(.navegacion[data-fija] .en-curso) .contenido { padding-block-end: var(--dock-reserva); }
+  .carcasa:has(.en-curso-en-flujo:not(:empty)) { padding-block-end: var(--dock-reserva); }
+  .carcasa:has(.en-curso-en-flujo:not(:empty)) .contenido { padding-block-end: var(--espacio-5); }
+
+  .navegacion.ui-barra-inferior[data-fija] {
+    container: dock / inline-size;
+  }
+
+  .navegacion.ui-barra-inferior[data-fija]:has(.en-curso) { border-radius: var(--radio-xl); }
+  .navegacion .en-curso { justify-content: space-between; }
+
+  /* La ficha se encarga de su acción. Si resulta demasiado alta, recupera su lugar en el encabezado. */
+  html:has(.fm-barra[data-en-flujo]) .fm-ficha .fm-barra[data-en-flujo] {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    padding: 0;
+    margin: var(--espacio-1) 0 0;
+    max-inline-size: none;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html:has(.fm-barra[data-en-flujo]) .fm-ficha.fm-ficha[data-con-barra] { padding-block-end: var(--espacio-5); }
+  html:has(.fm-ficha[data-con-barra] .fm-barra[data-en-flujo]) {
+    scroll-padding-block-end: var(--dock-reserva);
+  }
+}
+
+@container dock (max-width: 17em) {
+  /* Los rótulos siguen dando nombre a los destinos cuando el texto ampliado no cabe en una fila. */
+  .navegacion.ui-barra-inferior[data-fija] .navegacion-lista {
+    flex-wrap: nowrap;
+  }
+
+  .navegacion.ui-barra-inferior[data-fija] .navegacion-enlace {
+    padding-inline: var(--espacio-1);
+  }
+
+  .navegacion.ui-barra-inferior[data-fija] .navegacion-icono { display: block; }
+
+  .navegacion.ui-barra-inferior[data-fija] .navegacion-enlace > .navegacion-texto {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

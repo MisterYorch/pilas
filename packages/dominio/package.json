@@ -1,0 +1,24 @@
+{
+  "name": "@compufest/dominio",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./importacion": "./src/importacion/index.ts",
+    "./importacion/protocolo": "./src/importacion/protocolo.ts",
+    "./importacion/lector": "./src/importacion/libro.ts"
+  },
+  "scripts": {
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "jszip": "3.10.2",
+    "saxes": "6.0.0",
+    "yauzl": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/yauzl": "2.10.3"
+  }
+}

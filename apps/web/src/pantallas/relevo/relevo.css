@@ -1,0 +1,172 @@
+/* Relevo QR (TMP-128): emisor en el teléfono y receptor en la laptop. Piel v4: tarjetas suaves, pastillas, sin rayas. */
+.relevo {
+  display: grid;
+  gap: var(--espacio-4);
+  min-inline-size: 0;
+}
+.relevo :is(h1, h2, h3, p, ul, dl, dd, figure) { margin: 0; }
+.relevo h2 { font-size: var(--texto-encabezado); }
+.relevo h3 { font-size: var(--texto-titulo); }
+.relevo p { max-inline-size: var(--medida-lectura); }
+.relevo :is(a, textarea, select):focus-visible, .relevo :is(h2):focus {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: var(--espacio-1);
+}
+
+.relevo-encabezado { display: grid; gap: var(--espacio-2); justify-items: start; }
+.relevo-suave { color: var(--color-tinta-suave); }
+/* Enlaces con objetivo táctil de 44 px y de campo (56) en Túnel. */
+.relevo-cambio a, .relevo-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--objetivo-toque);
+  color: var(--color-tinta);
+  font-weight: var(--peso-medio);
+}
+[data-modo="tunel"] .relevo :is(.relevo-cambio, .relevo-enlaces) a { min-block-size: var(--objetivo-min); }
+
+/* Bloques sobre la primitiva Tarjeta (radio xl, superficie y filo suave); aquí solo el ritmo interno. */
+.relevo .relevo-bloque {
+  display: grid;
+  gap: var(--espacio-3);
+  min-inline-size: 0;
+}
+
+.relevo-estado, .relevo-aviso {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+}
+.relevo-aviso {
+  background: var(--color-pendiente-fondo);
+  color: var(--color-tinta);
+  border: 1px solid var(--color-pendiente-borde);
+}
+
+.relevo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+  align-items: center;
+}
+/* Objetivos de campo: 48 px (≥ 44 táctil) y 56 px en Túnel. */
+.relevo .relevo-boton-campo { --alto: max(var(--boton-alto-lg), var(--objetivo-toque)); }
+[data-modo="tunel"] .relevo .relevo-boton-campo { --alto: var(--objetivo-min); }
+
+.relevo-lista {
+  display: grid;
+  gap: var(--espacio-2);
+  padding: 0;
+  list-style: none;
+}
+.relevo-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-hundida);
+  overflow-wrap: anywhere;
+}
+.relevo-lista-trabajo {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-dato);
+  font-weight: var(--peso-medio);
+}
+.relevo-lista li > .relevo-suave { flex-basis: 100%; }
+
+/* El QR es siempre oscuro sobre blanco, también con el tema oscuro: un QR invertido no lo leen muchos lectores.
+ * Valores fijos de la piel clara (--color-superficie y --color-tinta), a propósito. */
+.relevo-cuadro {
+  display: grid;
+  gap: var(--espacio-2);
+  justify-items: center;
+}
+.relevo-qr {
+  --relevo-qr-claro: #ffffff;
+  --relevo-qr-oscuro: #1f211f;
+  inline-size: min(100%, 18rem);
+  aspect-ratio: 1;
+  border-radius: var(--radio-md);
+}
+.relevo-qr-fondo { fill: var(--relevo-qr-claro); }
+.relevo-qr-modulos { fill: var(--relevo-qr-oscuro); }
+.relevo-cuadro figcaption {
+  display: grid;
+  gap: var(--espacio-1);
+  justify-items: center;
+  inline-size: min(100%, 18rem);
+}
+.relevo-contador {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-dato);
+  font-variant-numeric: tabular-nums;
+}
+.relevo-vuelta {
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie-hundida);
+  overflow: hidden;
+}
+.relevo-vuelta-relleno {
+  display: block;
+  block-size: 100%;
+  background: var(--color-activo-icono);
+  border-radius: inherit;
+}
+
+.relevo-sin-camara {
+  display: grid;
+  gap: var(--espacio-2);
+  justify-items: start;
+  padding-block-start: var(--espacio-3);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.relevo-campo { display: grid; gap: var(--espacio-1); inline-size: 100%; }
+.relevo-campo :is(textarea, select) {
+  inline-size: 100%;
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-linea-control);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-dato);
+  overflow-wrap: anywhere;
+}
+
+.relevo-campo textarea { min-block-size: 6rem; }
+.relevo-campo select { min-block-size: max(var(--objetivo-toque), var(--objetivo-min)); }
+
+.relevo-video {
+  inline-size: min(100%, 32rem);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-hundida);
+  object-fit: cover;
+}
+.relevo-progreso { display: grid; gap: var(--espacio-1); }
+.relevo-progreso p { font-variant-numeric: tabular-nums; }
+.relevo-progreso progress { inline-size: min(100%, 32rem); block-size: 8px; accent-color: var(--color-activo-icono); }
+
+.relevo-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3) var(--espacio-5);
+}
+.relevo-datos div { display: grid; gap: var(--espacio-1); }
+.relevo-datos dt { color: var(--color-tinta-suave); font-size: var(--texto-etiqueta); }
+.relevo-dato { font-family: var(--fuente-dato); font-variant-numeric: tabular-nums; }
+.relevo-motivo { color: var(--color-tinta-suave); font-size: var(--texto-etiqueta); }
+
+.relevo-enlaces { display: grid; gap: var(--espacio-2); padding: 0; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .relevo-vuelta-relleno { transition: none; }
+}
+
+.relevo-velocidad .ui-segmentado .ui-segmento {
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+}

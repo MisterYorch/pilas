@@ -1,0 +1,314 @@
+[
+  {
+    "id": "zona",
+    "nombre": "Zona",
+    "origen": "core/line/map-travel/location-pin-3.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "interestacion",
+    "nombre": "Interestación",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  },
+  {
+    "id": "pozo",
+    "nombre": "Pozo",
+    "origen": "core/line/map-travel/ladder.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "tren",
+    "nombre": "Tren",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  },
+  {
+    "id": "energia",
+    "nombre": "Energía",
+    "origen": "core/line/images-photography/flash-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "corte-traccion",
+    "nombre": "Corte de tracción",
+    "origen": "core/line/images-photography/flash-off.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "senal",
+    "nombre": "Señal",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  },
+  {
+    "id": "bomba",
+    "nombre": "Bomba",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  },
+  {
+    "id": "ventilacion",
+    "nombre": "Ventilación",
+    "origen": "core/line/interface-essential/wind-flow-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "pci",
+    "nombre": "PCI (extintor)",
+    "origen": "core/line/map-travel/fire-extinguisher-sign.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "puerta-emergencia",
+    "nombre": "Puerta de emergencia",
+    "origen": "core/line/map-travel/emergency-exit.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "conflicto",
+    "nombre": "Conflicto",
+    "origen": "core/line/interface-essential/warning-triangle.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": true
+  },
+  {
+    "id": "hallazgo",
+    "nombre": "Hallazgo",
+    "origen": "core/line/interface-essential/search-visual.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "critico",
+    "nombre": "Crítico",
+    "origen": "core/line/interface-essential/warning-octagon.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "evidencia",
+    "nombre": "Evidencia (foto)",
+    "origen": "core/line/images-photography/camera-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "qr",
+    "nombre": "QR",
+    "origen": "core/line/money-shopping/qr-code.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "sin-red",
+    "nombre": "Sin red",
+    "origen": "core/line/computer-devices/wifi-disabled.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "en-cola",
+    "nombre": "En cola",
+    "origen": "core/line/mail/inbox-tray-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "sincronizado",
+    "nombre": "Sincronizado",
+    "origen": "core/line/programming/cloud-check.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "entregar",
+    "nombre": "Entregar",
+    "origen": "core/line/interface-essential/upload-box-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "recibir",
+    "nombre": "Recibir",
+    "origen": "core/line/interface-essential/download-box-1.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "verificar",
+    "nombre": "Verificar",
+    "origen": "core/line/interface-essential/shield-check.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "aprobar",
+    "nombre": "Aprobar",
+    "origen": "core/line/interface-essential/user-check-validate.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "bloqueado",
+    "nombre": "Bloqueado",
+    "origen": "core/line/interface-essential/warning-octagon.svg",
+    "licencia": "CC BY 4.0 (adaptación)",
+    "cambios": "exclamación sustituida por una barra",
+    "estado": true
+  },
+  {
+    "id": "exportar",
+    "nombre": "Exportar",
+    "origen": "core/line/interface-essential/download-file.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "excel",
+    "nombre": "Excel",
+    "origen": "core/line/interface-essential/new-file.svg",
+    "licencia": "CC BY 4.0 (adaptación)",
+    "cambios": "rejilla de tabla añadida",
+    "estado": false
+  },
+  {
+    "id": "filtro",
+    "nombre": "Filtro",
+    "origen": "core/line/interface-essential/filter-2.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "rol",
+    "nombre": "Rol",
+    "origen": "core/line/interface-essential/user-identifier-card.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "aprobado",
+    "nombre": "Aprobado",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": true
+  },
+  {
+    "id": "pendiente",
+    "nombre": "Pendiente",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": true
+  },
+  {
+    "id": "sincronizando",
+    "nombre": "Sincronizando",
+    "origen": "core/line/programming/cloud-refresh.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "traspaso",
+    "nombre": "Traspaso",
+    "origen": "core/line/money-shopping/business-handshake.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "editar",
+    "nombre": "Editar",
+    "origen": "core/line/interface-essential/pencil.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "telefono",
+    "nombre": "Guardado en el teléfono",
+    "origen": "core/line/phone/phone-mobile-phone.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "hora",
+    "nombre": "Hora",
+    "origen": "core/line/interface-essential/circle-clock.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "checklist",
+    "nombre": "Checklist",
+    "origen": "core/line/work-education/task-list.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "herramienta",
+    "nombre": "Mantenimiento",
+    "origen": "core/line/interface-essential/wrench.svg",
+    "licencia": "CC BY 4.0",
+    "cambios": "trazo a currentColor; sin ids, grupos ni atributos de trazo por forma",
+    "estado": false
+  },
+  {
+    "id": "atras",
+    "nombre": "Atrás",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  },
+  {
+    "id": "siguiente",
+    "nombre": "Siguiente",
+    "origen": "propio",
+    "licencia": "propio",
+    "cambios": "",
+    "estado": false
+  }
+]

@@ -1,0 +1,1343 @@
+/*
+ * Tablero de trabajos (ADR 0011, TMP-82). Piel v4 «Pilas suave»: crema, superficies blancas, estados pastel,
+ * radios generosos, sin rayas de color ni subrayados. Túnel: oscuro suave con estados translúcidos.
+ * Se construye sobre los tokens v4 de docs/diseno/tokens.css (V4-SISTEMA, TMP-72), que también cambian en Túnel;
+ * el puente provisional de colores se retiró al integrar v4 (INTEG-V4-TABLERO).
+ */
+
+.tb,
+.tb-ficha,
+.tb-menu {
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+}
+
+/* ---------- Estructura ---------- */
+
+.tb {
+  display: grid;
+  /* ESPEC-TABLERO §1: barra lateral de 244 px. Plegada (P1-1) o en hoja, el panel ocupa todo el ancho. */
+  grid-template-columns: 15.25rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  /* r3 P1-1: tope propio del tablero. Va en la variable que leen las reglas de ancho de la carcasa (.pantalla y
+     .transicion-pantalla > .pantalla, 76rem en style.css), así gana a las dos sin subir la especificidad; con 76rem, a
+     1280 y barras clásicas, se recortaban 9 px de la tercera columna. */
+  --carcasa-ancho: 1400px;
+  max-inline-size: var(--carcasa-ancho);
+  /* Columna del tablero (Dex 18: 325 px); baja a 296 px cuando el panel no da para más (consulta de .tb-principal). */
+  --tb-columna: 20.3125rem;
+  container: tb / inline-size;
+}
+
+.tb[data-lateral="oculta"] { grid-template-columns: minmax(0, 1fr); }
+
+.tb-buscar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin-block-end: 0.25rem;
+}
+
+.tb-buscar-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 1 28rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding: 0 0.5rem 0 0.75rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta-suave);
+  font: var(--texto-cuerpo)/1 var(--fuente-texto);
+  text-align: start;
+  cursor: text;
+  transition: border-color var(--mov-rapido);
+}
+
+.tb-buscar-campo:hover { border-color: var(--color-linea-control); }
+.tb-buscar-campo:focus-visible { outline: var(--borde-foco, 3px) solid var(--color-foco); outline-offset: 2px; }
+.tb-buscar-texto { flex: 1; min-inline-size: 0; padding-block: 0.375rem; line-height: 1.25; overflow-wrap: anywhere; }
+
+.tb-buscar[data-compacta] { display: none; grid-column: auto; flex: none; margin: 0; }
+.tb-buscar[data-compacta] .tb-buscar-campo {
+  flex: none;
+  justify-content: center;
+  inline-size: var(--objetivo-min);
+  min-block-size: var(--objetivo-min);
+  padding: 0;
+  cursor: pointer;
+}
+.tb-buscar[data-compacta] :is(.tb-buscar-texto, .tb-tecla) { display: none; }
+
+.tb-tecla {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 6px;
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-suave);
+  font: 0.8125rem/1.2 var(--fuente-dato);
+}
+
+@media (max-width: 600px) {
+  .tb-tecla { display: none; }
+}
+
+@media (max-width: 720px) {
+  /* En la carcasa móvil, Buscar vive en la cabecera y la guía en «Más». */
+  .tb-buscar { display: none; }
+}
+
+.tb-aside {
+  position: sticky;
+  inset-block-start: calc(var(--carcasa-barra, 56px) + 1rem);
+}
+
+.tb-principal { min-inline-size: 0; container: tb-panel / inline-size; }
+
+/*
+ * DICTAMEN P2-1 (fidelidad Dex 15–18): en escritorio el contenido vive en un panel blanco con contorno y radio,
+ * separado de la barra lateral; sus carriles grises y sus tarjetas blancas se leen como en la referencia.
+ * En el móvil no hay panel: el contenido va sobre el crema, como en DePaso.
+ */
+@media (min-width: 961px) {
+  .tb:not([data-vista="linea"]) > .tb-principal {
+    padding: 0.5rem 0.75rem 0.75rem;
+    border: 1px solid var(--color-linea-suave);
+    border-radius: var(--radio-popover);
+    background: var(--color-superficie);
+  }
+  .tb-aside { padding-block-start: 0.5rem; }
+}
+
+/* A 1280 px con la barra lateral caben tres columnas enteras de 280 px y asoman unos 45 px de la cuarta (pista para
+   desplazarse); plegada, caben cuatro. Medido en tablero-medidas.spec.ts. */
+@container tb-panel (max-width: 84rem) {
+  .tb-tablero { --tb-columna: 17.5rem; }
+}
+
+/* P3-6: con el texto muy grande la barra lateral pasaría del 30 % del ancho; sus secciones pasan a la hoja. */
+.tb-boton-secciones[data-respaldo] { display: none; }
+@container tb (max-width: 50.8rem) {
+  /* `.tb .tb-plegar` gana a `.tb-boton { display: inline-flex }`, que va después. */
+  .tb-aside, .tb .tb-plegar, .tb .tb-vistas-guardadas { display: none; }
+  .tb-principal { grid-column: 1 / -1; }
+  .tb-boton-secciones[data-respaldo] { display: inline-flex; }
+}
+
+.tb h1,
+.tb-ficha h1 {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.tb h1 { font-size: var(--texto-titulo); overflow-wrap: anywhere; }
+.tb-titulo-linea { margin: 0; font: 600 1rem/1.2 var(--fuente-texto); color: var(--color-tinta-suave); }
+.tb h1:focus, .tb-ficha h1:focus { outline: none; }
+.tb h1:focus-visible, .tb-ficha h1:focus-visible { outline: 2px solid var(--color-foco); outline-offset: 4px; border-radius: 6px; }
+
+/* Dex 15–17: barra de herramientas de 44 px. */
+.tb-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-3);
+  min-block-size: 2.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.tb-cabecera-titulo {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-2);
+  min-inline-size: 0;
+}
+
+.tb-cuenta-titulo {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-dato);
+  color: var(--color-tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-migas,
+.tb-vistas-guardadas,
+.tb-opciones,
+.tb-modos,
+.tb-flechas-columnas {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-inline-size: 0;
+}
+
+.tb-migas { font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); flex-wrap: wrap; }
+.tb-migas [aria-current] { color: var(--color-tinta); font-weight: 600; }
+.tb-alta.tb-boton { min-block-size: var(--objetivo-min); min-inline-size: var(--objetivo-min); margin-inline-start: auto; }
+.tb-alta-texto { overflow-wrap: anywhere; }
+
+.tb-herramientas {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-2);
+  min-inline-size: 0;
+}
+
+.tb-vistas-guardadas { flex-wrap: wrap; margin-inline-end: auto; }
+.tb-vista-guardada {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--objetivo-min);
+  min-inline-size: var(--objetivo-min);
+  justify-content: center;
+  padding-inline: var(--espacio-2);
+  border-radius: var(--radio-md);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tb-vista-guardada:hover { background: var(--color-superficie-alta); color: var(--color-tinta); }
+.tb-vista-guardada[aria-current] { background: var(--color-activo-fondo); color: var(--color-activo-texto); }
+.tb-vista-guardada:focus-visible {
+  outline: var(--borde-foco, 3px) solid var(--color-foco);
+  outline-offset: 1px;
+}
+.tb-modos { flex-wrap: wrap; }
+.tb-modos[hidden], .tb-ranura-columnas:empty { display: none; }
+.tb-flechas-columnas { position: relative; }
+.tb-flechas-columnas .tb-boton { min-inline-size: var(--objetivo-min); min-block-size: var(--objetivo-min); }
+.tb-ayuda-arrastre {
+  position: absolute;
+  inset-block-start: calc(100% + var(--espacio-1));
+  inset-inline-end: 0;
+  z-index: 2;
+  inline-size: min(19rem, 70vw);
+  pointer-events: none;
+}
+.tb-ayuda-arrastre:not(:empty) {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font-size: var(--texto-etiqueta);
+  box-shadow: var(--sombra-flotante);
+}
+.tb-flecha-anterior { rotate: 180deg; }
+
+.tb-contenido { min-inline-size: 0; }
+
+:root:active-view-transition-type(tb-navegacion)::view-transition { pointer-events: none; }
+:root:active-view-transition-type(tb-navegacion)::view-transition-group(root),
+:root:active-view-transition-type(tb-navegacion)::view-transition-new(root),
+:root:active-view-transition-type(tb-navegacion)::view-transition-group(tb-contenido) { animation: none; }
+:root:active-view-transition-type(tb-navegacion)::view-transition-old(root) { display: none; }
+::view-transition-old(tb-contenido) { animation: tb-fundido-salida var(--mov-rapido) both; }
+::view-transition-new(tb-contenido) { animation: tb-fundido-entrada var(--mov-rapido) both; }
+@keyframes tb-fundido-salida { to { opacity: 0; } }
+@keyframes tb-fundido-entrada { from { opacity: 0; } }
+:root[data-animaciones-pausadas]::view-transition-old(tb-contenido),
+:root[data-animaciones-pausadas]::view-transition-new(tb-contenido) { animation: none; }
+
+.tb-nota,
+.tb-origen {
+  margin: 0 0 0.75rem;
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+  max-inline-size: 70ch;
+}
+
+.tb-origen {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radio-md);
+  background: var(--color-pendiente-fondo);
+  color: var(--color-pendiente);
+}
+
+.tb-vacio {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+  color: var(--color-tinta-suave);
+}
+
+.tb-vacio p { margin: 0; max-inline-size: 60ch; }
+
+/* REV-DEMO-SINTETICA P2-1: la marca de datos de muestra, en la cabecera de Lista y Tablero. */
+.tb-marca-inventados { flex: none; background: var(--color-pendiente-fondo); border-color: transparent; color: var(--color-pendiente); font-weight: 500; }
+.tb-suave { color: var(--color-tinta-suave); }
+.tb-dato { font-family: var(--fuente-dato); font-variant-numeric: tabular-nums; }
+
+.tb-icono { inline-size: 18px; block-size: 18px; flex: none; }
+
+/* ---------- Botones ---------- */
+
+.tb-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 36px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: 500 var(--texto-etiqueta)/1 var(--fuente-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido);
+}
+
+.tb-boton:hover { background: var(--color-superficie-alta); }
+.tb-boton:focus-visible,
+.tb-fila:focus-visible,
+.tb-tarjeta:focus-visible,
+.tb-grupo:focus-visible,
+.tb-lateral-enlace:focus-visible,
+.tb-volver:focus-visible,
+.tb-chip-quitable:focus-visible,
+.tb-menu-rotulo-boton button:focus-visible {
+  outline: var(--borde-foco, 3px) solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.tb-boton-principal { background: var(--color-principal); border-color: var(--color-principal); color: var(--color-sobre-principal); }
+.tb-boton-principal:hover { background: var(--color-principal); filter: brightness(1.12); }
+.tb-boton-principal:disabled { opacity: 0.6; cursor: progress; }
+.tb-boton-fantasma { border-color: transparent; background: transparent; }
+.tb-boton-sm { min-block-size: 32px; padding-inline: 0.625rem; }
+.tb-boton-icono { inline-size: 36px; padding: 0; }
+
+.tb-boton[aria-disabled="true"] { color: var(--color-tinta-suave); opacity: 0.55; cursor: default; }
+.tb-boton[aria-disabled="true"]:hover { background: var(--color-superficie); }
+
+.tb-boton-herramienta[data-activo],
+.tb-boton-herramienta[aria-expanded="true"] { background: var(--color-activo-fondo); border-color: var(--color-activo-borde); color: var(--color-activo-texto); }
+/* El botón de plegar la barra lateral es neutro, como en Dex: abierto no es un filtro activo. */
+.tb-plegar.tb-boton-herramienta,
+.tb-plegar.tb-boton-herramienta[aria-expanded="true"] { border-color: transparent; background: transparent; color: var(--color-tinta-suave); }
+.tb-plegar.tb-boton-herramienta:hover { background: var(--color-superficie-alta); color: var(--color-tinta); }
+
+.tb-insignia {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-principal);
+  color: var(--color-sobre-principal);
+  font: 600 var(--texto-etiqueta)/1 var(--fuente-dato);
+}
+
+.tb-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 36px;
+  padding: 0 0.875rem 0 0.5rem;
+  border-radius: 999px;
+  color: var(--color-tinta);
+  font: 500 var(--texto-etiqueta)/1 var(--fuente-texto);
+  text-decoration: none;
+}
+
+.tb-volver:hover { background: var(--color-superficie-alta); }
+
+
+/* Segmentado en pastilla: radios nativos, el elegido en pastilla pastel. */
+.tb-segmentado {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-superficie-hundida);
+}
+
+.tb-segmento { position: relative; display: inline-flex; }
+.tb-segmento input,
+.tb-pastilla input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tb-segmento > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 30px;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  color: var(--color-tinta-suave);
+  font: 500 var(--texto-etiqueta)/1 var(--fuente-texto);
+  transition: background-color var(--mov-rapido), color var(--mov-rapido);
+}
+
+.tb-segmento input:checked + span { background: var(--color-superficie); color: var(--color-tinta); box-shadow: var(--sombra-pildora); font-weight: 600; }
+.tb-segmento:has(input:focus-visible) > span,
+.tb-pastilla:has(input:focus-visible) > span { outline: var(--borde-foco, 3px) solid var(--color-foco); outline-offset: 2px; }
+
+/* ---------- Barra lateral ---------- */
+
+.tb-lateral { display: grid; gap: 1rem; }
+.tb-lateral ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+
+.tb-lateral-rotulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-1);
+  padding-inline: var(--espacio-3);
+  font-size: var(--texto-etiqueta);
+  font-weight: 500;
+  color: var(--color-tinta-suave);
+}
+
+.tb-lateral-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 36px;
+  padding: 0 0.75rem;
+  border-radius: var(--radio-md);
+  color: var(--color-tinta);
+  font-size: var(--texto-cuerpo);
+  text-decoration: none;
+  transition: background-color var(--mov-rapido);
+}
+
+.tb-lateral-enlace:hover { background: var(--color-superficie-alta); }
+.tb-lateral-enlace[aria-current="page"] { background: var(--color-activo-fondo); color: var(--color-activo-texto); font-weight: 600; }
+.tb-lateral-enlace .tb-icono { color: var(--color-tinta-suave); }
+.tb-lateral-enlace[aria-current="page"] .tb-icono { color: currentColor; }
+.tb-lateral-enlace[data-seccion="noche"] { font-weight: 600; }
+.tb-lateral-texto { flex: 1; min-inline-size: 0; }
+.tb-hueco-avisos:empty { display: none; }
+
+.tb-lateral-cuenta {
+  /* P3-2: todas las cuentas del lateral en la misma familia y cifra tabular (Avisos incluido). */
+  font: 500 var(--texto-dato)/1 var(--fuente-dato);
+  color: var(--color-tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-lateral-enlace[aria-current="page"] .tb-lateral-cuenta { color: currentColor; }
+
+/* ---------- Chips y piezas ---------- */
+
+.tb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  min-block-size: 24px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tb-chip[data-tono="peligro"] { background: var(--color-bloqueado-fondo); border-color: var(--color-bloqueado-borde); color: var(--color-bloqueado); }
+.tb-chip[data-tono="ambar"] { background: var(--color-conflicto-fondo); border-color: var(--color-conflicto-borde); color: var(--color-conflicto); }
+.tb-chip[data-tono="positivo"] { background: var(--color-activo-fondo); border-color: var(--color-activo-borde); color: var(--color-activo-texto); }
+
+.tb-punto { inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.tb-etiquetas, .tb-avisos { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
+.tb-aviso .tb-forma { inline-size: 12px; block-size: 12px; }
+.tb-aviso { font-weight: 500; }
+
+.tb-ref {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tb-hora {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-hora-no-consta { color: var(--color-conflicto); font-family: var(--fuente-texto); }
+
+.tb-prioridad { display: inline-flex; align-items: center; gap: 0.375rem; font-size: var(--texto-etiqueta); white-space: nowrap; }
+.tb-forma { inline-size: 16px; block-size: 16px; flex: none; fill: currentColor; color: var(--color-tinta-suave); }
+.tb-forma rect { opacity: 0.36; }
+.tb-forma rect[data-activa],
+.tb-forma[data-prioridad="sin"] rect { opacity: 1; }
+.tb-forma[data-prioridad="critica"] { color: var(--color-bloqueado); }
+.tb-forma[data-prioridad="alta"] { color: var(--color-conflicto); }
+.tb-forma[data-prioridad="media"] { color: var(--color-pendiente); }
+.tb-ph { flex: none; }
+.tb-aviso .tb-ph { inline-size: 13px; block-size: 13px; }
+.tb-prioridad[data-prioridad="critica"] { color: var(--color-bloqueado); font-weight: 600; }
+.tb-prioridad[data-prioridad="alta"] { color: var(--color-conflicto); font-weight: 500; }
+.tb-prioridad[data-prioridad="sin"] { color: var(--color-tinta-suave); }
+
+.tb-icono-estado { inline-size: 16px; block-size: 16px; flex: none; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tb-icono-estado-anillo { stroke: var(--color-tinta-suave); }
+.tb-icono-estado-avance { fill: var(--color-activo-texto); stroke: none; }
+.tb-icono-estado[data-estado="en_curso"] .tb-icono-estado-anillo { stroke: var(--color-conflicto); }
+.tb-icono-estado[data-estado="en_curso"] .tb-icono-estado-avance { fill: var(--color-conflicto); }
+.tb-icono-estado:is([data-estado="entregada"], [data-estado="recibida"], [data-estado="verificada"]) .tb-icono-estado-anillo { stroke: var(--color-activo-texto); }
+.tb-icono-estado[data-estado="aprobada"] .tb-icono-estado-anillo { fill: var(--color-pendiente); stroke: var(--color-pendiente); }
+.tb-icono-estado-visto { stroke: var(--color-superficie); stroke-width: 1.7; }
+.tb-icono-estado[data-estado="cancelada"] .tb-icono-estado-anillo { fill: var(--color-tinta-suave); stroke: var(--color-tinta-suave); }
+.tb-icono-estado-aspa { stroke: var(--color-superficie); stroke-width: 1.6; }
+
+.tb-chip-estado { color: var(--color-tinta); }
+
+.tb-responsable { display: inline-flex; align-items: center; gap: 0.375rem; min-inline-size: 0; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.tb-responsable-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 11rem; }
+
+
+/* ---------- Filtros activos ---------- */
+
+.tb-filtros-activos { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.tb-filtros-activos > li { min-inline-size: 0; max-inline-size: 100%; }
+.tb-chip-quitable {
+  max-inline-size: 100%;
+  min-block-size: 30px;
+  padding-block: var(--espacio-1);
+  background: var(--color-activo-fondo);
+  border-color: var(--color-activo-borde);
+  color: var(--color-activo-texto);
+  font: 500 var(--texto-etiqueta)/1.2 var(--fuente-texto);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.tb-chip-quitable svg { flex: none; }
+
+
+/* ---------- Lista ---------- */
+
+/* P1-1: las filas no tienen alto fijo. Crecen con su texto (200 %, traducciones) y Lista.tsx mide cada una para
+   colocarlas; los mínimos en rem dan los 44 px de Dex (40 + 2 + 2) con el texto base. */
+.tb-lista { position: relative; contain: layout style; inline-size: 100%; }
+.tb-lista-item { position: absolute; inset-inline: 0; inset-block-start: 0; padding-block: 2px; box-sizing: border-box; }
+
+.tb-grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta);
+  font: 600 var(--texto-cuerpo)/1.2 var(--fuente-texto);
+  text-align: start;
+  cursor: pointer;
+}
+
+.tb-grupo-titulo { min-inline-size: 0; overflow-wrap: anywhere; }
+.tb-grupo[data-nivel="1"] { min-block-size: 2rem; padding-block: 0.25rem; background: transparent; padding-inline-start: 2rem; font-weight: 500; color: var(--color-tinta-suave); }
+.tb-grupo-flecha { inline-size: 14px; block-size: 14px; flex: none; transition: transform var(--mov-rapido); }
+.tb-grupo[aria-expanded="true"] .tb-grupo-flecha { transform: rotate(90deg); }
+.tb-grupo-cuenta { font: 500 var(--texto-etiqueta)/1 var(--fuente-dato); color: var(--color-tinta-suave); font-variant-numeric: tabular-nums; }
+
+.tb-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  min-block-size: max(44px, 2.75rem);
+  padding: 0.25rem 0.75rem;
+  box-sizing: border-box;
+  border-radius: var(--radio-md);
+  color: var(--color-tinta);
+  text-decoration: none;
+  transition: background-color var(--mov-rapido);
+}
+
+.tb-fila:hover { background: var(--color-superficie-alta); }
+.tb-fila[data-nivel="2"] { padding-inline-start: 2rem; }
+.tb-fila-prioridad { display: inline-flex; min-inline-size: 1.25rem; flex: none; }
+.tb-fila .tb-ref { min-inline-size: min(6.5rem, 100%); }
+/* El título nunca se queda sin sitio: tiene un ancho mínimo y salta de renglón; los metadatos bajan si no caben. */
+.tb-fila-titulo {
+  flex: 1 1 18rem;
+  min-inline-size: min(12rem, 100%);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: var(--texto-cuerpo);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.tb-fila-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem 0.375rem; flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; margin-inline-start: auto; }
+.tb-fila-meta .tb-hora { min-inline-size: min(5.75rem, 100%); text-align: end; }
+.tb-fila-meta > * { flex-shrink: 0; max-inline-size: 100%; }
+/* El responsable cede primero (puntos suspensivos, nombre completo en la ficha): base de 6 rem y nunca más ancho que la fila. */
+.tb-fila-meta > .tb-responsable { flex: 1 1 6rem; min-inline-size: 0; max-inline-size: 9rem; }
+.tb-fila .tb-responsable-nombre { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Lista ancha medida en rem (consulta de contenedor, así cuenta el tamaño del texto): un solo renglón de 44 px como
+   en Dex, con el título flexible y los metadatos a la derecha. Con el texto al 200 % la misma lista mide la mitad de
+   rem y vuelve al modo de arriba, donde todo salta de renglón en vez de recortarse. */
+.tb-lista { container-type: inline-size; }
+@container (min-width: 56rem) {
+  .tb-fila { flex-wrap: nowrap; }
+  /* DICTAMEN P2-1 y CRITICA-UX P2-4: el título manda. Toma lo que necesita hasta un tercio de la fila; los metadatos
+     ceden (el responsable con puntos suspensivos, 4.5rem como mínimo) y las etiquetas se retiran si el panel es estrecho. */
+  .tb-fila-titulo { flex: 0 1 auto; min-inline-size: 8rem; max-inline-size: 32%; display: block; white-space: nowrap; text-overflow: ellipsis; }
+  .tb-fila-meta { flex: 1 1 0; flex-wrap: nowrap; min-inline-size: 0; max-inline-size: none; overflow: hidden; }
+  .tb-fila-meta > .tb-responsable { flex: 0 1 auto; min-inline-size: 4.5rem; }
+  .tb-fila .tb-responsable-nombre { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@container (min-width: 56rem) and (max-width: 66rem) {
+  .tb-fila-meta .tb-etiquetas { display: none; }
+}
+
+/* ---------- Tablero (rejilla) ---------- */
+
+.tb-tablero-desplazable { position: relative; overflow-x: auto; padding-block-end: 0.5rem; overscroll-behavior-x: contain; }
+/* r2 P1-1: `position: relative` ancla aquí el texto oculto de las tarjetas (nombre accesible). Sin ella su bloque
+   contenedor era el documento y una tarjeta de la sexta columna ensanchaba la página entera (2184 px a 1280). */
+/*
+ * CRITICA-UX P1-1 (Dex 18): con varias columnas el tablero tiene alto fijo y se desplaza en su caja, así la barra
+ * horizontal queda siempre a la vista y la página no crece con él. Columnas.tsx fija --tb-arriba (dónde empieza).
+ */
+.tb-tablero-desplazable[data-varias] {
+  --tb-reserva-pie: max(var(--en-curso-reserva-total, 0px), var(--avisos-reserva, 0px));
+  max-block-size: max(160px, calc(100dvh - var(--tb-arriba, 0px) - var(--espacio-2)));
+  container-type: inline-size;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 3.5rem;
+}
+@media (max-width: 720px) {
+  .tb-tablero-desplazable[data-varias] {
+    max-block-size: max(160px, calc(100dvh - var(--tb-arriba, 0px) - var(--tb-reserva-pie) - var(--espacio-5)));
+  }
+}
+@media (width > 720px) {
+  /* La reserva de las capas flotantes prolonga el recorrido de las tarjetas dentro del panel. */
+  .tb-tablero-desplazable[data-varias] { scroll-padding-block-end: var(--tb-reserva-pie); }
+  .tb-tablero-desplazable[data-varias] > .tb-tablero { padding-block-end: var(--tb-reserva-pie); }
+  .carcasa > .contenido:has(.tb-tablero-desplazable[data-varias]) { padding-block-end: 0; }
+}
+
+@media (min-width: 961px) and (max-height: 800px) {
+  /* En el proyector las cabeceras de columna entran en el espacio libre sobre la pila. */
+  .pantalla.tb:has(.tb-tablero-desplazable[data-varias]) {
+    padding-block-start: var(--espacio-3);
+    row-gap: var(--espacio-2);
+  }
+  .tb:has(.tb-tablero-desplazable[data-varias]) .tb-cabecera { margin-block-end: var(--espacio-2); }
+}
+/* Dex 18: columnas de 325 px con hueco de 8. */
+.tb-tablero-desplazable[data-navegable] { cursor: grab; }
+.tb-tablero-desplazable[data-navegable] :is(.tb-columna-titulo, .tb-grupo-cuenta, .tb-celda-pie .tb-suave) { cursor: text; }
+.tb-tablero-desplazable[data-navegable] :is(.tb-tarjeta, .tb-tarjeta *, button, button *) { cursor: pointer; }
+.tb-tablero-desplazable[data-arrastrando-fondo],
+.tb-tablero-desplazable[data-arrastrando-fondo] * { cursor: grabbing; }
+.tb-tablero { display: grid; column-gap: 0.5rem; row-gap: 0; align-items: stretch; min-inline-size: min-content; }
+.tb-tablero-fila { display: contents; }
+/* Con texto ampliado el ancho útil del panel limita las tres primeras columnas. Las tres separaciones
+   y 1rem de la cuarta quedan a la vista, contando ya con el espacio de la barra clásica. */
+@media (min-width: 1280px) {
+  [data-varias] > .tb-tablero {
+    --tb-columna-encuadrada: min(var(--tb-columna), calc((100cqi - 2.5rem) / 3));
+  }
+}
+/* P2-3: pistas de 4 px; cada celda ocupa las que mide y cae en su columna (Columnas.tsx), sin estirar tarjetas. */
+[data-varias] > .tb-tablero { grid-template-rows: auto; grid-auto-rows: 4px; grid-auto-flow: dense; }
+[data-varias] .tb-columna-cabeza { position: sticky; inset-block-start: 0; z-index: 1; }
+/* Móvil con selector: las pastillas ya dicen la columna y su cuenta; la cabecera queda para el lector de pantalla. */
+[data-selector] .tb-columna-cabeza { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-selector] .tb-tablero-fila[aria-rowindex="2"] > .tb-celda { padding-block-start: 0.25rem; border-start-start-radius: var(--radio-popover); border-start-end-radius: var(--radio-popover); }
+
+.tb-columna-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0.875rem 0.875rem 0.625rem;
+  border-radius: var(--radio-popover) var(--radio-popover) 0 0;
+  background: var(--color-superficie-hundida);
+  font: 600 var(--texto-cuerpo)/1.2 var(--fuente-texto);
+}
+
+.tb-columna-titulo { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.tb-celda { display: flex; flex-direction: column; min-inline-size: 0; padding: 0.25rem 0.5rem; background: var(--color-superficie-hundida); }
+.tb-celda-pie { border-radius: 0 0 var(--radio-popover) var(--radio-popover); padding-block-end: 0.75rem; min-block-size: 1rem; font-size: var(--texto-etiqueta); }
+
+.tb-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  text-decoration: none;
+  transition: border-color var(--mov-rapido);
+}
+
+.tb-tarjeta:hover { border-color: var(--color-linea); }
+/* Tarjeta movida por el flujo en vivo: aterriza en su columna nueva con un realce pastel que se apaga. */
+.tb-tarjeta[data-reciente] { animation: tb-aterriza var(--mov-reordenar) both; }
+@keyframes tb-aterriza {
+  from { transform: translateY(-8px) scale(1.02); box-shadow: 0 0 0 3px var(--color-activo-borde); }
+  60% { box-shadow: 0 0 0 3px var(--color-activo-borde); }
+  to { transform: none; box-shadow: 0 0 0 0 transparent; }
+}
+.tb-tarjeta-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 0.5rem; }
+.tb-tarjeta-cabeza > .tb-icono-estado + .tb-ref { margin-inline-end: auto; }
+/* Con texto grande la tarjeta no se ensancha: sus chips saltan de renglón dentro de la columna. */
+.tb-tarjeta :is(.tb-chip, .tb-ref, .tb-hora, .tb-prioridad) { white-space: normal; }
+.tb-tarjeta .tb-responsable-nombre { white-space: normal; max-inline-size: none; }
+.tb-tarjeta > .tb-chip-estado { align-self: flex-start; }
+.tb-tarjeta-titulo { font-size: var(--texto-cuerpo); font-weight: 600; line-height: 1.35; }
+.tb-tarjeta-pie { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; }
+.tb-mostrar-mas { inline-size: 100%; }
+/* Selector de columna en pantalla estrecha: las pastillas saltan de renglón (un fieldset no encoge por debajo de su
+   contenido salvo con min-inline-size: 0), así todas se ven con el texto al 200 % sin desplazar nada de lado. */
+/* P1-2: las pastillas van en una sola fila desplazable de lado (como DePaso) en vez de dos o tres renglones. */
+.tb-columnas-selector {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.375rem;
+  min-inline-size: 0;
+  margin: 0 calc(-1 * var(--margen-carcasa, 16px)) 0.5rem;
+  padding: 0.25rem var(--margen-carcasa, 16px);
+  border: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--margen-carcasa, 16px);
+  scrollbar-width: none;
+}
+.tb-columnas-selector::-webkit-scrollbar { display: none; }
+.tb-columnas-selector .tb-pastilla { flex: none; scroll-snap-align: center; }
+.tb-columnas-selector .tb-pastilla > span { white-space: nowrap; gap: 0.375rem; }
+.tb-columnas-selector + .tb-tablero-desplazable .tb-tablero { min-inline-size: 0; }
+
+/* ---------- Línea (Noche incrustada) ---------- */
+
+.tb-linea > .pantalla,
+.tb-incrustada > .pantalla { padding: 0; max-inline-size: none; }
+.tb-linea > .pantalla > h1:first-child { font-size: 1.125rem; }
+
+/* ---------- Menús ---------- */
+
+.tb-menu {
+  z-index: 40;
+  /* DICTAMEN P2-1: menús compactos, como los paneles anclados de Dex 20–23. */
+  inline-size: min(20rem, calc(100vw - 1.5rem));
+  /* r2 P2-3: nunca más alto que el sitio que queda bajo su botón (ui-sdk fija --available-height). */
+  max-block-size: min(var(--available-height, 72vh), 36rem);
+  overflow-y: auto;
+  padding: 0.75rem;
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-flotante);
+  outline: none;
+}
+
+.tb-menu-titulo { margin: 0 0 0.5rem; font: 600 1rem/1.2 var(--fuente-texto); }
+.tb-menu-campo { margin: 0; padding: 0.5rem 0; border: 0; border-block-start: 1px solid var(--color-linea-suave); }
+.tb-menu-campo:first-of-type { border-block-start: 0; }
+.tb-menu-rotulo { display: block; margin: 0 0 0.5rem; padding: 0; font: 500 var(--texto-etiqueta)/1.2 var(--fuente-texto); color: var(--color-tinta-suave); }
+.tb-pastillas { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+/* r2 P2-3 (Dex 20–21): agrupar, ordenar y completados son un selector por renglón, rótulo a la izquierda; las
+   pastillas quedan para las propiedades. Si el texto crece, el selector baja bajo su rótulo. */
+.tb-menu-selector { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espacio-1) var(--espacio-3); padding-block: var(--espacio-1); }
+.tb-menu-selector + .tb-menu-selector { border-block-start: 1px solid var(--color-linea-suave); }
+.tb-menu-selector > label { font: 500 var(--texto-etiqueta)/1.2 var(--fuente-texto); color: var(--color-tinta-suave); }
+.tb-menu-selector > select {
+  flex: 0 1 11rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--boton-alto-sm);
+  padding: 0 var(--espacio-2);
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: 500 var(--texto-etiqueta)/1.2 var(--fuente-texto);
+  cursor: pointer;
+}
+.tb-menu-selectores { padding-block-end: var(--espacio-1); border-block-end: 1px solid var(--color-linea-suave); }
+.tb-menu-nota { margin: var(--espacio-2) 0 0; }
+.tb-pastilla { position: relative; display: inline-flex; }
+
+.tb-pastilla > span {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  padding: 0 0.625rem;
+  border: 1px solid var(--color-linea);
+  border-radius: 999px;
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta);
+}
+
+.tb-pastilla input:checked + span { background: var(--color-activo-fondo); border-color: var(--color-activo-borde); color: var(--color-activo-texto); font-weight: 600; }
+.tb-pastilla-casilla input:not(:checked) + span { color: var(--color-tinta-suave); border-style: dashed; }
+.tb-menu-pie { display: flex; justify-content: flex-end; padding-block-start: 0.5rem; border-block-start: 1px solid var(--color-linea-suave); }
+
+.tb-menu-filtro { padding: 0; }
+.tb-menu-buscar { position: sticky; inset-block-start: 0; padding: 0.625rem; background: var(--color-superficie); border-block-end: 1px solid var(--color-linea-suave); z-index: 1; }
+.tb-menu-cuerpo { padding: 0.375rem 0.5rem; }
+.tb-menu-filtro .tb-menu-pie { padding: 0.5rem; position: sticky; inset-block-end: 0; background: var(--color-superficie); }
+.tb-menu-seccion { padding-block: 0.25rem; }
+.tb-menu-seccion h3 { margin: 0; }
+.tb-menu-seccion .tb-menu-rotulo { padding: 0.375rem 0.5rem 0; }
+
+.tb-menu-rotulo-boton button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-tinta);
+  font: 500 var(--texto-cuerpo)/1 var(--fuente-texto);
+  cursor: pointer;
+}
+
+.tb-menu-rotulo-boton button span:first-child { flex: 1; text-align: start; }
+.tb-menu-rotulo-boton button:hover { background: var(--color-superficie-alta); }
+.tb-menu-rotulo-boton button[aria-expanded="true"] .tb-grupo-flecha { transform: rotate(90deg); }
+.tb-menu-opciones { list-style: none; margin: 0; padding: 0 0 0.25rem 0.25rem; }
+
+.tb-casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 36px;
+  padding: 0 0.5rem;
+  border-radius: 10px;
+  font-size: var(--texto-cuerpo);
+  cursor: pointer;
+}
+
+.tb-casilla:hover { background: var(--color-superficie-alta); }
+.tb-casilla input { inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--color-principal); }
+.tb-casilla input:focus-visible { outline: var(--borde-foco, 3px) solid var(--color-foco); outline-offset: 2px; }
+.tb-casilla-texto { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.tb-casilla-cuenta { font: var(--texto-etiqueta)/1 var(--fuente-dato); color: var(--color-tinta-suave); }
+
+.tb-campo {
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: 40px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: 1rem/1.4 var(--fuente-texto);
+}
+
+.tb-campo:focus-visible { outline: 2px solid var(--color-foco); outline-offset: 1px; }
+.tb-campo::placeholder { color: var(--color-tinta-suave); }
+
+/* ---------- Ficha ---------- */
+
+.tb-ficha { max-inline-size: 1200px; }
+.tb-ficha-barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.75rem; margin-block-end: 1rem; }
+.tb-ficha-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+.tb-ficha-nav .tb-dato { margin-inline-end: 0.25rem; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.tb-ficha-rejilla { display: grid; grid-template-columns: minmax(0, 42.5rem) 16rem; justify-content: space-between; gap: 2rem; align-items: start; }
+.tb-ficha-principal { min-inline-size: 0; display: grid; gap: 0.75rem; }
+.tb-ficha h1 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); max-inline-size: 30ch; overflow-wrap: anywhere; }
+.tb-ficha-ref { margin: 0; }
+.tb-ficha-esenciales { display: none; margin: 0; flex-wrap: wrap; gap: 0.375rem; }
+/* Con el texto al 200 % los chips y las piezas de la ficha saltan de renglón en vez de ensanchar la página. */
+.tb-ficha :is(.tb-chip, .tb-ref, .tb-hora, .tb-prioridad) { white-space: normal; max-inline-size: 100%; }
+.tb-ficha-seccion > *, .tb-ficha-seccion .tb-boton { max-inline-size: 100%; overflow-wrap: anywhere; }
+
+.tb-ficha-seccion {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+  padding: 1rem 1.25rem 1.125rem;
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+.tb-ficha-seccion > * { margin: 0; }
+.tb-ficha-seccion h2,
+.tb-propiedades h2 { font: 600 1rem/1.2 var(--fuente-texto); letter-spacing: -0.005em; }
+.tb-ficha-seccion p { max-inline-size: 68ch; line-height: 1.5; }
+
+.tb-conflictos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; inline-size: 100%; }
+.tb-conflicto { display: grid; gap: 0.375rem; padding: 0.75rem 0.875rem; border-radius: var(--radio-lg); background: var(--color-superficie-alta); }
+.tb-conflicto[data-tono="peligro"] { background: var(--color-bloqueado-fondo); }
+.tb-conflicto[data-tono="ambar"] { background: var(--color-conflicto-fondo); }
+.tb-conflicto p { margin: 0; }
+.tb-conflicto-cabeza { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.tb-conflicto a { color: inherit; font-weight: 600; }
+
+.tb-alerta { padding: 0.625rem 0.875rem; border-radius: var(--radio-md); background: var(--color-bloqueado-fondo); color: var(--color-bloqueado); font-weight: 500; }
+
+/* Cadena de entrega con la mascota encima del paso actual (patrón DePaso: Compra → En camino → Entrega). */
+.tb-cadena { inline-size: 100%; display: grid; gap: 0.5rem; padding-block-start: 2.75rem; }
+.tb-cadena-pista { position: relative; block-size: 8px; margin-inline: 8%; border-radius: 999px; background: var(--color-superficie-hundida); }
+.tb-cadena-relleno { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--avance) * 100%); border-radius: inherit; background: var(--color-activo-borde); transition: inline-size var(--mov-riel); }
+.tb-cadena-mascota { position: absolute; inset-block-end: 10px; inset-inline-start: calc(var(--avance) * 100%); translate: -50% 0; transition: inset-inline-start var(--mov-riel); }
+.tb-cadena-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tb-cadena-paso { display: grid; justify-items: center; gap: 0.375rem; text-align: center; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.tb-cadena-punto { inline-size: 10px; block-size: 10px; border-radius: 50%; border: 2px solid var(--color-linea); background: var(--color-superficie); margin-block-start: -0.9rem; }
+.tb-cadena-paso[data-hecho] .tb-cadena-punto { background: var(--color-activo-borde); border-color: var(--color-activo-borde); }
+.tb-cadena-paso[data-hecho] { color: var(--color-tinta); }
+.tb-cadena-paso[aria-current="step"] { color: var(--color-tinta); font-weight: 600; }
+.tb-cadena-paso[aria-current="step"] .tb-cadena-punto { border-color: var(--color-tinta); background: var(--color-tinta); }
+
+.tb-cadena-mascota svg { display: block; }
+
+/* Actividad */
+.tb-actividad { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; inline-size: 100%; }
+.tb-actividad-item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.tb-actividad-cuerpo { display: grid; gap: 0.375rem; min-inline-size: 0; }
+.tb-actividad-cuerpo p { margin: 0; }
+.tb-actividad-linea { font-size: var(--texto-cuerpo); color: var(--color-tinta-suave); }
+.tb-actividad-linea strong { color: var(--color-tinta); font-weight: 600; }
+.tb-actividad-momento { margin-inline-start: 0.5rem; font-size: var(--texto-etiqueta); }
+.tb-actividad-texto { color: var(--color-tinta-suave); font-size: var(--texto-cuerpo); }
+.tb-comentario { padding: 0.75rem 0.875rem; border-radius: var(--radio-lg); background: var(--color-superficie-alta); color: var(--color-tinta); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.tb-actividad-item[data-pendiente] .tb-comentario { background: transparent; border: 1px dashed var(--color-linea); }
+.tb-pendiente { font-size: var(--texto-etiqueta); color: var(--color-conflicto); }
+
+.tb-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta);
+  font: 600 var(--texto-etiqueta)/1 var(--fuente-texto);
+}
+
+.tb-avatar[data-rol="supervisor"] { background: var(--color-pendiente-fondo); color: var(--color-pendiente); }
+.tb-avatar[data-rol="operador"] { background: var(--color-conflicto-fondo); color: var(--color-conflicto); }
+.tb-avatar[data-rol="mantenedor"] { background: var(--color-activo-fondo); color: var(--color-activo-texto); }
+
+.tb-comentar { display: grid; gap: 0.5rem; inline-size: 100%; margin-block-start: 0.5rem; }
+.tb-comentar textarea { resize: vertical; min-block-size: 88px; }
+.tb-comentar-pie { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.tb-comentar-estado { margin: 0; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); flex: 1 1 12rem; min-inline-size: 0; }
+.tb-comentar-estado[data-tipo="error"] { color: var(--color-bloqueado); }
+.tb-comentar-estado[data-tipo="ok"] { color: var(--color-activo-texto); }
+
+/* Propiedades */
+.tb-propiedades {
+  position: sticky;
+  inset-block-start: calc(var(--carcasa-barra, 56px) + 1rem);
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+.tb-propiedades h2 { margin: 0; }
+.tb-propiedades dl { margin: 0; display: grid; gap: 0.625rem; }
+/* Rótulo y valor en una fila; si el valor no cabe (texto grande, pantalla estrecha) baja bajo su rótulo. */
+.tb-propiedades dl > div { display: flex; flex-wrap: wrap; gap: 0.125rem 0.5rem; align-items: baseline; }
+.tb-propiedades dt { flex: 0 0 6rem; max-inline-size: 100%; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.tb-propiedades dd { flex: 1 1 6rem; margin: 0; font-size: var(--texto-cuerpo); min-inline-size: 0; overflow-wrap: break-word; }
+/* CRITICA-UX P1-4: «Planificada» no se parte; si el chip no cabe junto al rótulo, baja entero. */
+.tb-propiedades .tb-chip { white-space: nowrap; }
+.tb-propiedades .tb-responsable-nombre { white-space: normal; max-inline-size: none; }
+
+/* ---------- Reflujo ---------- */
+
+.tb[data-vista="linea"] :is(.tb-buscar, .tb-migas, .tb-vistas-guardadas) { display: none; }
+.tb[data-vista="linea"] .tb-herramientas { flex: 0 1 auto; }
+
+@media (width > 720px) {
+  .tb[data-vista="linea"] .tb-buscar[data-compacta] { display: flex; }
+  @container tb (max-width: 50.8rem) {
+    .tb .tb-buscar:not([data-compacta]) { display: none; }
+    .tb .tb-buscar[data-compacta] { display: flex; }
+  }
+}
+
+@media (max-width: 960px) {
+  .tb { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tb-ficha-esenciales { display: flex; }
+  .tb-ficha-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .tb-propiedades { position: static; }
+  .tb-boton-secciones { padding-inline: 0.5rem; }
+}
+
+@media (max-width: 760px) {
+  .tb-fila {
+    align-content: center;
+    padding-block: 0.5rem;
+  }
+  .tb-fila .tb-ref { min-inline-size: 0; }
+  .tb-fila-titulo { order: 2; flex-basis: 100%; }
+  .tb-fila-meta { order: 3; flex-basis: 100%; max-inline-size: 100%; justify-content: flex-start; margin-inline-start: 0; }
+  .tb-fila-meta .tb-hora { min-inline-size: 0; margin-inline-start: auto; }
+  .tb-responsable-nombre { max-inline-size: 7rem; }
+  /* El título, el alta y Filtro·Vista comparten la primera fila cuando caben. */
+  .pantalla.tb { padding-block-start: 0.25rem; }
+  .tb h1 { font-size: 1.25rem; }
+  .tb-cuenta-titulo { display: none; }
+  .tb-cabecera { flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; min-block-size: 0; margin-block-end: 0.375rem; }
+  /* La marca «Datos inventados» baja bajo el título si no cabe a su lado: nunca la tapa Filtro. */
+  .tb-cabecera-titulo { flex: 1 1 6rem; gap: 0 var(--espacio-1); }
+  .tb-cabecera-titulo h1 { font-size: var(--texto-cuerpo); }
+  .tb-migas, .tb-vistas-guardadas, .tb-alta-texto { display: none; }
+  .tb-alta.tb-boton { flex: 0 0 var(--objetivo-min); padding: 0; border-color: var(--color-linea); }
+  .tb[data-seccion="activos"] #tb-titulo:not(:focus-visible),
+  .tb[data-seccion="planificados"] #tb-titulo:not(:focus-visible),
+  .tb[data-seccion="todos"] #tb-titulo:not(:focus-visible) {
+    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .tb-marca-inventados { min-block-size: 22px; max-inline-size: 100%; white-space: normal; }
+  .tb-herramientas { display: contents; }
+  .tb-opciones { flex: none; }
+  .tb-modos { flex: 1 1 100%; }
+  .tb-boton-herramienta { min-inline-size: var(--boton-icono, 36px); padding-inline: 0.5rem; }
+  .tb-boton-herramienta > span:not(.tb-insignia) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tb-segmentado { flex: none; }
+  /* r2 P1-3: la ranura pide el ancho de la pastilla más larga con su relleno («Planificada 18», ~8.9rem en Túnel)
+     medido en rem. Al 100 % cabe junto a Lista·Tablero·Línea; con el texto ampliado ya no, y baja a su propio renglón
+     entero en vez de recortar el nombre de la columna (WCAG 1.4.4). */
+  .tb-ranura-columnas { flex: 1 1 9rem; min-inline-size: 0; }
+  /* r3 P1-2: en claro esa pastilla mide 126 px con su relleno y la ranura pide 8,5rem (136): a 320 táctil cabe junto
+     al segmentado (142 + 8 + 136 ≤ 288 px), que con 9rem bajaba la pastilla de fila. */
+  :root:not([data-modo="tunel"]) .tb-ranura-columnas { flex-basis: 8.5rem; }
+  /* El relleno deja sitio al anillo de foco dentro de la caja desplazable sin sumar alto a la fila. */
+  .tb-ranura-columnas .tb-columnas-selector { margin: -0.25rem 0; padding: 0.25rem; }
+  /* Selector de vista solo con iconos, como en la referencia; el nombre sigue en el árbol accesible. */
+  .tb-segmento-texto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tb-segmento > span { padding-inline: 0.625rem; }
+}
+
+/* La cadena decide por su propio ancho medido en rem (consulta de contenedor): con el texto al 200 % o en pantalla
+   estrecha, los seis nombres no caben y solo el del paso actual se ve, en su propio renglón a todo el ancho. */
+.tb-cadena { container-type: inline-size; }
+@container (max-width: 36rem) {
+  .tb-cadena-texto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tb-cadena-pasos { position: relative; padding-block-end: calc(0.875rem * 1.4 + 0.5rem); }
+  .tb-cadena-paso[aria-current="step"] .tb-cadena-texto {
+    position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: auto; block-size: auto;
+    overflow: visible; clip-path: none; white-space: normal; overflow-wrap: anywhere; line-height: 1.4;
+  }
+}
+
+@media (max-width: 600px) {
+  .tb-ficha-seccion { padding-inline: 1rem; }
+  .tb-responsable-nombre { max-inline-size: 6.5rem; }
+  .tb-fila-meta .tb-etiquetas { display: none; }
+}
+
+@media (max-width: 360px) {
+  .tb-cabecera-titulo { column-gap: 0; }
+  .tb-boton-secciones { gap: var(--espacio-1); padding-inline: var(--espacio-1); }
+  .tb-segmento > span { padding-inline: 0.625rem; }
+  .tb-boton-herramienta span:not(.tb-insignia) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Táctil: objetivos con el token del modo, --objetivo-min (tokens.css): 44 px en táctil y 56 en Túnel (brief v4 §2,
+   bloque común y r2 P2-2). */
+@media (pointer: coarse) {
+  .tb-boton, .tb-volver, .tb-lateral-enlace, .tb-casilla, .tb-pastilla > span, .tb-segmento > span,
+  .tb-chip-quitable, .tb-menu-rotulo-boton button, .tb-menu-selector > select { min-block-size: var(--objetivo-min); }
+  .tb-boton-herramienta, .tb-boton-icono { min-inline-size: var(--objetivo-min); }
+  /* Lista·Tablero·Línea: 44 de ancho (56 de alto en Túnel) por debajo de 360 px; tres de 56 dejarían 110 px a la
+     pastilla «Planificada 18» (142 px con su relleno, en Túnel) y la bajarían de fila. Es un solo control segmentado, como la barra
+     inferior. */
+  .tb-segmento > span { min-inline-size: var(--objetivo-toque); justify-content: center; }
+}
+
+/* r3 P2-1: desde 360 px caben tres segmentos de 56 junto a la ranura de la pastilla (170 + 8 + 144 ≤ 328): en Túnel,
+   56 × 56. Con el texto ampliado la pastilla baja de fila entera, nunca recortada. */
+@media (pointer: coarse) and (min-width: 360px) {
+  .tb-segmento > span { min-inline-size: var(--objetivo-min); }
+}
+
+/* CRITICA-UX P2-2: en Túnel la fila de la lista mide al menos 56 px (objetivo de campo) y su texto sube con los tokens. */
+[data-modo="tunel"] .tb-fila { min-block-size: 56px; }
+
+@media (width > 760px) {
+  [data-modo="tunel"] .tb[data-vista="tablero"] .tb-cabecera :is(.tb-opciones .tb-boton, .tb-segmento > span) {
+    min-block-size: var(--objetivo-min);
+  }
+  [data-modo="tunel"] .tb[data-vista="tablero"] .tb-segmentado { padding-block: 0; }
+}
+
+/* Con los objetivos de 56 px de Túnel, los márgenes compactos mantienen la primera tarjeta en pantalla. */
+@media (pointer: coarse) and (max-width: 760px) {
+  [data-modo="tunel"] .pantalla.tb { padding-block-start: 0; }
+  [data-modo="tunel"] .tb-cabecera { row-gap: var(--espacio-1); margin-block-end: 0; }
+  [data-modo="tunel"] .tb-cabecera-titulo { row-gap: 0; }
+  [data-modo="tunel"] .tb-segmentado { padding: 0; }
+}
+
+@media (pointer: coarse) and (max-width: 360px) {
+  /* Una fila corta para la marca de muestra evita partirla bajo el botón de Secciones. */
+  [data-modo="tunel"] .tb-cabecera:has(.tb-marca-inventados) { column-gap: calc(var(--espacio-1) / 2); }
+  [data-modo="tunel"] .tb-cabecera:has(.tb-marca-inventados) .tb-cabecera-titulo { display: contents; }
+  [data-modo="tunel"] .tb-cabecera:has(.tb-marca-inventados) #tb-titulo { flex: 1 1 min-content; min-inline-size: 0; }
+  [data-modo="tunel"] .tb-marca-inventados { order: 1; margin-inline-end: auto; }
+  [data-modo="tunel"] .tb-modos { order: 2; }
+}
+
+/* Movimiento reducido: los tokens de docs/diseno/movimiento.css ya pasan a 0 ms o a fundido; la mascota no recorre la pista. */
+@media (prefers-reduced-motion: reduce) {
+  .tb-cadena-relleno, .tb-cadena-mascota { transition: none; }
+  .tb-tarjeta[data-reciente] { animation: none; outline: 2px solid var(--color-activo-borde); }
+}
+
+/* TABLERO-INICIO: los controles secundarios ceden espacio al enlace y a los datos de la carga. */
+.tb-encuadre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-1) var(--espacio-2); min-inline-size: 0; }
+
+.tb-importar-boton.tb-boton {
+  min-block-size: var(--objetivo-min);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  text-align: start;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.tb-ultima-carga {
+  position: relative;
+  margin: 0;
+  min-inline-size: 0;
+  max-inline-size: 42ch;
+  font-size: var(--texto-etiqueta);
+  line-height: 1.25;
+  color: var(--color-tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.tb-ultima-carga summary { min-block-size: 24px; cursor: pointer; }
+/* r3 P2-2: con puntero táctil, el desplegable de empresas usa el objetivo del modo (44 px; 56 en Túnel en el teléfono;
+   44 en Túnel desde 721 px por la enmienda a ADR 0010). Conserva el triángulo nativo y centra el texto en su caja. */
+@media (pointer: coarse) {
+  .tb-ultima-carga summary { min-block-size: var(--objetivo-min); align-content: center; }
+}
+.tb-ultima-carga summary:focus-visible { outline: var(--borde-foco, 3px) solid var(--color-foco); outline-offset: 2px; }
+.tb-cuenta-empresas { white-space: nowrap; }
+.tb-ultima-carga ul {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 3;
+  max-block-size: min(12rem, 35vh);
+  overflow: auto;
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--sombra-flotante);
+  list-style: none;
+}
+.tb-alta-hoja.tb-boton { display: none; }
+
+@media (width > 760px) {
+  .tb-ultima-carga { flex: 0 1 15rem; }
+  @container tb-panel (max-width: 64rem) {
+    .tb-cabecera:has(.tb-ultima-carga) .tb-alta-texto { display: none; }
+    .tb-cabecera:has(.tb-ultima-carga) .tb-alta.tb-boton { flex: 0 0 var(--objetivo-min); padding: 0; }
+  }
+}
+
+@container tb (max-width: 50.8rem) {
+  .tb-cabecera:has(.tb-importar-boton) .tb-migas { display: none; }
+  .tb-alta-texto { display: none; }
+  .tb-alta.tb-boton { flex: 0 0 var(--objetivo-min); padding: 0; }
+}
+
+/* r3 P2-1: en el teléfono, con la última carga presente, el título y la marca de datos comparten fila con el resumen
+   (mitad izquierda y mitad derecha) en vez de apilarse. El mando del resumen ya mide su objetivo táctil (P2-2) y la
+   primera tarjeta sube lo que ocupaba la fila extra. Por debajo de 271 px manda la regla de P1-1, más abajo. */
+@media (min-width: 271px) and (max-width: 760px) {
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) {
+    grid-template-columns: auto minmax(0, 3fr) minmax(0, 2fr) auto;
+    margin-block-end: 0;
+  }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-importar-boton.tb-boton { grid-column: 2 / 4; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-opciones { grid-column: 4; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-encuadre { grid-column: 1 / 3; grid-row: 2; align-self: center; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-ultima-carga { grid-column: 3 / -1; grid-row: 2; align-self: center; padding-block: 0; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-modos { margin-block-start: 0; }
+}
+
+/* La hoja se monta fuera del contenedor del tablero. */
+@media (max-width: 760px) {
+  .tb-alta-hoja.tb-boton { display: inline-flex; margin-block-start: var(--espacio-2); }
+  .tb-cabecera:has(.tb-importar-boton) .tb-alta { display: none; }
+  .tb-cabecera:has(.tb-importar-boton) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 var(--espacio-1);
+  }
+  .tb-cabecera:has(.tb-importar-boton) .tb-cabecera-titulo { display: contents; }
+  .tb-cabecera:has(.tb-importar-boton) :is(.tb-boton-secciones, .tb-importar-boton, .tb-opciones) { grid-row: 1; }
+  .tb-cabecera:has(.tb-importar-boton) .tb-boton-secciones { grid-column: 1; }
+  .tb-cabecera:has(.tb-importar-boton) .tb-opciones { grid-column: 3; }
+  .tb-cabecera:has(.tb-importar-boton) :is(.tb-encuadre, .tb-ultima-carga, .tb-modos) { grid-column: 1 / -1; order: 0; }
+  .tb-importar-boton.tb-boton { grid-column: 2; padding: 0.125rem 0.25rem; }
+  .tb-ultima-carga { max-inline-size: none; padding-block: 2px; }
+  .tb-cabecera:has(.tb-importar-boton) .tb-modos { margin-block-start: var(--espacio-1); }
+}
+
+@media (max-width: 360px) {
+  .tb-importar-boton.tb-boton { padding-block: 0; line-height: 1.05; }
+  .tb-importar-boton > svg { display: none; }
+  .tb-ultima-carga { padding-block: 0; line-height: 1.1; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-modos { margin-block-start: 0; }
+  .tb-principal:has(.tb-ultima-carga) [data-selector] .tb-tablero-fila[aria-rowindex="2"] > .tb-celda { padding-block-start: 0; }
+}
+
+@media (max-width: 270px) {
+  .tb-cabecera:has(.tb-importar-boton) { grid-template-columns: minmax(0, 1fr) auto; }
+  .tb-cabecera:has(.tb-importar-boton) .tb-importar-boton { grid-column: 1 / -1; grid-row: 1; }
+  .tb-cabecera:has(.tb-importar-boton) :is(.tb-boton-secciones, .tb-opciones) { grid-row: 2; margin-block-start: var(--espacio-1); }
+  .tb-cabecera:has(.tb-importar-boton) .tb-opciones { grid-column: 2; flex-wrap: wrap; }
+  /* r3 P1-1: a 320 y 390 px al 200 % (160–195 px CSS) la barra inferior fija empieza en y≈242. La última carga sube
+     justo bajo Importar y los mandos bajan una fila: así el resumen queda entero por encima de la barra. */
+  .tb-cabecera:has(.tb-importar-boton) .tb-ultima-carga { grid-row: 2; margin-block-start: var(--espacio-1); }
+  /* r4 P1-1: aquí la lista abierta de empresas va en flujo normal, no flotando: con un nombre largo se lee entera y
+     se desplaza con la página por encima de la barra inferior, en vez de quedar recortada debajo. */
+  .tb-ultima-carga ul { position: static; max-block-size: none; margin-block-start: var(--espacio-1); box-shadow: none; hyphens: auto; }
+  /* r4 P2-1: con el resumen, el encuadre («Esta noche» y «Datos inventados») sube a la fila 3, a todo el ancho y antes
+     de la barra inferior. Dos columnas iguales: Secciones va en la fila 4 y Filtro y Vista comparten la fila 5 entera
+     (128 px útiles a 160 px CSS: 56 + 56 + hueco), sin solaparse con Secciones. El orden del DOM y del foco no cambia. */
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-encuadre { grid-column: 1 / -1; grid-row: 3; margin-block-start: var(--espacio-1); }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-boton-secciones { grid-column: 1; grid-row: 4; justify-self: start; }
+  .tb-cabecera:has(.tb-importar-boton):has(.tb-ultima-carga) .tb-opciones { grid-column: 1 / -1; grid-row: 5; flex-wrap: nowrap; justify-self: start; }
+}
+
+/* TMP-166 (enmienda a ADR 0010, 11-dic): en Túnel, desde 721 px, la cabecera del tablero no pasa de 44 px; los 56 se
+   quedan para el teléfono. La especificidad (0,3,0) es a propósito: gana al bloque «en obra» de PULIDO-PANTALLAS en
+   style.css, que conservaba aquí los 56 px hasta esta pieza. */
+@media (min-width: 721px) {
+  [data-modo="tunel"] .tb .tb-cabecera {
+    --objetivo-min: var(--objetivo-toque);
+    --objetivo-principal: var(--objetivo-toque);
+    --boton-alto-principal: var(--objetivo-toque);
+  }
+}
+
+.tb-nota-carga { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-1) var(--espacio-2); color: var(--color-tinta); }
+.tb-tarjeta[data-carga] { border-color: var(--color-activo-borde); box-shadow: inset 3px 0 0 var(--color-activo-borde); }
+.tb-chip-carga { background: var(--color-activo-fondo); border-color: var(--color-activo-borde); color: var(--color-activo-texto); font-weight: 600; }
+
+/* r4 P2-2: desde 1000 px, la cabecera interna de Tablero y Lista va en una fila (título, Importar, última carga, alta y
+   herramientas) cuando cabe. Las herramientas ya no piden su propio renglón (sin `flex-basis: 100%`) y los mandos
+   secundarios pasan a compactos: Filtro, Vista, el alta y Lista·Tablero·Línea muestran solo su icono y conservan el
+   nombre accesible con el texto oculto a la vista. Importar sigue rotulado y la última carga es la columna flexible.
+   Si no cabe, las herramientas bajan enteras a una segunda fila: nunca más de dos. Medido en tablero-inicio-r4.spec.ts. */
+@media (min-width: 1000px) {
+  .tb:not([data-vista="linea"]) .tb-cabecera { column-gap: var(--espacio-2); row-gap: var(--espacio-1); }
+  .tb:not([data-vista="linea"]) .tb-cabecera-titulo { flex: 0 1 auto; }
+  .tb:not([data-vista="linea"]) .tb-herramientas { flex: 1 1 auto; justify-content: flex-end; }
+  .tb:not([data-vista="linea"]) .tb-vistas-guardadas { margin-inline-end: 0; }
+  .tb:not([data-vista="linea"]) .tb-cabecera .tb-alta { margin-inline-start: 0; }
+  /* 13rem: el resumen cabe en dos renglones (40 px) y nunca pasa del alto de la fila. */
+  .tb:not([data-vista="linea"]) .tb-cabecera:has(.tb-ultima-carga) .tb-ultima-carga { flex: 1 1 13rem; min-inline-size: 13rem; max-inline-size: 20rem; }
+  .tb:not([data-vista="linea"]) .tb-cabecera:has(.tb-ultima-carga) .tb-alta-texto,
+  .tb:not([data-vista="linea"]) .tb-opciones .tb-boton-herramienta > span:not(.tb-insignia),
+  .tb:not([data-vista="linea"]) .tb-cabecera .tb-segmento-texto {
+    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .tb:not([data-vista="linea"]) .tb-cabecera:has(.tb-ultima-carga) .tb-alta.tb-boton,
+  .tb:not([data-vista="linea"]) .tb-opciones .tb-boton-herramienta {
+    flex: 0 0 auto; min-inline-size: var(--objetivo-min); padding-inline: 0; justify-content: center;
+  }
+  .tb:not([data-vista="linea"]) .tb-cabecera .tb-segmento > span { min-inline-size: var(--objetivo-min); justify-content: center; padding-inline: 0; }
+  /* Panel estrecho con la barra lateral abierta (panel de hasta 896 px, hasta unos 1220 px de ventana): las vistas
+     guardadas se sirven desde la hoja de Secciones, que ya las lista, y su botón aparece en la cabecera. Las migas
+     «Pilas › Trabajos» salen de la fila: el título ya dice dónde se está. */
+  @container tb-panel (max-width: 56rem) {
+    .tb:not([data-vista="linea"]) .tb-cabecera:has(.tb-importar-boton) .tb-migas { display: none; }
+    .tb:not([data-vista="linea"]) .tb-vistas-guardadas { display: none; }
+    .tb:not([data-vista="linea"]) .tb-boton-secciones[data-respaldo] { display: inline-flex; }
+    /* Así el título, la marca e Importar caben en la primera fila de 648 px útiles; la cuenta ya está en el lateral. */
+    .tb:not([data-vista="linea"]) .tb-cabecera-titulo { column-gap: var(--espacio-1); }
+    .tb:not([data-vista="linea"]) .tb-cuenta-titulo { display: none; }
+  }
+}
+
+/* P2-1 de REV-TABLERO-INICIO-r4 (arreglo exacto de la revisora): sin última carga, a 270 px CSS o menos, Filtro no cubre Secciones. */
+@media (max-width: 270px) {
+  .tb-cabecera:has(.tb-importar-boton):not(:has(.tb-ultima-carga)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tb-cabecera:has(.tb-importar-boton):not(:has(.tb-ultima-carga)) .tb-encuadre {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-block-start: var(--espacio-1);
+  }
+
+  .tb-cabecera:has(.tb-importar-boton):not(:has(.tb-ultima-carga)) .tb-boton-secciones {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .tb-cabecera:has(.tb-importar-boton):not(:has(.tb-ultima-carga)) .tb-opciones {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    flex-wrap: nowrap;
+    justify-self: start;
+  }
+}
+
+/* En el teléfono y la tableta estrecha, el enlace dice «Importar» para no partirse letra a letra en Túnel;
+   su nombre accesible sigue siendo «Importar reporte semanal» (aria-label). */
+.tb-importar-corto { display: none; }
+@media (max-width: 760px) {
+  .tb-importar-boton .tb-importar-largo { display: none; }
+  .tb-importar-boton .tb-importar-corto { display: inline; white-space: nowrap; }
+  .tb-importar-boton.tb-boton { overflow-wrap: normal; white-space: nowrap; }
+}

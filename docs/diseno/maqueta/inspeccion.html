@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-modo="tunel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161a1d">
+<title>Inspección en Modo Túnel · Ventana Segura (maqueta con datos inventados)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="maqueta.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-conflicto" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-bloqueado" viewBox="0 0 24 24"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2l-5.4-5.4V8.2Z"/><path d="M7.5 12h9"/></symbol>
+  <symbol id="i-aprobado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol>
+  <symbol id="i-pendiente" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" stroke-dasharray="3 2.6"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sin-red" viewBox="0 0 24 24"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.8 12.3a9.3 9.3 0 0 1 12.4 0M9.2 15.8a4.5 4.5 0 0 1 5.6 0M12 19.2v.01M3 3l18 18"/></symbol>
+  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cola" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+</svg>
+<div class="movil">
+  <p class="aviso-ejemplo"><strong>Ejemplo inventado.</strong> Nada aquí viene del Metro.</p>
+
+  <header class="movil-barra">
+    <a class="boton boton--icono" href="noche.html" aria-label="Volver a la noche"><svg class="icono" aria-hidden="true"><use href="#i-atras"/></svg></a>
+    <span class="titulo">Inspección</span>
+    <a class="red" href="#cola"><svg class="icono" aria-hidden="true"><use href="#i-sin-red"/></svg>Sin red · 3 en cola</a>
+  </header>
+
+  <main class="movil-cuerpo">
+    <div class="movil-cabecera">
+      <p class="dato suave">IOT-0422 · Ferrovía Andina</p>
+      <h1 class="rotulo">Bombas pluviales Río Seco</h1>
+      <div class="progreso"><span>4 de 6 puntos</span><span class="progreso-barra" aria-hidden="true"><i style="--v:66%"></i></span></div>
+    </div>
+
+    <section class="superficie punto punto--hecho" aria-label="Punto 3, respondido">
+      <div class="punto-resumen">
+        <p><span class="punto-num">3 · </span>Arranque de la bomba 1 en modo manual</p>
+        <span class="estado estado--aprobado"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Cumple</span>
+      </div>
+    </section>
+
+    <section class="superficie punto" aria-labelledby="p4">
+      <p class="punto-num">Punto 4 de 6</p>
+      <p class="punto-texto" id="p4">Arranque de la bomba 2 en modo manual</p>
+      <fieldset class="respuesta">
+        <legend>Resultado del punto 4</legend>
+        <label><input type="radio" name="p4" value="cumple"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Cumple</label>
+        <label><input type="radio" name="p4" value="no" checked><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>No cumple</label>
+        <label><input type="radio" name="p4" value="na"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>No aplica</label>
+      </fieldset>
+
+      <div class="hallazgo">
+        <div class="cabeza-estado">
+          <span class="estado estado--bloqueado"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Hallazgo crítico H-07</span>
+        </div>
+        <p>La bomba 2 no arranca: salta la protección térmica a los 4 s.</p>
+        <div class="foto" role="img" aria-label="Foto de ejemplo del tablero de la bomba 2; en la maqueta no hay imagen real">
+          <span class="sello">Foto 1 · 02:14</span>
+          <span class="sello">Ejemplo</span>
+        </div>
+        <p class="etiqueta">Guardada en el teléfono con hora y punto. Bloquea la entrega de vía hasta que se cierre.</p>
+        <div class="fila-botones">
+          <a class="boton" href="#"><svg class="icono" aria-hidden="true"><use href="#i-camara"/></svg>Otra foto</a>
+          <a class="boton" href="#"><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg>Editar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="superficie punto" aria-labelledby="p5">
+      <p class="punto-num">Punto 5 de 6</p>
+      <p class="punto-texto" id="p5">El flotador de alarma de nivel activa la señal en el PCC</p>
+      <fieldset class="respuesta">
+        <legend>Resultado del punto 5</legend>
+        <label><input type="radio" name="p5" value="cumple"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Cumple</label>
+        <label><input type="radio" name="p5" value="no"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>No cumple</label>
+        <label><input type="radio" name="p5" value="na"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>No aplica</label>
+      </fieldset>
+    </section>
+
+    <section class="superficie cola" id="cola" aria-labelledby="t-cola">
+      <h2 id="t-cola"><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg>Guardado sin red</h2>
+      <p class="etiqueta">Se envía solo cuando vuelva la señal. Puedes seguir trabajando.</p>
+      <ul>
+        <li><span class="dato">02:09</span><span>Respuesta del punto 3</span><span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>En cola</span></li>
+        <li><span class="dato">02:14</span><span>Hallazgo H-07</span><span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>En cola</span></li>
+        <li><span class="dato">02:14</span><span>Foto 1 de H-07 · 1,2 MB</span><span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>En cola</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie-accion">
+    <a class="boton boton--icono" href="#" aria-label="Punto anterior" style="min-height: var(--objetivo-principal); width: var(--objetivo-principal)"><svg class="icono" aria-hidden="true"><use href="#i-atras"/></svg></a>
+    <a class="boton boton--principal" href="#p5">Siguiente punto<svg class="icono" aria-hidden="true"><use href="#i-siguiente"/></svg></a>
+  </footer>
+</div>
+</body>
+</html>

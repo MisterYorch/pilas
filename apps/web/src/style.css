@@ -1,0 +1,815 @@
+@import "@ui-sdk/core/layer.css";
+@import "../../../docs/diseno/tokens.css";
+@import "../../../docs/diseno/movimiento.css";
+@import "./carcasa/fuentes.css";
+@import "./ui/ui.css";
+
+/* PULIDO-PANTALLAS (TMP-166, feedback v7 punto 6): en tableta y escritorio, Túnel no agranda los controles más allá
+ * de 44 px. Los objetivos de campo de 56–64 se quedan en el teléfono (hasta 720 px), donde se usan con guantes. */
+@media (min-width: 721px) {
+  [data-modo="tunel"] {
+    --objetivo-min: var(--objetivo-toque);
+    --objetivo-principal: var(--objetivo-toque);
+    --boton-alto-principal: var(--objetivo-toque);
+  }
+  /* La cabecera de la app (MARCA-Y-BURBUJA) y la del tablero (TABLERO-INICIO r2) están en obra esta noche:
+   * conservan sus objetivos de Túnel; sus medidas quedan en el HANDOFF de PULIDO-PANTALLAS para esas piezas. */
+  [data-modo="tunel"] :is(.barra, .tb-cabecera) {
+    --objetivo-min: 56px;
+    --objetivo-principal: 64px;
+    --boton-alto-principal: var(--boton-alto-lg);
+  }
+  /* El menú «Más» cuelga de la cabecera pero no es su barra: sigue la regla de 44. */
+  [data-modo="tunel"] .barra :is(.mas-popover, .hoja-cuerpo) {
+    --objetivo-min: var(--objetivo-toque);
+    --objetivo-principal: var(--objetivo-toque);
+    --boton-alto-principal: var(--objetivo-toque);
+  }
+}
+
+:root {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* La barra de navegación fija no tapa lo que recibe el foco ni el destino de un ancla. */
+html { scroll-padding-block-start: calc(var(--carcasa-navegacion) + var(--espacio-3)); }
+
+body {
+  margin: 0;
+  font-size: var(--texto-cuerpo);
+  line-height: var(--interlinea-cuerpo);
+}
+
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+h1 {
+  font: var(--peso-titular) var(--texto-titular) / var(--interlinea-titular) var(--fuente-titular);
+  letter-spacing: var(--tracking-titular);
+}
+
+h2 {
+  font: var(--peso-titular) var(--texto-encabezado) / var(--interlinea-titulo) var(--fuente-titular);
+  letter-spacing: var(--tracking-encabezado);
+}
+
+h3 {
+  font: var(--peso-fuerte) var(--texto-titulo) / var(--interlinea-titulo) var(--fuente-texto);
+  letter-spacing: -0.005em;
+}
+
+p { text-wrap: pretty; }
+
+a {
+  color: var(--color-acento-texto);
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.cifra {
+  font: var(--peso-fuerte) var(--texto-cifra) / 1 var(--fuente-dato);
+  font-variant-numeric: lining-nums tabular-nums slashed-zero;
+  letter-spacing: -0.03em;
+}
+
+.dato,
+time {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.dato { font-size: var(--texto-dato); }
+
+.etiqueta {
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlinea-etiqueta);
+  color: var(--color-tinta-suave);
+}
+
+.rotulo-seccion {
+  font: var(--peso-fuerte) var(--texto-rotulo-seccion) / var(--interlinea-etiqueta) var(--fuente-texto);
+  letter-spacing: var(--tracking-rotulo-seccion);
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+}
+
+.visualmente-oculto {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+}
+
+.carcasa {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  --carcasa-ancho: 76rem;
+  --margen-carcasa: var(--espacio-6);
+}
+
+.saltar {
+  position: absolute;
+  z-index: 40;
+  inset-block-start: var(--espacio-2);
+  inset-inline-start: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+}
+
+.saltar:not(:focus) { clip-path: inset(50%); }
+
+.barra-interior,
+.carcasa-creditos,
+.pantalla {
+  inline-size: 100%;
+  max-inline-size: var(--carcasa-ancho);
+  margin-inline: auto;
+  padding-inline: var(--margen-carcasa);
+}
+
+/* ---------- Cabecera v4: 56 px, logo a la izquierda, pastillas y controles a la derecha ---------- */
+/* La cabecera es más ancha que el contenido (1440 con 24 px de margen) para que todo quepa en una fila a 1280. */
+.barra .barra-interior { max-inline-size: var(--cabecera-ancho); }
+
+@media (width > 720px) {
+  .barra .barra-interior { padding-inline: var(--espacio-5); }
+}
+
+.barra {
+  position: sticky;
+  container-type: inline-size;
+  inset-block-start: 0;
+  z-index: 20;
+  border-block-end: 1px solid var(--vidrio-borde);
+  background: var(--vidrio-fondo);
+  backdrop-filter: blur(var(--vidrio-desenfoque)) saturate(1.3);
+}
+
+.barra-interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--espacio-3);
+  min-block-size: calc(var(--carcasa-barra) - 1px); /* + el filo de 1 px = 56 (52 en el móvil) */
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-block-size: calc(var(--carcasa-barra) - 1px);
+  color: var(--color-tinta);
+}
+
+.barra-controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  min-block-size: calc(var(--carcasa-barra) - 1px);
+}
+
+/* Pastillas de navegación en la cabecera (escritorio) */
+.navegacion { min-inline-size: 0; }
+
+.navegacion-lista {
+  display: flex;
+  flex-wrap: wrap; /* con zoom o texto ampliado bajan a otra fila antes que salirse de la pantalla */
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navegacion-enlace {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: var(--boton-alto-md);
+  padding-inline: var(--espacio-3);
+  border: 0;
+  border-radius: var(--radio-md);
+  background: transparent;
+  color: var(--color-tinta-suave);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1 var(--fuente-texto);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--mov-rapido), background-color var(--mov-rapido);
+}
+
+.navegacion-enlace:is([aria-current], [data-destino-activo]) { color: var(--color-activo-texto); }
+
+.barra .navegacion-enlace[href^="/auditar"] .navegacion-texto {
+  max-inline-size: 10ch;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+@media (1000px <= width < 1100px) {
+  .barra .navegacion-enlace[href^="/auditar"] { padding-inline: var(--espacio-1); }
+
+  @container (width >= 56rem) {
+    .barra .navegacion-enlace[href^="/auditar"] .navegacion-texto { max-inline-size: 8ch; }
+  }
+}
+
+.segmento-texto,
+.navegacion-texto,
+.navegacion-icono {
+  position: relative;
+  z-index: 1;
+}
+
+/* El activo es una pastilla pastel que se desliza (layoutId). Sin subrayado de color. */
+.pildora-activa {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-activo-fondo);
+}
+
+[data-modo="tunel"] .pildora-activa { box-shadow: inset 0 0 0 1px var(--color-activo-borde); }
+
+@media (hover: hover) {
+  .navegacion-enlace:not([aria-current], [data-destino-activo]):hover {
+    background: var(--color-superficie-alta);
+    color: var(--color-tinta);
+  }
+}
+
+/* Icono de destino (barra inferior): máscara del catálogo de docs/diseno/iconos, color = texto */
+.navegacion-icono {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  background: currentColor;
+  mask: var(--icono) center / contain no-repeat;
+}
+
+.navegacion-icono[data-icono="interestacion"] { --icono: url("../../../docs/diseno/iconos/interestacion.svg"); }
+.navegacion-icono[data-icono="excel"] { --icono: url("../../../docs/diseno/iconos/excel.svg"); }
+.navegacion-icono[data-icono="verificar"] { --icono: url("../../../docs/diseno/iconos/verificar.svg"); }
+.navegacion-icono[data-icono="checklist"] { --icono: url("../../../docs/diseno/iconos/checklist.svg"); }
+.navegacion-icono[data-icono="traspaso"] { --icono: url("../../../docs/diseno/iconos/traspaso.svg"); }
+.navegacion-icono[data-icono="aprobado"] { --icono: url("../../../docs/diseno/iconos/aprobado.svg"); }
+.navegacion-icono[data-icono="mas"] {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Ccircle cx='2.5' cy='7' r='1.2'/%3E%3Ccircle cx='7' cy='7' r='1.2'/%3E%3Ccircle cx='11.5' cy='7' r='1.2'/%3E%3C/svg%3E");
+}
+
+/* Segmentado (rol en línea y pestañas): carril hundido con pastilla blanca */
+.segmentado {
+  display: inline-flex;
+  padding: var(--carril-relleno);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie-hundida);
+}
+
+.segmento {
+  position: relative;
+  min-block-size: var(--objetivo-min);
+  padding-inline: var(--espacio-3);
+  border: 0;
+  border-radius: calc(var(--radio-lg) - var(--carril-relleno));
+  background: transparent;
+  color: var(--color-tinta-suave);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1 var(--fuente-texto);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--mov-rapido);
+}
+
+.segmento[data-checked] { color: var(--color-tinta); }
+
+@media (hover: hover) {
+  .segmento:not([data-checked]):hover { color: var(--color-tinta); }
+}
+
+.pildora-segmento {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-superficie);
+  box-shadow: inset 0 0 0 1px var(--color-linea-suave); /* filo, no sombra: la sombra es solo para lo flotante */
+}
+
+[data-tema="oscuro"] .pildora-segmento { background: var(--color-activo-fondo); }
+
+/* Buscar (Ctrl+K) y guía (Ctrl+J) de MONTAJE: botones de icono de la escala v4 */
+.barra-herramientas { display: flex; align-items: center; }
+/* La guía llega envuelta en un div: sin caja de línea propia, no crece con el texto ampliado ni descentra la pastilla. */
+.barra-herramientas > div { display: flex; }
+
+.control.barra-herramienta {
+  position: relative;
+  justify-content: center;
+  inline-size: var(--boton-icono);
+  min-inline-size: 0;
+  block-size: var(--boton-icono);
+  min-block-size: 0;
+  padding: 0;
+  border-radius: var(--radio-pildora);
+  color: var(--color-tinta-suave);
+}
+
+/* El inset parte de la caja interior: el «- 1px» compensa el borde para que el toque efectivo sea 44 × 44 (REV3-V4 P2-1). */
+.control.barra-herramienta::before { content: ""; position: absolute; inset: min(0px, calc((var(--boton-icono) - var(--objetivo-toque)) / 2 - 1px)); }
+
+@media (hover: hover) { .control.barra-herramienta:hover { color: var(--color-tinta); } }
+
+.carcasa-creditos { padding-block: var(--espacio-3) var(--espacio-5); color: var(--color-tinta-suave); }
+
+.pausa-animaciones {
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+  margin-block: var(--espacio-2);
+}
+
+/* El mismo disparador de rol en Planificación y Túnel. */
+.chip-rol {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: max(var(--objetivo-toque), var(--boton-icono));
+  padding-inline: var(--espacio-2);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1 var(--fuente-texto);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido);
+}
+
+.chip-rol[data-popup-open] { border-color: var(--color-linea-control); }
+
+@media (hover: hover) { .chip-rol:hover { background: var(--color-superficie-alta); } }
+
+.rol-menu.ui-popover {
+  inline-size: max-content;
+  min-inline-size: 10rem;
+  max-inline-size: calc(100vw - 2 * var(--espacio-2));
+  max-block-size: var(--available-height, 80dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--espacio-2);
+}
+
+.rol-opcion {
+  display: grid;
+  grid-template-columns: var(--icono-tam) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio-2);
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+  padding: var(--espacio-1) var(--espacio-2);
+  border-radius: var(--radio-md);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / var(--interlinea-titulo) var(--fuente-texto);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.rol-opcion > span:last-child { grid-column: 2; }
+.rol-opcion[aria-checked="true"] { background: var(--color-activo-fondo); color: var(--color-activo-texto); }
+.rol-opcion[data-highlighted] { outline: var(--borde-foco) solid var(--color-foco); outline-offset: calc(-1 * var(--borde-foco)); }
+
+.rol-pausa { display: flex; }
+.rol-separador { margin-block: var(--espacio-1); border-block-start: 1px solid var(--color-linea); }
+
+@media (width > 720px) {
+  .barra .navegacion-lista { justify-content: space-evenly; }
+  .barra-controles { flex: 1 0 auto; justify-content: space-evenly; }
+  .barra-conexion { display: flex; align-items: center; gap: var(--espacio-1); }
+  /* Trabajos tiene su propia entrada de búsqueda. Conserva el espacio del botón en la cabecera. */
+  .barra-herramientas { flex: 0 0 var(--objetivo-toque); }
+  .barra-controles .control.barra-herramienta,
+  .barra-controles .estado-sincronizacion__boton { min-inline-size: var(--objetivo-toque); }
+  .barra .pilas-tren-toggle { min-inline-size: var(--carcasa-barra); justify-content: center; }
+}
+
+@container (width >= 75rem) {
+  /* La etiqueta puede cambiar al volver la red o al sincronizar. Su ancho queda reservado. */
+  .barra .estado-sincronizacion__boton::after { inline-size: 12ch; }
+}
+
+@media (720px < width < 1000px) {
+  .barra .navegacion { flex: 0 0 100%; }
+  .barra .navegacion-enlace { min-inline-size: calc(3 * var(--objetivo-toque) + var(--espacio-5)); }
+}
+
+@media (min-width: 1000px) {
+  .barra .navegacion { flex: 1 0 auto; }
+  .barra .navegacion-enlace {
+    min-inline-size: var(--objetivo-toque);
+    min-block-size: var(--boton-alto-sm);
+    padding-block: 0;
+    padding-inline: var(--pastilla-relleno);
+  }
+
+  /* La pastilla mide 32 px. Su área de toque llega a 44 px. */
+  .barra .navegacion-enlace::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--boton-alto-sm) - var(--objetivo-toque)) / 2) 0;
+  }
+
+  @container (width < 75rem) {
+    .barra .barra-interior { padding-inline: var(--espacio-2); column-gap: var(--espacio-1); }
+    .barra .pilas-tren-toggle__dibujo { inline-size: var(--objetivo-toque); }
+  }
+
+  /* El texto ampliado conserva los cinco destinos arriba y los mandos abajo, en orden de Tab. */
+  @container (width < 56rem) {
+    .barra-interior {
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      justify-content: space-evenly;
+    }
+    .barra .navegacion {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding-block: var(--espacio-2);
+    }
+    .barra .navegacion-lista { justify-content: space-between; }
+    .barra-controles { display: contents; }
+  }
+
+  @container (1200px <= width < 56rem) {
+    .barra .estado-sincronizacion__boton {
+      display: inline-flex;
+      gap: var(--espacio-1);
+      inline-size: auto;
+      padding-inline: var(--espacio-3);
+    }
+    .barra .estado-sincronizacion__boton::after {
+      content: attr(title);
+      inline-size: 16ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  /* La vista que entra o sale se desplaza en x; clip (no hidden) corta ese desborde sin crear un contenedor
+   * de scroll, así que el desplazamiento vertical, sticky y los anillos de foco interiores siguen igual. */
+  overflow-x: clip;
+}
+
+.contenido:focus-visible { outline-offset: calc(-1 * var(--borde-foco)); }
+
+.pantalla {
+  padding-block: var(--espacio-6) var(--espacio-7);
+}
+
+.pantalla > .ui-volver { margin-block-start: var(--espacio-4); }
+.pantalla-volver { padding-block: var(--espacio-4) 0; }
+
+.pantalla-vacia {
+  max-inline-size: var(--medida-lectura);
+  margin-block: var(--espacio-3) 0;
+  color: var(--color-tinta-suave);
+}
+
+/* ---------- Hoja (ui-sdk Drawer): el Drawer mueve la hoja y el velo; aquí solo forma y color ---------- */
+.hoja-velo {
+  background: var(--velo);
+  backdrop-filter: blur(var(--velo-desenfoque));
+}
+
+.hoja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  inline-size: 100%;
+  max-inline-size: var(--hoja-ancho-max);
+  max-block-size: 85dvh;
+  margin-inline: auto;
+  padding: var(--espacio-2) var(--espacio-4) calc(var(--espacio-5) + env(safe-area-inset-bottom));
+  border-start-start-radius: var(--radio-xl);
+  border-start-end-radius: var(--radio-xl);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-flotante);
+  color: var(--color-tinta);
+  overscroll-behavior: contain;
+}
+
+.hoja-asa {
+  align-self: center;
+  inline-size: 36px;
+  block-size: 4px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-linea);
+}
+
+.hoja-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.hoja-titulo {
+  flex: 1 1 min-content;
+  overflow-wrap: break-word;
+  font: var(--peso-titular) var(--texto-encabezado) / var(--interlinea-titulo) var(--fuente-titular);
+  letter-spacing: var(--tracking-encabezado);
+}
+
+.hoja-descripcion {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.hoja-cuerpo {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.hoja-lista {
+  display: grid;
+  gap: var(--espacio-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (not (pointer: fine)) {
+  .atajos-carcasa { display: none; }
+}
+
+.hoja-enlace {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-1);
+  align-content: center;
+  min-block-size: calc(var(--objetivo-principal) + var(--espacio-4));
+  padding-block: var(--espacio-2);
+  padding-inline: var(--espacio-4) var(--espacio-7);
+  border-radius: var(--radio-lg);
+  color: var(--color-tinta);
+  font: var(--peso-fuerte) var(--texto-cuerpo) / 1.2 var(--fuente-texto);
+  text-decoration: none;
+}
+
+button.hoja-enlace {
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hoja-enlace::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--espacio-5);
+  inline-size: 8px;
+  block-size: 8px;
+  border-block-start: 1.75px solid var(--color-tinta-suave);
+  border-inline-end: 1.75px solid var(--color-tinta-suave);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.hoja-enlace-detalle {
+  color: var(--color-tinta-suave);
+  font: var(--peso-normal) var(--texto-etiqueta) / var(--interlinea-etiqueta) var(--fuente-texto);
+}
+
+.hoja-enlace[aria-current="page"] {
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+}
+
+@media (hover: hover) {
+  .hoja-enlace:not([aria-current="page"]):hover { background: var(--color-superficie-alta); }
+}
+
+.ui-popover.mas-popover {
+  inline-size: min(320px, calc(100vw - 2 * var(--espacio-3)));
+  padding: var(--espacio-2);
+  border-radius: var(--radio-lg);
+}
+
+.mas-popover .hoja-enlace {
+  min-block-size: var(--objetivo-toque);
+  padding-block: var(--espacio-1);
+  border-radius: var(--radio-md);
+  overflow-wrap: anywhere;
+}
+
+/* Botón «Cerrar» de la hoja: secundario pequeño */
+.hoja .control {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--boton-alto);
+  padding-inline: var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1 var(--fuente-texto);
+  cursor: pointer;
+}
+
+/* Control genérico v1 que aún usan pantallas y laboratorios: secundario de la escala v4 */
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-block-size: var(--boton-alto);
+  padding-inline: var(--espacio-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: var(--peso-fuerte) var(--texto-etiqueta) / 1 var(--fuente-texto);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido);
+}
+
+.control[data-pressed] {
+  border-color: var(--color-activo-borde);
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+}
+
+@media (hover: hover) {
+  .control:not([data-pressed]):hover { background: var(--color-superficie-alta); }
+}
+
+/* Entre 721 y 999 px las pastillas van debajo de los mandos. */
+@media (720px < width < 1000px) {
+  .barra .navegacion {
+    order: 3;
+    flex-basis: 100%;
+    padding-block-end: var(--espacio-2);
+  }
+}
+
+/* ---------- Móvil (≤ 720): cabecera de 52 px que se va con el scroll y barra inferior flotante ---------- */
+@media (max-width: 720px) {
+  .carcasa {
+    --margen-carcasa: var(--espacio-4);
+    --carcasa-barra: var(--carcasa-barra-movil);
+  }
+
+  .barra { position: relative; }
+  .barra-conexion { display: contents; }
+  .carcasa-creditos { display: none; }
+  .barra-interior { column-gap: var(--espacio-2); }
+  /* Paso de 44 entre botones de 40: las áreas de toque se tocan sin solaparse. */
+  .barra-controles,
+  .barra-herramientas { gap: var(--espacio-1); }
+
+  .navegacion.ui-barra-inferior { --objetivo-min: var(--dock-item-alto); }
+
+  /* P1-2 (WCAG 1.4.4 y 1.4.10): los destinos se reparten en una fila mientras quepan con su objetivo mínimo; con texto
+   * ampliado o zoom, bajan a otra fila en vez de salirse del dock, y una etiqueta que no cabe sola parte su texto.
+   * El alto real se mide en App.tsx (--dock-reserva) para reservarlo en el contenido y en el scroll del foco. */
+  .navegacion.ui-barra-inferior { border-radius: calc(var(--dock-item-alto) / 2 + var(--espacio-1)); }
+
+  .navegacion .navegacion-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .navegacion .navegacion-lista > li {
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .navegacion .navegacion-enlace {
+    flex-direction: column;
+    gap: 3px;
+    inline-size: 100%;
+    min-inline-size: var(--objetivo-ancho-min);
+    min-block-size: var(--dock-item-alto);
+    padding-inline: var(--espacio-3);
+    border-radius: var(--radio-pildora);
+    font-size: var(--texto-dock);
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .navegacion .pildora-activa { border-radius: var(--radio-pildora); }
+
+  /* Misma reserva que ocupa la barra inferior: el final de la página y el foco quedan siempre por encima. */
+  .contenido { padding-block-end: calc(var(--dock-reserva) + var(--espacio-5)); }
+
+  html {
+    scroll-padding-block-start: var(--espacio-3);
+    scroll-padding-block-end: var(--dock-reserva);
+  }
+
+  .pantalla { padding-block-start: var(--espacio-5); }
+}
+
+@media (max-width: 720px) {
+  /* La búsqueda conserva su botón en móvil. El disparador de la guía queda montado para Ctrl+J. */
+  .barra-herramientas > div { display: contents; }
+  .barra-herramientas button[aria-keyshortcuts^="Control+J"] { display: none; }
+}
+
+@media (max-width: 480px) {
+  .barra-interior {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .barra-controles {
+    justify-content: space-between;
+    margin-inline-start: 0;
+  }
+
+  .barra-controles > :not(.chip-rol) { flex: none; }
+  .barra .pilas-tren-toggle__dibujo { inline-size: var(--objetivo-toque); }
+}
+
+/* 360 px o menos: los destinos aprietan el relleno; la letra sigue en 14 px (P1-2). */
+@media (max-width: 360px) {
+  .barra .barra-interior { padding-inline: var(--espacio-2); }
+  .barra-interior { column-gap: var(--espacio-1); }
+  .barra .pilas-logo[data-variante="simbolo"] { inline-size: var(--espacio-5); }
+  /* Dictamen REV2-V4 P2-3: el dock se acerca al borde (8 px) y cada destino deja 2 px por lado. Con eso, en Túnel
+   * al 100 % los cuatro caben en una fila y al 200 % en dos («Cumplimiento» y «Más» comparten la segunda), en vez
+   * de tres filas que ocupaban el 37 % del alto a 320 × 480. El objetivo sigue en 56 × 56 y la letra no baja. */
+  .navegacion.ui-barra-inferior[data-fija] { inset-inline: var(--espacio-2); padding-inline: 3px; }
+  .navegacion .navegacion-enlace { padding-inline: 2px; }
+}
+
+/* Escritorio: la cabecera mantiene su escala compacta también en Túnel (que en escritorio es el oscuro). */
+@media (width > 720px) {
+  .barra .navegacion-enlace,
+  .barra .segmento { font-size: var(--texto-etiqueta); } /* 14; 16 en Túnel (regla de 14 y 16) */
+}
+
+@media (720px < width < 1000px) {
+  [data-modo="tunel"] .barra .navegacion-enlace { padding-inline: var(--espacio-2); }
+}
+
+@media (max-width: 720px) {
+  [data-modo="tunel"] { --boton-icono: 40px; }
+  [data-modo="tunel"] .navegacion .navegacion-icono { display: none; }
+}
+
+/* Alto contraste del sistema: los fondos desaparecen, así que la pastilla pasa a un contorno. */
+@media (forced-colors: active) {
+  .pildora-activa,
+  .pildora-segmento { outline: 2px solid CanvasText; outline-offset: -2px; }
+}
+
+/* CRITICA-FIX-A r2 (P1-2): un navegador de escritorio estrechado a 320 px conserva su barra de desplazamiento clásica y
+ * deja 305 px. En Túnel, el logo y los controles (botones de 40) no cabían y la cabecera saltaba a dos filas de 103 px,
+ * que bajaban la primera tarjeta del tablero a y = 221. Aquí la cabecera se acerca al borde (4 px) y quita el hueco
+ * extra del grupo de búsqueda; ningún botón ni área de toque cambia de tamaño. Va aparte del bloque de 360 px para no
+ * pisar las líneas que cambia CRITICA-FIX-B en ese bloque. */
+@media (max-width: 340px) {
+  [data-modo="tunel"] .barra .barra-interior { padding-inline: var(--espacio-1); column-gap: 0; }
+  [data-modo="tunel"] .barra .barra-herramientas { margin-inline-end: 0; }
+}
+
+/* MARCA-V3 en la cabecera (REV2-V4 P2-5): el tren conserva su dibujo de 78 × 33 y su área de toque de 44, también en
+ * Túnel, para que la fila siga en 52 px (los objetivos de 56 son de campo, dentro de Inspección). */
+.barra .pilas-tren-toggle { --marca-objetivo: var(--objetivo-toque); }

@@ -1,0 +1,27 @@
+/* Sección «Mascota» de /sistema (OF-MASCOTA, TMP-116): solo composición; la mascota y los rieles traen su estilo. */
+.sistema-mascota .ui-boton { --alto: max(var(--objetivo-toque), var(--objetivo-min)); }
+
+.sistema-animadas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sistema-animadas li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--espacio-1);
+  min-inline-size: 0;
+  /* Aire arriba para el humo y el salto, que salen de la caja de la mascota. */
+  padding: var(--espacio-4) var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie-alta);
+  text-align: center;
+}
+.sistema-animadas__nombre { font-weight: var(--peso-fuerte); font-size: var(--texto-etiqueta); }
+.sistema-tamanos { display: inline-flex; flex-wrap: wrap; align-items: end; gap: var(--espacio-3); }
+.sistema-tamanos__muestra { display: inline-flex; align-items: center; gap: var(--espacio-2); }
+.sistema-subtitulo { margin: var(--espacio-2) 0 0; font-size: var(--texto-titulo); }

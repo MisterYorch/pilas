@@ -1,0 +1,335 @@
+/*
+ * Tokens de «Pilas» v4 «suave» (TMP-72, ADR 0010 en borrador). Fuente normativa: frontmatter de DESIGN.md.
+ * v4 sustituye la paleta v2/v3: claro pastel con fondo crema y Túnel en oscuro suave, al estilo de la
+ * referencia DePaso del propietario. Se conservan TODOS los nombres que ya consumen las pantallas; solo
+ * cambian los valores. Los nombres nuevos (activo, principal, borde de estado, línea 1, marca) se suman.
+ * Razón de cada valor: docs/diseno/SISTEMA-DE-DISENO.md §Tokens v4 y DESIGN.md.
+ * Contraste medido con: node docs/diseno/contraste.mjs
+ *
+ * Dos ejes independientes, mismo nombre de token, distintos valores:
+ *   data-tema="claro" | "oscuro"          (Planificación; por defecto claro)
+ *   data-modo="tunel"                      (oscuro suave, tipo algo mayor y objetivos de campo grandes)
+ * Los componentes nunca preguntan por el tema: solo leen variables.
+ *
+ * Prohibido en v4: ciruela, amarillo chaleco y cualquier saturado chillón; subrayados de color para el activo;
+ * rayas laterales de color; degradados decorativos; sombras duras. El rojo Metro (--color-marca) es solo marca,
+ * salvo el trazo fino de la línea «Ahora» (--color-ahora-trazo, enmienda de ADR 0010).
+ *
+ * En apps/web las fuentes se empaquetan en local (sin red en el túnel, ADR 0003/0004).
+ */
+
+:root,
+[data-tema="claro"] {
+  color-scheme: light;
+
+  /* Superficies: crema pastel, tarjetas blancas, capa elevada tostada */
+  --color-fondo: #f8f8f5;
+  --color-superficie: #ffffff;
+  --color-superficie-alta: #f2f1ec;     /* elevada: hover, chip neutro, tarjeta dentro de tarjeta */
+  --color-superficie-hundida: #eeede7;  /* carril de segmentados y pistas */
+  --color-linea: #d4d3cc;               /* borde fino de tarjetas, chips y botones secundarios (decorativo) */
+  --color-linea-suave: #e5e4de;         /* divisores */
+  --color-linea-control: #80847e;       /* contorno de campos de texto y casillas: 3:1 sobre superficie */
+  --color-tinta: #1f211f;
+  --color-tinta-suave: #5f635e;
+  --color-tinta-tenue: #676b65;         /* marcadores de posición y metadatos secundarios, 4.5:1 sobre superficie */
+
+  /* Acción principal: grafito con texto blanco (en Túnel, verde pastel con texto oscuro) */
+  --color-principal: #222222;
+  --color-principal-hover: #363836;
+  --color-sobre-principal: #ffffff;
+
+  /* Alias v1 del acento: hoy es la acción principal. Nunca amarillo chaleco */
+  --color-acento: #222222;
+  --color-acento-hover: #363836;
+  --color-sobre-acento: #ffffff;
+  --color-acento-texto: #26603b;   /* enlaces y acento en texto: verde bosque de la señal libre */
+  --color-foco: #2f5bb5;
+
+  /* Activo: verde pastel «señal libre» (pestaña, pastilla y filtro elegidos) */
+  --color-activo-fondo: #dff3bc;
+  --color-activo-texto: #16331f;
+  --color-activo-borde: #b8df82;
+  --color-activo-icono: #26603b;
+
+  /* Estados de seguridad: chip suave (fondo + texto + borde) y siempre con forma o palabra además del color */
+  --color-conflicto: #8a530b;          /* ámbar suave */
+  --color-conflicto-fondo: #fef6e4;
+  --color-conflicto-borde: #f2d694;
+  --color-bloqueado: #a53129;          /* peligro suave, derivado del rojo Metro */
+  --color-bloqueado-fondo: #fdeeec;
+  --color-bloqueado-borde: #f4c4be;
+  --color-aprobado: #1e4627;           /* positivo */
+  --color-aprobado-fondo: #ecf7db;
+  --color-aprobado-borde: #b8df82;
+  --color-pendiente: #244376;          /* informativo: azul de la Línea 1 */
+  --color-pendiente-fondo: #e9eef7;
+  --color-pendiente-borde: #c5d3ea;
+
+  /* Línea unifilar */
+  --color-via: #1f211f;
+  --color-linea-1: #244376;        /* azul oficial del diagrama de la Línea 1 */
+  --color-rejilla: #e5e4de;
+  --color-rejilla-menor: #efeee9;
+  --color-acento-borde: #4f7f2e;   /* borde de un control elegido (3:1); nunca subrayado */
+  --color-acento-canto: #d4d3cc;   /* canto de la tecla de campo */
+  --color-ahora: #a53129;
+
+  /* Marca: rojo Metro solo en logo y librea del tren. Nunca subrayado, borde lateral ni relleno grande */
+  --color-marca: #e6223d;
+  /* Única excepción funcional (enmienda de ADR 0010, 10-dic 03:00): el trazo fino de 1 px de la línea «Ahora» de la
+   * unifilar. Su rótulo sigue en --color-ahora, que da AA como texto en los dos temas. */
+  --color-ahora-trazo: var(--color-marca);
+
+  /* Vidrio suave, solo en lo flotante (cabecera fija, barra inferior, hojas) */
+  --vidrio-fondo: rgb(255 255 255 / 0.9);
+  --vidrio-borde: rgb(31 33 31 / 0.07);
+  --velo: rgb(31 33 31 / 0.28);    /* fondo tras una hoja abierta */
+}
+
+[data-tema="oscuro"],
+[data-modo="tunel"] {
+  color-scheme: dark;
+
+  /* Grafito cálido y acentos de baja saturación para trabajar con poca luz. */
+  --color-fondo: #211f1d;
+  --color-superficie: #2b2825;
+  --color-superficie-alta: #36312d;
+  --color-superficie-hundida: #252220;
+  --color-linea: #92877c;
+  --color-linea-suave: #49423c;
+  --color-linea-control: #a89b8e;
+  --color-tinta: #f5ede3;
+  --color-tinta-suave: #c7bbae;
+  --color-tinta-tenue: #b6aa9f;
+
+  --color-principal: #c3d2a9;
+  --color-principal-hover: #d5e1be;
+  --color-sobre-principal: #23281d;
+
+  --color-acento: #c3d2a9;
+  --color-acento-hover: #d5e1be;
+  --color-sobre-acento: #23281d;
+  --color-acento-texto: #cddab8;
+  --color-foco: #b1c9eb;
+
+  --color-activo-fondo: #414839;
+  --color-activo-texto: #e1eccd;
+  --color-activo-borde: #9eac84;
+  --color-activo-icono: #c3d2a9;
+
+  --color-conflicto: #ecd3a5;
+  --color-conflicto-fondo: #43392d;
+  --color-conflicto-borde: #b29a72;
+  --color-bloqueado: #f1bfb7;
+  --color-bloqueado-fondo: #453331;
+  --color-bloqueado-borde: #bb8d88;
+  --color-aprobado: #d3e2b7;
+  --color-aprobado-fondo: #3b4433;
+  --color-aprobado-borde: #9eac84;
+  --color-pendiente: #c7d5eb;
+  --color-pendiente-fondo: #353b46;
+  --color-pendiente-borde: #8e9fba;
+
+  --color-via: #f5ede3;
+  --color-linea-1: #a9bfdf;
+  --color-rejilla: #46403a;
+  --color-rejilla-menor: #302b27;
+  --color-acento-borde: #c3d2a9;
+  --color-acento-canto: #92877c;
+  --color-ahora: #f1bfb7;
+
+  --color-marca: #ef5163;
+
+  --vidrio-fondo: rgb(43 40 37 / 0.96);
+  --vidrio-borde: rgb(220 206 192 / 0.12);
+  --velo: rgb(24 20 18 / 0.64);
+}
+
+:root {
+  /*
+   * Tipografía v4: Geist para todo (títulos en 600–700 con interletrado ligeramente negativo) y Geist Mono
+   * para códigos, horas, versiones y cifras. Newsreader se retira de la UI. Mínimo 14 px en interfaz.
+   */
+  --fuente-titular: "Geist Variable", "Geist", system-ui, sans-serif;
+  --fuente-texto: "Geist Variable", "Geist", system-ui, sans-serif;
+  --fuente-dato: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --fuente-rotulo: var(--fuente-titular); /* alias v1 */
+
+  /* Escala por roles. Planificación: base 16 px. Títulos contenidos: la jerarquía la dan peso y espacio */
+  --texto-titular: 1.75rem;        /* 28 · título de pantalla, uno por pantalla */
+  --texto-cifra: 2.25rem;          /* 36 · cifra grande en Geist Mono */
+  --texto-encabezado: 1.25rem;     /* 20 · encabezado de bloque */
+  --texto-titulo: 1.0625rem;       /* 17 · título de tarjeta o de fila */
+  --texto-cuerpo: 1rem;            /* 16 */
+  --texto-etiqueta: 0.875rem;      /* 14 · metadatos y controles compactos (mínimo de interfaz) */
+  --texto-rotulo-seccion: 0.875rem;/* 14 · rótulo de grupo en versalitas suaves */
+  --texto-dato: 0.875rem;          /* 14 · horas, códigos y cifras de columna */
+  --texto-rotulo: var(--texto-titular); /* alias v1 */
+
+  --interlinea-titular: 1.15;
+  --interlinea-titulo: 1.25;
+  --interlinea-cuerpo: 1.5;
+  --interlinea-etiqueta: 1.4;
+  --tracking-titular: -0.022em;
+  --tracking-encabezado: -0.012em;
+  --tracking-rotulo-seccion: 0.04em;
+
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+  --peso-titular: 650;
+
+  /* Espacio (rejilla de 4) */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  /* Objetivos táctiles: 36 con puntero fino, 44 táctil, 56 en Túnel (campo) */
+  --objetivo-min: 36px;
+  --objetivo-principal: 40px;
+  --objetivo-toque: 44px;          /* área de toque mínima de un botón de icono, aunque se vea de 36 */
+
+  /* Radios v4: suaves y muy redondeados */
+  --radio-sm: 8px;    /* chips */
+  --radio-md: 12px;   /* botones y campos */
+  --radio-lg: 16px;   /* tarjetas pequeñas */
+  --radio-xl: 24px;   /* tarjetas y hojas */
+  --radio-popover: 20px;
+  --radio-pildora: 999px;
+
+  /* Placa de empresa */
+  --placa-alto: 22px;
+  --placa-ancho-min: 28px;
+  --placa-texto: 0.875rem;
+  --placa-tracking: 0.02em;
+  --placa-borde: 1px;
+
+  /* Botones: escala única 32 (sm) · 36 (md, escritorio) · 40 (md táctil) · 48 (principal móvil).
+   * Teclas de campo de 56–64 solo dentro de Inspección en Túnel. */
+  --boton-alto-sm: 32px;
+  --boton-alto-md: 36px;
+  --boton-alto-tactil: 40px;
+  --boton-alto-lg: 48px;
+  --boton-alto: var(--boton-alto-md);          /* alias v1 */
+  --boton-alto-principal: var(--boton-alto-md); /* alias v1 */
+  --boton-relleno: 14px;
+  --boton-hueco: 6px;
+  --boton-texto: 0.875rem;
+  --boton-icono: 36px;             /* botón de icono en escritorio (40 táctil) */
+  --icono-tam: 18px;
+  --boton-tesela: var(--boton-alto); /* alias v1 */
+  --boton-separador: 1px;
+  --tecla-canto: 2px;
+  --tecla-hundido: 1px;
+
+  /* Malla de la unifilar */
+  --malla-horas: 7;
+  --malla-cortes-por-hora: 4;
+  --trazo-recorrido: 3px;
+
+  /* Elevación: capas tonales; sombra suave solo para lo que flota */
+  --sombra-flotante: 0 10px 30px rgb(31 33 31 / 0.08), 0 2px 8px rgb(31 33 31 / 0.05);
+  --sombra-pildora: 0 1px 2px rgb(31 33 31 / 0.06), 0 1px 1px rgb(31 33 31 / 0.04);
+  --vidrio-desenfoque: 16px;
+  --velo-desenfoque: 2px;
+  --borde-foco: 2px;
+
+  /* Movimiento: los valores viven en movimiento.css; estos son alias v1 */
+  --duracion-corta: 120ms;
+  --duracion-media: 200ms;
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-maestra: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Carcasa v4 */
+  --carcasa-barra: 56px;           /* 52 en móvil */
+  --carcasa-barra-movil: 52px;
+  --cabecera-ancho: 1440px;        /* la cabecera es más ancha que el contenido para caber en una fila a 1280 */
+  --carcasa-navegacion: 56px;      /* en escritorio la navegación vive en la cabecera */
+  --carcasa-ancho: 1200px;
+  --texto-marca: 1.0625rem;
+  --texto-dock: 0.875rem;          /* 14 · etiquetas de la barra inferior, también a 360 px o menos */
+  --carril-relleno: 3px;           /* hueco entre el carril y su pastilla */
+  --pastilla-relleno: 10px;        /* relleno horizontal de los destinos directos de escritorio */
+  --pildora-marca-alto: 0px;       /* v4: sin subrayado de color en el activo */
+  --pildora-marca-separacion: 0px;
+  --dock-ancho-max: 440px;
+  --dock-separacion: 12px;         /* del borde de la pantalla a la barra inferior flotante */
+  --hoja-ancho-max: 560px;
+  --objetivo-ancho-min: 48px;      /* ancho mínimo de un destino de la barra inferior (56 en Túnel) */
+  --dock-item-alto: 48px;          /* alto de un destino de la barra inferior (56 en Túnel) */
+  /* Alto de la barra inferior (destino + relleno + filo) y lo que reserva abajo para que nunca tape el foco
+   * (WCAG 2.4.11). La guarda de foco de App.tsx mide la caja real por si el texto la agranda. */
+  --dock-alto: calc(var(--dock-item-alto) + 2 * var(--espacio-1) + 2 * 1px);
+  --dock-reserva: calc(var(--dock-alto) + var(--dock-separacion) + var(--espacio-3) + env(safe-area-inset-bottom));
+
+  /* Ancho de lectura y puntos de reflujo (referencia; CSS no los usa en @media) */
+  --medida-lectura: 68ch;
+  --corte-movil: 720px;
+  --corte-escritorio: 1024px;
+}
+
+/* Táctil: botones de 40 y objetivos de 44 */
+@media (pointer: coarse) {
+  :root {
+    --objetivo-min: 44px;
+    --objetivo-principal: 48px;
+    --boton-alto: var(--boton-alto-tactil);
+    --boton-alto-principal: var(--boton-alto-lg);
+    --boton-icono: 40px;
+  }
+}
+
+[data-modo="tunel"] {
+  /* Modo Túnel: guantes, una mano, poca luz. Tipo algo mayor; nada baja de 16 px; objetivos de campo grandes */
+  --texto-titular: 1.875rem;       /* 30 */
+  --texto-cifra: 2.5rem;           /* 40 */
+  --texto-encabezado: 1.375rem;    /* 22 */
+  --texto-titulo: 1.1875rem;       /* 19 */
+  --texto-cuerpo: 1.125rem;        /* 18 */
+  --texto-etiqueta: 1rem;          /* 16 */
+  --texto-rotulo-seccion: 1rem;    /* 16 */
+  --texto-dato: 1rem;              /* 16 */
+  --interlinea-cuerpo: 1.45;
+  --objetivo-min: 56px;
+  --objetivo-principal: 64px;
+  --espacio-entre-objetivos: 12px;
+  --placa-alto: 28px;
+  --placa-ancho-min: 40px;
+  --placa-texto: 1rem;
+  --boton-alto: var(--boton-alto-tactil);      /* 40 en escritorio; 48 en el móvil (abajo) */
+  --boton-alto-principal: var(--boton-alto-lg);
+  --boton-relleno: 16px;
+  --boton-hueco: 8px;
+  --boton-texto: 1rem;
+  --icono-tam: 22px;
+  --sombra-flotante: 0 12px 32px rgb(0 0 0 / 0.42), 0 2px 8px rgb(0 0 0 / 0.3);
+  --sombra-pildora: 0 1px 2px rgb(0 0 0 / 0.3);
+  --texto-dock: 1rem;              /* 16: la regla de 16 en el túnel */
+  --objetivo-ancho-min: 56px;
+  --dock-item-alto: 56px;
+}
+
+/* Túnel en el móvil: objetivos de campo grandes (botones de 48 y principal de 56) */
+@media (max-width: 720px) {
+  [data-modo="tunel"] {
+    --boton-alto: var(--boton-alto-lg);
+    --boton-alto-principal: 56px;
+  }
+}
+
+[data-tema="oscuro"] {
+  --sombra-flotante: 0 12px 32px rgb(0 0 0 / 0.42), 0 2px 8px rgb(0 0 0 / 0.3);
+  --sombra-pildora: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-corta: 0ms;
+    --duracion-media: 0ms;
+  }
+}

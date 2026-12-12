@@ -1,0 +1,66 @@
+/* Fuente: MOVIMIENTO.md. Cada valor combina duración, curva y, si aplica, retraso.
+ * v2 (TMP-42, ADR 0005): curva maestra y tokens de la carcasa. Los resortes no caben en CSS y viven
+ * en apps/web/src/carcasa/movimiento-reglas.ts; apps/web/test/movimiento.test.ts exige que coincidan. */
+:root {
+  --mov-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --mov-rapido: 160ms var(--mov-curva);
+
+  /* Carcasa: cambio de pantalla y lista → detalle (la hoja y su velo los mueve el Drawer con RESORTE_HOJA) */
+  --mov-pantalla: 160ms var(--mov-curva);
+  --mov-pantalla-salida: 120ms var(--mov-curva);
+  --mov-pantalla-desplazamiento: 6px;
+  --mov-pantalla-desplazamiento-salida: 4px;
+  --mov-detalle: 200ms var(--mov-curva);
+  --mov-detalle-salida: 160ms var(--mov-curva);
+  --mov-detalle-desplazamiento: 24px;
+  --mov-detalle-desplazamiento-salida: 18px;
+
+  --mov-riel: 1000ms cubic-bezier(0.77, 0, 0.175, 1);
+  --mov-trazo: 1200ms cubic-bezier(0.77, 0, 0.175, 1) 250ms;
+  --mov-reordenar: 600ms cubic-bezier(0.87, 0, 0.13, 1);
+  --mov-reordenar-retraso-max: 100ms;
+  --mov-lamina: 700ms cubic-bezier(0.7, 0.05, 0.13, 1);
+  --mov-titulos: 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  --mov-titulos-retraso-entre-lineas: 100ms;
+  --mov-sello: 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mov-fundido: 120ms linear;
+
+  /* v4 (TMP-72): primitivas e indicador. Bucles y trazos fuera del tope de 220 ms solo en estos momentos. */
+  --mov-progreso: 420ms var(--mov-curva);      /* barra de progreso y su marcador */
+  --mov-visto: 420ms var(--mov-curva);         /* el visto del indicador se dibuja al quedar al día */
+  --mov-senal: 1200ms linear;                  /* barras 1 → 2 → 3 en bucle mientras sincroniza */
+  --mov-latido: 1600ms var(--mov-curva);       /* punto vivo de «En curso» */
+  --mov-giro: 700ms linear;                    /* giro de carga del botón */
+  --mov-tren: 360ms var(--mov-curva);          /* el tren rueda hasta la boca del túnel */
+  --mov-tren-luz: 200ms var(--mov-curva) 120ms; /* y enciende sus ventanas */
+}
+
+/* Movimiento reducido: sin desplazamientos; lo que cambia de pantalla se funde en 120 ms. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mov-rapido: 0ms linear;
+    --mov-pantalla: 120ms linear;
+    --mov-pantalla-salida: 0ms linear;
+    --mov-pantalla-desplazamiento: 0px;
+    --mov-pantalla-desplazamiento-salida: 0px;
+    --mov-detalle: 120ms linear;
+    --mov-detalle-salida: 0ms linear;
+    --mov-detalle-desplazamiento: 0px;
+    --mov-detalle-desplazamiento-salida: 0px;
+    --mov-riel: 0ms linear;
+    --mov-trazo: 0ms linear;
+    --mov-reordenar: 0ms linear;
+    --mov-reordenar-retraso-max: 0ms;
+    --mov-lamina: 0ms linear;
+    --mov-titulos: 0ms linear;
+    --mov-titulos-retraso-entre-lineas: 0ms;
+    --mov-sello: 0ms linear;
+    --mov-progreso: 0ms linear;
+    --mov-visto: var(--mov-fundido);
+    --mov-senal: 1600ms linear;                /* solo fundido: las barras laten juntas */
+    --mov-latido: 0ms linear;
+    --mov-giro: 1200ms linear;                 /* el giro pasa a latido de opacidad */
+    --mov-tren: 0ms linear;
+    --mov-tren-luz: var(--mov-fundido);
+  }
+}

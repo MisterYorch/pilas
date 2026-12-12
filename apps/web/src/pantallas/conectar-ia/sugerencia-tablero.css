@@ -1,0 +1,10 @@
+.ia-distintivo-tablero {
+  background: var(--color-pendiente-fondo);
+  color: var(--color-pendiente);
+  align-self: start;
+  justify-self: start;
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-1) var(--espacio-2);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlinea-etiqueta);
+}

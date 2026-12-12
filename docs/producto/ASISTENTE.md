@@ -1,0 +1,9 @@
+# La guía de Pilas
+
+Abre la guía con **Ctrl+J** o **Cmd+J**. Una orden conocida, como «Choques de esta noche», consulta su fuente habitual y muestra los pasos. Una pregunta libre, como «¿Qué trabajos afectan a la bomba?», busca en el índice local del rol activo.
+
+**Cómo encuentra coincidencias.** Un *embedding* es una lista de números que representa el significado de un texto. Pilas usa **Xenova/multilingual-e5-small q8** para convertir la pregunta y las fichas del índice en vectores y comparar su cercanía. Así puede encontrar textos que usan palabras distintas. Si el modelo semántico no está disponible, **BM25** ordena las fichas por coincidencia de palabras. La guía muestra el método que usó y se abstiene cuando la coincidencia es insuficiente.
+
+**Qué devuelve.** Muestra textos del registro, la fuente y un enlace por ID a la intervención o a la ficha del índice. Si escribes un código de orden o IOT con guiones, la guía exige que coincida completo. El catálogo y los puntos de checklist aportan requisitos de trabajo. Las reglas llevan su referencia y el aviso de validación con el Metro. Los hallazgos muestran su estado y abren el registro de la intervención en el punto correspondiente. Las fallas e incidentes proceden de los antecedentes indexados. El historial permanece en la pestaña abierta y se borra al recargar o cambiar de rol.
+
+**Por qué local y sin LLM.** El servidor de Pilas hace la búsqueda en la propia máquina. La descarga inicial trae solo los archivos del modelo. Con esos archivos instalados, la búsqueda funciona sin acceso a Internet. Un teléfono necesita conectarse al servidor local para hacer consultas nuevas. La guía rellena plantillas con datos del registro para que cada afirmación se pueda verificar en la fuente. Una coincidencia orienta la revisión, y las compuertas de Pilas siguen determinando qué se puede aprobar o liberar.

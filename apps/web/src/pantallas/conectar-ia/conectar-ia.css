@@ -1,0 +1,289 @@
+.ia-conexion {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
+  color: var(--color-tinta);
+  overflow-wrap: anywhere;
+}
+
+.ia-cabecera {
+  display: grid;
+  gap: var(--espacio-2);
+  max-inline-size: 69ch;
+}
+
+.ia-conexion h1,
+.ia-conexion h2,
+.ia-conexion h3,
+.ia-conexion p {
+  margin: 0;
+}
+
+.ia-conexion h2 {
+  font-size: var(--texto-encabezado);
+  line-height: var(--interlinea-titulo);
+  letter-spacing: var(--tracking-encabezado);
+}
+
+.ia-conexion h3 {
+  font-size: var(--texto-titulo);
+  line-height: var(--interlinea-titulo);
+}
+
+/* PULIDO-PANTALLAS r3 (TMP-166): una sola columna a cualquier anchura, con 16 px entre tarjetas. Lado a lado, la
+ * actividad (vacía o con llamadas) nunca mide lo mismo que el acceso y dejaba 111–149 px vacíos dentro de «Últimas
+ * llamadas» a 1024 y 1280 (P2-1 de r2) o la columna derecha vacía bajo ella (F2 de ENSAYO-IA). */
+.ia-paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "acceso" "actividad" "herramientas";
+  align-items: start;
+  gap: var(--espacio-4);
+}
+
+.ia-acceso { grid-area: acceso; }
+.ia-actividad { grid-area: actividad; }
+.ia-herramientas { grid-area: herramientas; }
+
+.ia-herramientas > .ia-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--espacio-5);
+  align-items: start;
+}
+
+.ia-columna,
+.ia-panel,
+.ia-formulario,
+.ia-clave-nueva {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-4);
+  min-inline-size: 0;
+}
+
+.ia-panel {
+  background: var(--color-superficie);
+  border-radius: var(--radio-xl);
+  padding: var(--espacio-5);
+}
+
+.ia-clave-nueva {
+  background: var(--color-pendiente-fondo);
+  color: var(--color-pendiente);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-4);
+}
+
+.ia-campo {
+  display: grid;
+  gap: var(--espacio-2);
+  min-inline-size: 0;
+  font-weight: var(--peso-medio);
+}
+
+.ia-campo-doble {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.ia-campo-doble .ia-campo {
+  flex: 1 1 15rem;
+}
+
+/* F3 de ENSAYO-IA (TMP-166): con la letra de Túnel la dirección no cabía junto al botón y se cortaba a 1280 y a 390. El
+ * campo ocupa toda la fila y «Copiar dirección» baja. */
+[data-modo='tunel'] .ia-campo-doble .ia-campo {
+  flex-basis: 100%;
+}
+
+.ia-input {
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  /* Sin relleno vertical: el alto lo da el objetivo (44, o 56 en Túnel en el teléfono); con relleno, el texto de 18 px de
+   * Túnel lo subía a 44,09 (PULIDO-PANTALLAS r2, TMP-166). */
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-weight: var(--peso-normal);
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.ia-conexion .ia-codigo,
+.ia-conexion code {
+  font-family: var(--fuente-dato);
+}
+
+.ia-conexion code {
+  font-size: var(--texto-dato);
+  color: var(--color-tinta-suave);
+}
+
+/* F3 de ENSAYO-IA (TMP-166): la dirección y la clave son códigos y van con la letra de dato (14, o 16 en Túnel). Con la de
+ * cuerpo de Túnel (18), la dirección necesitaba 330 px en un campo de 300 a 390 y se cortaba aun ocupando toda la fila. */
+.ia-input.ia-codigo {
+  font-size: var(--texto-dato);
+}
+
+.ia-permiso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  cursor: pointer;
+}
+
+.ia-checkbox {
+  flex: 0 0 auto;
+  inline-size: 24px;
+  block-size: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+}
+
+.ia-checkbox[data-checked] {
+  background: var(--color-activo-fondo);
+  border-color: var(--color-activo-borde);
+  color: var(--color-activo-texto);
+}
+
+.ia-conexion :is(.ia-input, .ia-permiso, .ui-boton, summary) {
+  min-block-size: var(--objetivo-toque);
+  scroll-margin-block: 96px;
+}
+
+/* PULIDO-PANTALLAS r2 (TMP-166): los 56 px de campo de Túnel solo en el teléfono; desde 721 px los campos, «Copiar
+ * dirección» y «Crear clave» miden 44, como el resto de Túnel en tableta y escritorio. */
+@media (max-width: 720px) {
+  [data-modo='tunel'] .ia-conexion :is(.ia-input, .ia-permiso, .ui-boton, summary) {
+    min-block-size: 56px;
+  }
+}
+
+.ia-conexion :is(.ia-input, .ia-checkbox, summary, a):focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.ia-formulario > .ui-boton {
+  justify-self: start;
+}
+
+.ia-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ia-lista > li {
+  display: grid;
+  gap: var(--espacio-1);
+  border-block-start: 1px solid var(--color-linea-suave);
+  padding-block: var(--espacio-3);
+}
+
+.ia-lista > li.ia-fila {
+  display: flex;
+}
+
+.ia-lista > li:last-child {
+  padding-block-end: 0;
+}
+
+.ia-fila,
+.ia-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.ia-fila {
+  justify-content: space-between;
+}
+
+.ia-acciones {
+  margin-block-start: var(--espacio-2);
+}
+
+.ia-meta {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlinea-etiqueta);
+}
+
+.ia-estado {
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-suave);
+  padding: var(--espacio-1) var(--espacio-2);
+  font-size: var(--texto-etiqueta);
+}
+
+.ia-estado[data-estado='pendiente'] {
+  background: var(--color-pendiente-fondo);
+  color: var(--color-pendiente);
+}
+
+.ia-estado:is([data-estado='aceptado'], [data-estado='aceptada']) {
+  background: var(--color-aprobado-fondo);
+  color: var(--color-aprobado);
+}
+
+.ia-texto-propuesta {
+  white-space: pre-wrap;
+}
+
+.ia-conexion summary {
+  align-content: center;
+  color: var(--color-acento-texto);
+  cursor: pointer;
+}
+
+.ia-conexion a {
+  color: var(--color-acento-texto);
+}
+
+.ia-conexion .ia-aviso:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.ia-conexion :is(.ia-aviso:not(:empty), .ia-error, .ia-no-disponible) {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background: var(--color-pendiente-fondo);
+  color: var(--color-pendiente);
+}
+
+.ia-conexion .ia-error {
+  background: var(--color-bloqueado-fondo);
+  color: var(--color-bloqueado);
+}
+
+@media (max-width: 720px) {
+  .ia-herramientas > .ia-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ia-panel {
+    padding: var(--espacio-4);
+  }
+}
+
+.ia-rest { overflow-wrap: anywhere; }
+
+/* Instrucciones para el agente (copiar y pegar en Deska, Claude o Codex). */
+.ia-instrucciones { display: grid; gap: var(--espacio-2); margin-block-start: var(--espacio-3); }
+.ia-instrucciones h3 { margin: 0; }
+.ia-pasos { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--espacio-1); }
+.ia-instrucciones-texto { inline-size: 100%; min-block-size: 12rem; resize: vertical; white-space: pre-wrap; padding: var(--espacio-2); }
+.ia-instrucciones > .ia-campo { font-weight: 600; }

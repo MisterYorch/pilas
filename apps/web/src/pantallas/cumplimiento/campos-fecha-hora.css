@@ -1,0 +1,75 @@
+.campo-fecha-hora {
+  --alto-campo-fecha-hora: var(--objetivo-min);
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  max-inline-size: 100%;
+  min-block-size: var(--alto-campo-fecha-hora);
+  padding-inline: var(--espacio-1);
+  outline: 1px solid var(--color-linea-control);
+  outline-offset: -1px;
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+
+.campo-fecha-hora > input[role="spinbutton"] {
+  flex: 0 1 auto;
+  inline-size: 2.7ch;
+  min-inline-size: 2ch;
+  min-block-size: var(--alto-campo-fecha-hora);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+  text-align: center;
+}
+
+.campo-fecha-hora > input[data-type="year"] {
+  inline-size: 4.5ch;
+  min-inline-size: 4ch;
+}
+
+.campo-fecha-hora > input[role="spinbutton"]::placeholder {
+  color: var(--color-tinta-suave);
+  opacity: 1;
+}
+
+.campo-fecha-hora[aria-invalid="true"] {
+  outline-color: var(--color-bloqueado);
+}
+
+.campo-fecha-error {
+  margin: 0;
+  color: var(--color-bloqueado);
+  font-size: var(--texto-etiqueta);
+}
+
+.campo-fecha-error:empty {
+  position: absolute;
+}
+
+.campo-fecha-hora + .campo-fecha-error:not(:empty) {
+  margin-block-start: var(--espacio-1);
+}
+
+@media (pointer: coarse) {
+  .campo-fecha-hora > input[role="spinbutton"] {
+    min-inline-size: var(--objetivo-toque);
+  }
+}
+
+[data-modo="tunel"] .campo-fecha-hora > input[role="spinbutton"] {
+  inline-size: max(2.7ch, var(--objetivo-min));
+  min-block-size: var(--objetivo-min);
+}
+
+[data-modo="tunel"] .campo-fecha-hora > input[data-type="year"] {
+  inline-size: max(4.5ch, var(--objetivo-min));
+}

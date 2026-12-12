@@ -1,0 +1,344 @@
+.auditar {
+  --objetivo-min: var(--objetivo-toque);
+  overflow-wrap: anywhere;
+}
+
+.auditar .ui-boton {
+  --alto: var(--objetivo-toque);
+}
+
+.auditar p {
+  margin: 0;
+}
+
+.auditar-encabezado {
+  display: grid;
+  gap: var(--espacio-2);
+  padding-block-end: var(--espacio-2);
+}
+
+.auditar-encabezado p,
+.auditar-config p {
+  max-inline-size: var(--medida-lectura);
+  color: var(--color-tinta-suave);
+}
+
+.auditar-consulta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--espacio-3);
+  padding-block: var(--espacio-4);
+}
+
+.auditar-fecha,
+.auditar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--espacio-3);
+}
+
+.auditar-fecha > [data-slot="field"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.auditar label,
+.auditar legend {
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.auditar label {
+  display: block;
+  margin-block-end: var(--espacio-1);
+}
+
+.auditar-input {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--objetivo-min);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 1px solid var(--color-linea-control); /* v4: campo de texto, frontera ≥ 3:1 (TMP-72) */
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+}
+
+.auditar-ajustes {
+  display: contents;
+}
+
+.auditar-ajustes > .auditar-desplegar {
+  justify-self: end;
+}
+
+.auditar-ajustes [data-slot="collapsible-panel"] {
+  grid-column: 1 / -1;
+}
+
+/* Desplegables v4 (TMP-104): chevrón que gira, sin subrayado. */
+.auditar-chevron {
+  flex-shrink: 0;
+  transition: rotate var(--mov-rapido);
+}
+
+.auditar-desplegar[aria-expanded="true"] .auditar-chevron {
+  rotate: 180deg;
+}
+
+.auditar-config {
+  display: grid;
+  gap: var(--espacio-4);
+  margin-block-start: var(--espacio-3);
+  padding: var(--espacio-5);
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+.auditar-config fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.auditar-config legend {
+  margin-block-end: var(--espacio-2);
+  padding: 0;
+}
+
+.auditar-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--espacio-3);
+}
+
+.auditar .auditar-error {
+  color: var(--color-bloqueado);
+}
+
+.auditar-estado {
+  min-block-size: 1.5em;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.auditar-cabecera-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-1) var(--espacio-4);
+  margin-block: var(--espacio-3);
+}
+
+.auditar-cabecera-lista p {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+/* v4 (TMP-104): cada intervención es una tarjeta blanca de radio 20 sobre el crema, sin borde ni sombra. */
+.auditar-lista {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: none var(--mov-reordenar);
+}
+
+.auditar-tarjeta {
+  padding: var(--espacio-4) var(--espacio-5);
+  border-radius: var(--radio-popover);
+  background: var(--color-superficie);
+}
+
+/* Una línea encima de cada grupo de cifras iguales (P2-13): la cifra se oculta en sus filas. */
+.auditar .auditar-empate {
+  margin-block: var(--espacio-3) var(--espacio-2);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+}
+
+.auditar-fila:first-child > .auditar-empate {
+  margin-block-start: 0;
+}
+
+.auditar-resumen {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.23fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--espacio-2) var(--espacio-4);
+}
+
+.auditar-puntaje {
+  display: grid;
+  gap: var(--espacio-1);
+  font-size: var(--texto-etiqueta);
+}
+
+.auditar-cifra {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.auditar-valor {
+  font-size: var(--texto-encabezado);
+  line-height: var(--interlinea-titulo);
+}
+
+.auditar-puntaje > p:first-child span {
+  white-space: nowrap;
+}
+
+.auditar-puntaje > p:nth-child(2) {
+  color: var(--color-tinta-suave);
+}
+
+.auditar-trabajo h3 {
+  margin-block-end: var(--espacio-1);
+}
+
+.auditar-meta,
+.auditar-metodo {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.auditar-enlace {
+  justify-self: end;
+}
+
+.auditar-explicacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--espacio-2) var(--espacio-4);
+  margin-block-start: var(--espacio-3);
+  padding-block-start: var(--espacio-2);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.auditar-motivo {
+  font-size: var(--texto-cuerpo);
+}
+
+.auditar-evidencia {
+  display: contents;
+}
+
+@media (max-width: 320px) {
+  .auditar .auditar-resumen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auditar-enlace {
+    justify-self: start;
+  }
+}
+
+.auditar-evidencia [data-slot="collapsible-panel"] {
+  grid-column: 1 / -1;
+}
+
+.auditar-fuentes {
+  justify-self: end;
+}
+
+.auditar-detalle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie-alta);
+}
+
+.auditar-detalle dt {
+  font-weight: var(--peso-fuerte);
+}
+
+.auditar-detalle dd {
+  margin: 0;
+}
+
+.auditar-detalle dd > ul {
+  margin: 0;
+  padding-inline-start: var(--espacio-4);
+}
+
+.auditar-detalle small {
+  display: block;
+  margin-block-start: var(--espacio-1);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.auditar-antecedentes {
+  display: grid;
+  gap: var(--espacio-2);
+  margin-block-start: var(--espacio-3);
+}
+
+.auditar-antecedentes > .busqueda-boton { justify-self: start; }
+.auditar-antecedentes .busqueda-ayuda-puntaje,
+.auditar-antecedentes .busqueda-antecedentes { margin-block-start: 0; }
+
+.auditar .auditar-metodo,
+.auditar .auditar-vacio {
+  margin-block: var(--espacio-3);
+  max-inline-size: var(--medida-lectura);
+}
+
+@media (max-width: 680px) {
+  .auditar {
+    padding-block-start: var(--espacio-3);
+  }
+
+  .auditar-encabezado {
+    padding-block-end: var(--espacio-3);
+  }
+
+  .auditar-encabezado p {
+    font-size: var(--texto-etiqueta);
+  }
+
+  .auditar-consulta {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--espacio-3);
+  }
+
+  .auditar-ajustes > .auditar-desplegar {
+    justify-self: start;
+  }
+
+  .auditar-resumen {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .auditar-trabajo {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .auditar-explicacion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-1);
+  }
+
+  .auditar-fuentes {
+    justify-self: start;
+  }
+
+  .auditar-tarjeta {
+    padding-inline: var(--espacio-4);
+  }
+}

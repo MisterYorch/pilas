@@ -1,0 +1,79 @@
+/* Mascota animada (TMP-116). Cada estado tiene un gesto de hasta 400 ms con sus retrasos.
+ * La pausa global y el movimiento reducido muestran la pose fija. */
+
+.pilas-animada {
+  --pa-humo-quieto: 0.8;
+  display: inline-grid;
+  flex: none;
+  vertical-align: middle;
+  line-height: 0;
+}
+/* La mascota y su capa (humo y chispas) comparten la misma celda y la misma rejilla de 64. */
+.pilas-animada > * { grid-area: 1 / 1; }
+
+.pa-capa { display: block; overflow: visible; pointer-events: none; }
+.pa-capa * { transform-box: fill-box; transform-origin: center; }
+
+/* La respiración se apoya en las ruedas. */
+.pilas-animada .m-figura { transform-origin: 50% 100%; }
+
+/* Pose quieta: el humo se ve y las chispas solo existen al moverse. */
+.pilas-animada .pa-humo circle { opacity: var(--pa-humo-quieto); }
+.pilas-animada .pa-chispa { opacity: 0; }
+
+/* Sin red: atenuada; la insignia de señal tachada queda a plena tinta. */
+.pilas-animada[data-estado="sin-red"] .m-figura { opacity: 0.55; filter: saturate(0.4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-animaciones-pausadas])) .pilas-animada[data-movimiento-animado="breve"] {
+    --mov-mascota-escalon: calc(var(--mov-marca-gesto) / 8);
+
+    /* reposo: respiración y parpadeo */
+    &[data-estado="reposo"] .m-figura { animation: pa-respira var(--mov-tren); }
+    &[data-estado="reposo"] .m-ojos { animation: pilas-parpadeo var(--mov-rapido); }
+
+    /* marcha: vaivén leve, vapor escalonado y chispas pequeñas en las ruedas */
+    &[data-estado="marcha"] .m-postura { animation: pilas-vaiven var(--mov-tren); }
+    &[data-estado="marcha"] .pa-humo circle { animation: pa-humo var(--mov-detalle) backwards; }
+    &[data-estado="marcha"] .pa-humo .pa-humo-2 { animation-delay: var(--mov-mascota-escalon); }
+    &[data-estado="marcha"] .pa-humo .pa-humo-3 { animation-delay: calc(2 * var(--mov-mascota-escalon)); }
+    &[data-estado="marcha"] .pa-chispas .pa-chispa { animation: pa-chispa var(--mov-rapido) backwards; }
+    &[data-estado="marcha"] .pa-chispas .pa-chispa-2 { animation-delay: var(--mov-mascota-escalon); }
+
+    /* alerta: un rebote corto al entrar el triángulo */
+    &[data-estado="alerta"] .m-postura { animation: pilas-respingo var(--mov-tren); }
+    &[data-estado="alerta"] .m-insignia { animation: pa-sello var(--mov-tren) backwards; }
+
+    /* pensando: los tres puntos se encienden en orden y la mirada repasa */
+    &[data-estado="pensando"] .m-paso { animation: pilas-paso var(--mov-detalle) backwards; }
+    &[data-estado="pensando"] .m-insignia .m-paso:nth-child(2) { animation-delay: var(--mov-mascota-escalon); }
+    &[data-estado="pensando"] .m-insignia .m-paso:nth-child(3) { animation-delay: calc(2 * var(--mov-mascota-escalon)); }
+    &[data-estado="pensando"] .m-ojos { animation: pilas-repaso var(--mov-tren); }
+
+    /* celebra: un salto corto y el visto se dibuja */
+    &[data-estado="celebra"] .m-postura { animation: pilas-salto var(--mov-tren); }
+    &[data-estado="celebra"] .m-insignia { animation: pa-sello var(--mov-tren) backwards; }
+    &[data-estado="celebra"] .m-visto {
+      stroke-dasharray: 1;
+      animation: pilas-trazo var(--mov-detalle) calc(2 * var(--mov-mascota-escalon)) backwards;
+    }
+
+    /* sin-red: se atenúa y los párpados caen */
+    &[data-estado="sin-red"] .m-figura { animation: pa-atenuar var(--mov-tren) backwards; }
+    &[data-estado="sin-red"] .m-parpado-bajo { animation: pilas-parpado var(--mov-tren) backwards; }
+  }
+}
+
+@keyframes pa-respira { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.035); } }
+@keyframes pa-humo {
+  0% { opacity: 0; transform: translateY(2px) scale(0.6); }
+  35% { opacity: var(--pa-humo-quieto); }
+  100% { opacity: 0; transform: translateY(-5px) scale(1.25); }
+}
+@keyframes pa-chispa {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 1; transform: scale(1); }
+  60%, 100% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes pa-sello { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes pa-atenuar { from { opacity: 1; filter: saturate(1); } }

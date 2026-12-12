@@ -1,0 +1,262 @@
+/* Marca Pilas v3 (TMP-73). Colores: paleta.ts (marca.test.tsx exige que coincidan con estas variables).
+ * Movimiento: la interacción del toggle usa tokens del sistema (--mov-rapido en hover y pulsación, --mov-detalle
+ * para entrar al túnel); los gestos de ilustración usan --mov-marca-*, propuestos para docs/diseno/movimiento.css.
+ * Con prefers-reduced-motion todo queda en su pose final, sin animar. */
+
+:root,
+[data-tema="claro"] {
+  --marca-tinta: #1F211F; --marca-rojo: #E6223D; --marca-rojo-sombra: #C91D36; --marca-rojo-luz: #EF4A60;
+  --marca-faro: #FFE2A0; --marca-cuerpo: #FFFFFF; --marca-contorno: #1F211F; --marca-exterior: #1F211F; --marca-techo: #CDD1D5;
+  --marca-vidrio: #25313A; --marca-ojos: #F6F3EA; --marca-capsula: #DEE1E4; --marca-piloto: #B3122B;
+  --marca-bogie: #2E312F; --marca-apagado: #8A9097; --marca-vapor: #D2D6DA; --marca-ventana-encendida: #E58A7C;
+  --marca-boca: #3B3E43; --marca-ambar: #8A530B; --marca-ambar-fondo: #FEF6E4; --marca-verde: #16331F;
+  --marca-verde-fondo: #DCF0DC; --marca-fondo: #F8F8F5;
+}
+
+[data-tema="oscuro"],
+[data-modo="tunel"] {
+  --marca-tinta: #F5F5F7; --marca-rojo: #E6223D; --marca-rojo-sombra: #C41C34; --marca-rojo-luz: #EC4259;
+  --marca-faro: #FFD98A; --marca-cuerpo: #E9EAEE; --marca-contorno: #0E0F11; --marca-exterior: #9EA3A9; --marca-techo: #9EA3A9;
+  --marca-vidrio: #1B232A; --marca-ojos: #FFF3DC; --marca-capsula: #B9BDC2; --marca-piloto: #B3122B;
+  --marca-bogie: #0E0F11; --marca-apagado: #6E737A; --marca-vapor: #5E6268; --marca-ventana-encendida: #E8806F;
+  --marca-boca: #0B0C0E; --marca-ambar: #F5D58C; --marca-ambar-fondo: #3B301A; --marca-verde: #CDEFA0;
+  --marca-verde-fondo: #1F3524; --marca-fondo: #151618;
+}
+
+:root {
+  /* Gestos de ilustración de la mascota y del vapor (no son interacciones): todo tiempo de esta hoja sale
+   * de aquí o de los tokens del sistema. Propuestos para docs/diseno/movimiento.css (MARCA-V3 §7). */
+  --mov-marca-curva: var(--mov-curva);
+  --mov-marca-gesto: 400ms;
+  --mov-marca-salto: 800ms;
+  --mov-marca-paso: 1.2s;
+  --mov-marca-vaiven: 1.2s;
+  --mov-marca-barras: 1.3s;
+  --mov-marca-vapor: 1.8s;
+  --mov-marca-parpadeo: 3.2s;
+  /* Curvas y pasos de esos gestos: las reglas no llevan literales (dictamen MARCA-V3, P2-3). */
+  --mov-marca-curva-vaiven: ease-in-out;     /* ida y vuelta: parpadeo, traqueteo, repaso, temblor, vaivén y halo */
+  --mov-marca-curva-vapor: ease-out;         /* vapor de carga y bocanada del hover: sale rápido y se deshace */
+  --mov-marca-curva-raya: linear;            /* rayas de velocidad de «en camino» */
+  --mov-marca-pasos-destello: steps(2, jump-none); /* faro de «alerta»: encendido o apagado, sin fundido */
+  --mov-marca-pasos-barra: steps(1, end);    /* barras de «sincronizando»: se encienden de golpe */
+}
+
+.pilas-logo,
+.pilas-mascota {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------------ Mascota */
+
+.pilas-mascota * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pilas-mascota .m-postura,
+.pilas-mascota .m-pantografo { transform-origin: 50% 100%; }
+
+/* Breve: cada estado termina en 5 s o menos. Continuo: se repite (solo con control de pausa a la vista). */
+.pilas-mascota { --vueltas: 1; --vueltas-ciclo: 3; --vueltas-doble: 6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-animaciones-pausadas])) .pilas-mascota:not([data-movimiento="quieto"]) {
+    /* reposo: un parpadeo */
+    &[data-estado="reposo"] .m-ojos { animation: pilas-parpadeo var(--mov-marca-parpadeo) var(--mov-marca-curva-vaiven) var(--vueltas); }
+
+    /* trabajando: traqueteo sobre el riel, el pantógrafo roza la catenaria, los ojos repasan la tarea
+       y los tres pasos se encienden en orden */
+    &[data-estado="trabajando"] .m-figura { animation: pilas-traqueteo calc(var(--mov-marca-paso) / 2) var(--mov-marca-curva-vaiven) var(--vueltas-doble); }
+    &[data-estado="trabajando"] .m-pantografo { animation: pilas-pantografo calc(var(--mov-marca-paso) / 2) var(--mov-marca-curva-vaiven) var(--vueltas-doble); }
+    &[data-estado="trabajando"] .m-ojos { animation: pilas-repaso var(--mov-marca-paso) var(--mov-marca-curva-vaiven) var(--vueltas-ciclo); }
+    &[data-estado="trabajando"] .m-paso { animation: pilas-paso var(--mov-marca-paso) var(--mov-marca-curva-vaiven) var(--vueltas-ciclo) backwards; }
+    &[data-estado="trabajando"] .m-paso:nth-child(2) { animation-delay: calc(var(--mov-marca-paso) / 8); }
+    &[data-estado="trabajando"] .m-paso:nth-child(3) { animation-delay: calc(var(--mov-marca-paso) / 4); }
+
+    /* alerta: respingo, los faros destellan dos veces y la insignia tiembla */
+    &[data-estado="alerta"] .m-postura { animation: pilas-respingo calc(var(--mov-marca-gesto) * 1.5) var(--mov-marca-curva) 1; }
+    &[data-estado="alerta"] .m-faro { animation: pilas-destello calc(var(--mov-marca-gesto) * 1.25) var(--mov-marca-pasos-destello) 2; }
+    &[data-estado="alerta"] .m-insignia { animation: pilas-temblor var(--mov-marca-gesto) var(--mov-marca-curva-vaiven) 2 calc(var(--mov-marca-gesto) / 2); }
+
+    /* exito: se agacha, salta y cae; el visto se dibuja */
+    &[data-estado="exito"] .m-postura { animation: pilas-salto var(--mov-marca-salto) var(--mov-marca-curva) 1; }
+    &[data-estado="exito"] .m-visto { stroke-dasharray: 1; animation: pilas-trazo var(--mov-marca-gesto) var(--mov-marca-curva) calc(var(--mov-marca-gesto) * 0.75) 1 backwards; }
+
+    /* sin-senal: se apaga despacio: baja un poco y los párpados caen */
+    &[data-estado="sin-senal"] .m-postura { animation: pilas-apagarse var(--mov-marca-paso) var(--mov-marca-curva) 1 backwards; }
+    &[data-estado="sin-senal"] .m-parpado-bajo { animation: pilas-parpado var(--mov-marca-paso) var(--mov-marca-curva) 1 backwards; }
+
+    /* en-camino: vaivén de marcha y rayas de velocidad que bajan */
+    &[data-estado="en-camino"] .m-postura { animation: pilas-vaiven var(--mov-marca-vaiven) var(--mov-marca-curva-vaiven) var(--vueltas-ciclo) alternate; }
+    &[data-estado="en-camino"] .m-raya { animation: pilas-raya calc(var(--mov-marca-vaiven) / 2) var(--mov-marca-curva-raya) var(--vueltas-doble); }
+    &[data-estado="en-camino"] .m-raya-3,
+    &[data-estado="en-camino"] .m-raya-4 { animation-delay: calc(var(--mov-marca-vaiven) / 4); }
+    &[data-estado="en-camino"] .m-halo { animation: pilas-halo var(--mov-marca-vaiven) var(--mov-marca-curva-vaiven) var(--vueltas-ciclo) alternate; }
+
+    /* sincronizando: las barras se llenan 1 → 2 → 3, como el indicador de la cabecera */
+    &[data-estado="sincronizando"] .m-barra { animation: pilas-barra var(--mov-marca-barras) var(--mov-marca-pasos-barra) var(--vueltas-ciclo) backwards; }
+    &[data-estado="sincronizando"] .m-barra-2 { animation-name: pilas-barra-2; }
+    &[data-estado="sincronizando"] .m-barra-3 { animation-name: pilas-barra-3; }
+  }
+}
+
+@keyframes pilas-parpadeo { 0%, 62%, 72%, 100% { transform: scaleY(1); } 67% { transform: scaleY(0.12); } }
+@keyframes pilas-traqueteo { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-1.3px); } 50% { transform: translateY(0); } 75% { transform: translateY(-0.6px); } }
+@keyframes pilas-pantografo { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+@keyframes pilas-repaso { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-1.2px); } 70% { transform: translateX(1.2px); } }
+@keyframes pilas-paso { 0%, 100% { opacity: 0.25; } 30%, 50% { opacity: 1; } }
+@keyframes pilas-respingo {
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-3px) scale(0.97, 1.04); }
+  65% { transform: translateY(0) scale(1.04, 0.95); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes pilas-destello { 50% { opacity: 0.25; } }
+@keyframes pilas-temblor { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@keyframes pilas-salto {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.05, 0.93); }
+  50% { transform: translateY(-4.5px) scale(0.97, 1.04); }
+  78% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes pilas-trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pilas-apagarse { from { transform: translateY(-1.2px); } to { transform: translateY(0); } }
+@keyframes pilas-parpado { from { transform: translateY(-4px); } to { transform: translateY(0); } }
+@keyframes pilas-vaiven { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes pilas-raya { from { transform: translateY(-3px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(4px); opacity: 0; } }
+@keyframes pilas-halo { from { opacity: 0.25; } to { opacity: 0.6; } }
+@keyframes pilas-barra { 0% { opacity: 1; } }
+@keyframes pilas-barra-2 { 0% { opacity: 0.25; } 33% { opacity: 1; } }
+@keyframes pilas-barra-3 { 0% { opacity: 0.25; } 66% { opacity: 1; } }
+
+/* ------------------------------------------------------------------ Tren-toggle del Modo Túnel */
+
+.pilas-tren-toggle {
+  /* v4 (TMP-72) bajó --objetivo-min a 36 en claro; el toque del tren sigue en 44 reales (dictamen MARCA-V3, P2-4). */
+  --marca-objetivo: max(var(--objetivo-min), var(--objetivo-toque));
+  /* Alto visible de la pastilla (BRIEF §3). La caja del botón llega al objetivo del sistema (44 px, 56 en Túnel)
+   * y recibe el toque entero: el dibujo queda centrado dentro (dictamen MARCA-V3, P2-4). */
+  --tren-toggle-alto: 36px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  box-sizing: border-box;
+  min-block-size: var(--marca-objetivo);
+  min-inline-size: var(--marca-objetivo);
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: transparent;
+  color: var(--color-tinta);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--mov-rapido);
+}
+/* La pastilla: 36 px centrados en la caja de toque; si la etiqueta envuelve, crece con ella. */
+.pilas-tren-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: clamp(0px, (100% - var(--tren-toggle-alto)) / 2, (var(--marca-objetivo) - var(--tren-toggle-alto)) / 2);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: inherit;
+  background: var(--color-superficie);
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido);
+}
+.pilas-tren-toggle[data-con-etiqueta] { padding-inline-end: var(--espacio-3); }
+.pilas-tren-toggle[aria-pressed="true"]::before {
+  background: var(--color-activo-fondo);
+  border-color: var(--color-activo-borde);
+}
+.pilas-tren-toggle:focus-visible {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: 2px;
+}
+.pilas-tren-toggle:active { transform: scale(0.96); }
+
+.pilas-tren-toggle__dibujo { display: block; flex: none; overflow: visible; }
+
+.pilas-tren-toggle .t-riel { transform-box: fill-box; transform-origin: center; scale: 0.86 1; }
+
+/* Aumento de texto al 200 % en 320 px: la etiqueta envuelve y el botón nunca pasa del ancho disponible. */
+.pilas-tren-toggle__texto {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: var(--texto-etiqueta);
+  font-weight: 600;
+  line-height: 1.2;
+  padding-block: 4px;
+}
+
+.pilas-tren-toggle .t-portal { fill: var(--color-superficie-alta); stroke: var(--marca-apagado); stroke-width: 1; }
+.pilas-tren-toggle .t-ventana {
+  fill: var(--marca-vidrio);
+  transition: fill var(--mov-detalle), filter var(--mov-rapido);
+}
+.pilas-tren-toggle .t-tren { transition: transform var(--mov-detalle); }
+.pilas-tren-toggle .t-haz { opacity: 0; transition: opacity var(--mov-rapido); }
+.pilas-tren-toggle .t-ojo { transform-box: fill-box; transition: transform var(--mov-rapido); }
+.pilas-tren-toggle .t-vapor circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* Túnel: el tren entra en la boca y enciende las ventanas en rojo cálido. */
+.pilas-tren-toggle[aria-pressed="true"] .t-portal {
+  fill: var(--color-activo-borde);
+  stroke: var(--color-activo-texto);
+}
+.pilas-tren-toggle[aria-pressed="true"] .t-riel { stroke: var(--color-activo-texto); }
+.pilas-tren-toggle[aria-pressed="true"] .t-tren { transform: translateX(19px); }
+.pilas-tren-toggle[aria-pressed="true"] .t-ventana {
+  fill: var(--marca-ventana-encendida);
+  filter: drop-shadow(0 0 1.2px var(--marca-ventana-encendida));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Vapor finito: dos bocanadas por nube al cargar o al volver a claro; luego se queda quieto. */
+  .pilas-tren-toggle[aria-pressed="false"] .t-vapor circle { animation: pilas-vapor var(--mov-marca-vapor) var(--mov-marca-curva-vapor) 2 backwards; }
+  /* Escalonado 0, 450 y 900 ms: estas reglas pesan más que la de arriba, si no su retraso 0 las anulaba (P3-1).
+   * La última nube se apaga a los 0,9 + 2 × 1,8 = 4,5 s. */
+  .pilas-tren-toggle[aria-pressed="false"] .t-vapor circle.t-vapor-2 { animation-delay: calc(var(--mov-marca-vapor) / 4); }
+  .pilas-tren-toggle[aria-pressed="false"] .t-vapor circle.t-vapor-3 { animation-delay: calc(var(--mov-marca-vapor) / 2); }
+
+  @media (hover: hover) {
+    /* Otro nombre de keyframes: así la bocanada se repite aunque el vapor de carga ya haya terminado. */
+    .pilas-tren-toggle[aria-pressed="false"]:hover .t-vapor circle.t-vapor-2 { animation: pilas-vapor-soplo var(--mov-marca-vapor) var(--mov-marca-curva-vapor) 1; }
+  }
+}
+
+@media (hover: hover) {
+  .pilas-tren-toggle[aria-pressed="false"]:hover .t-haz { opacity: 0.55; }
+  .pilas-tren-toggle[aria-pressed="false"]:hover .t-ojo { transform: translateX(0.6px); }
+  .pilas-tren-toggle[aria-pressed="true"]:hover .t-ventana { filter: drop-shadow(0 0 2.4px var(--marca-ventana-encendida)) brightness(1.12); }
+}
+
+@keyframes pilas-vapor {
+  0% { opacity: 0; transform: translate(0, 2px) scale(0.6); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-4px, -6px) scale(1.3); }
+}
+@keyframes pilas-vapor-soplo {
+  0% { opacity: 0; transform: translate(0, 2px) scale(0.6); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-4px, -6px) scale(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilas-tren-toggle,
+  .pilas-tren-toggle * { transition: none !important; animation: none !important; }
+}
+
+[data-animaciones-pausadas] .pilas-tren-toggle,
+[data-animaciones-pausadas] .pilas-tren-toggle::before,
+[data-animaciones-pausadas] .pilas-tren-toggle * { transition: none !important; animation: none !important; }

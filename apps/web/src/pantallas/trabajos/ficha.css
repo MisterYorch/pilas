@@ -1,0 +1,487 @@
+/* Ficha del trabajo para campo (FICHA-MOVIL, TMP-96): lenguaje DePaso en móvil, patrón Dex en escritorio.
+ * Solo tokens v4 (docs/diseno/tokens.css). La barra flotante publica su alto en --fm-barra-alto (ficha-barra.tsx). */
+
+/* ---------- Cabecera: referencia, título, estación, estado en pastilla y la acción ---------- */
+.fm-cabecera { gap: var(--espacio-3); }
+.fm-cabecera-donde { margin: 0; font-size: var(--texto-cuerpo); color: var(--color-tinta-suave); }
+.fm-cabecera-donde strong { color: var(--color-tinta); font-weight: var(--peso-medio); }
+.fm-sin-ficha { display: grid; gap: var(--espacio-3); }
+.fm-sin-ficha:empty { display: none; }
+
+/* Encabezado de sección con su dato a la derecha cuando cabe. */
+.fm-seccion-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--espacio-1) var(--espacio-3); }
+.fm-seccion-cabeza > * { margin: 0; }
+
+/* Las secciones con foco programático (h2 con tabindex=-1): anillo solo con teclado. */
+.fm-ficha :is(h2, h3)[tabindex="-1"]:focus { outline: none; }
+.fm-ficha :is(h2, h3)[tabindex="-1"]:focus-visible { outline: var(--borde-foco) solid var(--color-foco); outline-offset: 2px; border-radius: var(--radio-sm); }
+
+/* ---------- Barra de acción ---------- */
+.fm-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-block-start: var(--espacio-1);
+}
+
+.fm-barra-principal {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: var(--objetivo-principal);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  padding: var(--espacio-2) clamp(var(--espacio-1), 1.75vw, var(--espacio-4));
+  border: 1px solid var(--fm-accion-borde, var(--color-linea-control));
+  border-radius: var(--radio-xl);
+  background: var(--fm-accion-fondo, var(--color-superficie-alta));
+  color: var(--fm-accion-texto, var(--color-tinta));
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duracion-corta) var(--curva-maestra);
+}
+
+.fm-barra[data-propia] {
+  --fm-accion-fondo: var(--color-principal);
+  --fm-accion-texto: var(--color-sobre-principal);
+  --fm-accion-borde: var(--color-principal);
+  --fm-accion-hover: var(--color-principal-hover, var(--color-principal));
+}
+
+.fm-barra-texto { overflow-wrap: anywhere; font-weight: var(--peso-fuerte); font-size: var(--texto-cuerpo); line-height: 1.2; }
+.fm-barra-detalle { font-size: var(--texto-etiqueta); line-height: 1.25; overflow-wrap: anywhere; }
+.fm-barra-nota { display: none; }
+
+.fm-barra-mas {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--objetivo-principal);
+  block-size: var(--objetivo-principal);
+  padding: 0;
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+.fm-barra :is(.fm-barra-principal, .fm-barra-mas):focus-visible { outline: var(--borde-foco) solid var(--color-foco); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .fm-barra-principal:hover { background: var(--fm-accion-hover, var(--color-superficie)); }
+  .fm-barra-mas:hover { background: var(--color-superficie-alta); }
+}
+
+.fm-menu {
+  inline-size: min(14rem, calc(100vw - 2 * var(--espacio-3)), var(--available-width, 100vw));
+  max-block-size: var(--available-height, 70dvh);
+  overflow: auto;
+  padding: var(--espacio-1);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--sombra-flotante);
+  overscroll-behavior: contain;
+  z-index: 30;
+}
+
+.fm-menu-item {
+  display: flex;
+  align-items: center;
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+  padding: var(--espacio-1) var(--espacio-3);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: var(--radio-md);
+  font-size: var(--texto-cuerpo);
+  cursor: pointer;
+}
+
+.fm-menu-item[data-highlighted] { background: var(--color-activo-fondo); color: var(--color-activo-texto); }
+.fm-menu-item:focus { outline: none; }
+.fm-menu-item:focus-visible { outline: var(--borde-foco) solid var(--color-foco); outline-offset: -2px; }
+
+/* Con su sección ya a la vista, la acción baja a tono suave: el principal relleno es el de la propia sección. */
+.fm-barra[data-seccion-visible] {
+  --fm-accion-fondo: var(--color-superficie-alta);
+  --fm-accion-texto: var(--color-tinta);
+  --fm-accion-borde: var(--color-linea-control);
+  --fm-accion-hover: var(--color-superficie);
+}
+
+/* Móvil y tableta (una columna): la barra flota abajo, sobre el dock, y reserva su alto al final de la ficha y en el
+ * scroll del foco. Nunca tapa el foco ni el contenido (WCAG 2.4.11). */
+@media (max-width: 960px) {
+  /* En el teléfono la acción es de campo: 48 como mínimo aunque el puntero sea fino; 64 en Túnel. */
+  .fm-barra-principal { min-block-size: max(48px, var(--objetivo-principal)); }
+  .fm-campo[data-nivel="2"] { padding-inline: min(1.25rem, var(--espacio-4)); }
+  .fm-barra-mas { inline-size: max(48px, var(--objetivo-principal)); block-size: max(48px, var(--objetivo-principal)); }
+
+  /* La pila de avisos ya reserva su zona. Mientras esté abierta, la acción queda en la cabecera y
+   * comparte el desplazamiento de la ficha, incluso si el texto ampliado deja poca altura libre. */
+  html:not(:has(.avisos-pila:not([hidden]))) .fm-barra {
+    position: fixed;
+    z-index: 20;
+    inset-inline: min(var(--espacio-3), 4vw);
+    inset-block-end: calc(var(--espacio-4) + env(safe-area-inset-bottom));
+    max-inline-size: 36rem;
+    margin: 0 auto;
+    padding: var(--espacio-1);
+    border: 1px solid var(--color-linea-suave);
+    border-radius: calc(var(--radio-xl) + var(--espacio-1) + 1px);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-flotante);
+  }
+
+  /* En la cabecera, con el texto ampliado, «Más acciones» baja a su propia fila: la acción ocupa todo el ancho y gana
+   * altura libre entre la cabecera y la pila (a 320 px y 200 % en Túnel no cabía y quedaba tapada en parte). */
+  html:has(.avisos-pila:not([hidden])) .fm-barra { flex-wrap: wrap; }
+  html:has(.avisos-pila:not([hidden])) .fm-barra-principal { flex: 1 1 min(100%, 14rem); }
+
+  html:not(:has(.avisos-pila:not([hidden]))) .fm-ficha[data-con-barra] { padding-block-end: calc(var(--fm-barra-alto, 4.5rem) + var(--espacio-6)); }
+
+  html:has(.fm-ficha[data-con-barra]):not(:has(.avisos-pila:not([hidden]))) {
+    scroll-padding-block-end: calc(var(--fm-barra-alto, 4.5rem) + var(--espacio-6) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Entre 721 y 960 no hay dock y el pie con los créditos va después de la ficha: el relleno va al final del
+ * documento para que también el último enlace pueda subir por encima de la barra. */
+@media (min-width: 721px) and (max-width: 960px) {
+  html:has(.fm-ficha[data-con-barra]):not(:has(.avisos-pila:not([hidden]))) body { padding-block-end: calc(var(--fm-barra-alto, 4.5rem) + var(--espacio-5)); }
+
+  /* PULIDO-PANTALLAS r2 (TMP-166, P1-2): en tableta la acción y «Más acciones» miden 44 (antes 48 y 57–62, también en
+   * Túnel). La acción dice solo su texto en una línea; el detalle baja a su propia línea bajo los botones y sigue en
+   * la descripción accesible. El objetivo de toque es de 44 × 44. */
+  .fm-barra { flex-wrap: wrap; row-gap: var(--espacio-1); }
+  .fm-barra-principal {
+    position: relative;
+    flex: 1 1 0;
+    min-block-size: var(--objetivo-toque);
+    padding-block: 0;
+  }
+  .fm-barra-principal > .fm-barra-texto { max-inline-size: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .fm-barra-principal > .fm-barra-detalle {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .fm-barra-mas { inline-size: var(--objetivo-toque); block-size: var(--objetivo-toque); }
+  .fm-barra-nota {
+    display: block;
+    flex: 1 0 100%;
+    padding-inline: var(--espacio-2);
+    color: var(--color-tinta-suave);
+    font-size: var(--texto-etiqueta);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 720px) {
+  html:not(:has(.avisos-pila:not([hidden]))) .fm-barra { inset-block-end: var(--dock-reserva); }
+
+  html:has(.fm-ficha[data-con-barra]):not(:has(.avisos-pila:not([hidden]))) {
+    scroll-padding-block-end: calc(var(--dock-reserva) + var(--fm-barra-alto, 4.5rem) + var(--espacio-3));
+  }
+}
+
+/* ---------- Cadena de entrega sobre rieles (OF-FICHA, TMP-121) ---------- */
+/* Los rieles (marca/) ponen la vía, las estaciones con su rótulo debajo y la mascota; aquí solo el aire y la nota. */
+.fm-cadena { inline-size: 100%; display: grid; gap: var(--espacio-3); padding-block: var(--espacio-2) var(--espacio-1); }
+.fm-cadena > p { margin: 0; }
+/* La vía cruza casi toda la tarjeta: gana el ancho de la cadena horizontal sin tocar los bordes. */
+.fm-cadena .pilas-rieles { margin-inline: calc(-1 * var(--espacio-3)); }
+
+/* ---------- Propiedades tipo Dex (OF-FICHA, TMP-121) ---------- */
+/* Icono, rótulo y valor. Con sitio (26 rem o más) van en una fila; en el panel de escritorio, ver el bloque «Panel al
+ * lado» más abajo. Las piezas de un valor no se parten: saltan enteras. */
+.fm-ficha .fm-propiedades { container: propiedades / inline-size; gap: var(--espacio-3); }
+.fm-ficha .fm-propiedades dl { gap: var(--espacio-2); }
+.fm-ficha .fm-propiedades dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--espacio-1) / 2) var(--espacio-3);
+  min-block-size: 2rem;
+}
+.fm-ficha .fm-propiedades dt {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-inline-size: 0;
+  font-size: var(--texto-etiqueta);
+  line-height: 1.3;
+  color: var(--color-tinta-suave);
+  white-space: nowrap;
+}
+.fm-prop-icono { flex: none; inline-size: var(--icono-tam); block-size: var(--icono-tam); color: var(--color-tinta-suave); }
+.fm-ficha .fm-propiedades dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--espacio-1) / 2) var(--espacio-1);
+  min-inline-size: 0;
+  /* Bajo el rótulo, el valor arranca donde el texto del rótulo (después de su icono). */
+  padding-inline-start: calc(var(--icono-tam) + var(--espacio-2));
+  line-height: 1.4;
+  overflow-wrap: normal;
+}
+.fm-prop-pieza { white-space: nowrap; }
+.fm-ficha .fm-propiedades :is(.tb-chip, .tb-chip-estado, .tb-responsable-nombre, .tb-hora, .tb-prioridad, .tb-ref) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  max-inline-size: none;
+}
+.fm-ficha .fm-propiedades .tb-etiquetas { display: flex; flex-wrap: wrap; gap: var(--espacio-1); }
+@container propiedades (inline-size >= 26rem) {
+  .fm-ficha .fm-propiedades dl > div { grid-template-columns: 11.5rem minmax(0, 1fr); }
+  .fm-ficha .fm-propiedades dd { padding-inline-start: 0; }
+}
+/* Texto ampliado en un panel estrecho: antes que desbordar, un rótulo o una pastilla larga salta entre palabras
+ * (nunca dentro). */
+@container propiedades (inline-size < 16rem) {
+  .fm-ficha .fm-propiedades :is(dt, .tb-chip, .tb-chip-estado, .tb-responsable-nombre, .tb-hora, .tb-prioridad, .fm-prop-pieza) {
+    white-space: normal;
+  }
+  /* Un código sin espacios (IOT u orden) es lo único que puede partirse, y solo si no cabe entero. */
+  .fm-ficha .fm-propiedades .tb-ref { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Panel al lado (desde 1024, OF-FICHA r2, P2-3): rótulo y valor en la misma fila cuando caben, con la columna del
+ * rótulo fija y el valor en una línea; un valor que no cabe pasa debajo, entero (sin truncar). Los iconos cuelgan a la
+ * izquierda: los rótulos y los valores que bajan arrancan en la misma vertical. En el teléfono, el reflujo de arriba. */
+@media (min-width: 1024px) {
+  .fm-ficha .fm-propiedades { --fm-prop-sangria: calc(var(--icono-tam) + var(--espacio-2)); padding-inline: var(--espacio-3); }
+  .fm-ficha .fm-propiedades dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-1) var(--espacio-2);
+    padding-inline-start: var(--fm-prop-sangria);
+  }
+  /* La columna cabe «Empresa y cuadrilla», el rótulo más largo; un rótulo más largo (otra fuente) la ensancha en su
+   * fila antes que pisar el valor. */
+  .fm-ficha .fm-propiedades dt { flex: 0 0 9em; min-inline-size: min-content; }
+  .fm-ficha .fm-propiedades dt .fm-prop-icono { margin-inline-start: calc(-1 * var(--fm-prop-sangria)); }
+  .fm-ficha .fm-propiedades dd { flex: 1 1 auto; max-inline-size: 100%; padding-inline-start: 0; }
+}
+
+/* Atajo «Subir evidencia» en un comentario que la pide. */
+.fm-atajo-evidencia { justify-self: start; inline-size: fit-content; margin-block-start: var(--espacio-1); }
+
+/* ---------- Minilínea de estaciones ---------- */
+.fm-linea-zona { font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.fm-linea-zona strong { color: var(--color-tinta); font-weight: var(--peso-medio); }
+
+.fm-linea-zonas {
+  position: relative;
+  justify-self: stretch;
+  inline-size: 100%;
+  list-style: none;
+  margin: 0;
+  padding: var(--espacio-2) 0 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--espacio-1);
+}
+
+/* La vía: una línea fina que une los puntos (no es decoración de color: es la línea del Metro). */
+.fm-linea-zonas::before {
+  content: "";
+  position: absolute;
+  inset-inline: 10%;
+  inset-block-start: calc(var(--espacio-2) + 7px);
+  block-size: 2px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-linea);
+}
+
+.fm-linea-parada {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--espacio-1);
+  min-inline-size: 0;
+  text-align: center;
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+}
+
+.fm-linea-punto {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--color-linea-control);
+  background: var(--color-superficie);
+}
+
+.fm-linea-nombre { max-inline-size: 100%; overflow-wrap: anywhere; line-height: 1.2; }
+
+.fm-linea-parada[data-actual] { color: var(--color-tinta); font-weight: var(--peso-fuerte); }
+.fm-linea-parada[data-actual] .fm-linea-punto { inline-size: 20px; block-size: 20px; margin-block-start: -2px; border: 4px solid var(--color-superficie); outline: 2px solid var(--color-activo-borde); background: var(--color-activo-borde); }
+.fm-linea-parada[data-actual] .fm-linea-nombre {
+  padding: 2px var(--espacio-2);
+  border-radius: var(--radio-pildora);
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+}
+
+.fm-linea-parada[data-conflicto] .fm-linea-punto { border-color: var(--color-conflicto); background: var(--color-conflicto-fondo); }
+
+.fm-linea-marca,
+.fm-linea-otros { font-size: var(--texto-etiqueta); line-height: 1.2; }
+.fm-linea-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding-inline: var(--espacio-2);
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-conflicto-borde);
+  background: var(--color-conflicto-fondo);
+  color: var(--color-conflicto);
+}
+.fm-linea-otros { color: var(--color-tinta-suave); font-weight: var(--peso-normal); }
+
+/* A 390 o menos caben tres zonas con su nombre: las lejanas se esconden (la pastilla y su vecina quedan). */
+@media (max-width: 480px) {
+  .fm-linea-parada[data-distancia="2"] { display: none; }
+}
+
+/* ---------- Secciones de campo: Inspección y Entrega dentro de la ficha ---------- */
+.fm-campo { grid-template-columns: minmax(0, 1fr); gap: var(--espacio-3); }
+.fm-campo-resumen { margin: 0; }
+
+/* Dentro de la ficha, el estado de la cola va al inicio, bajo el encabezado de la sección. */
+.fm-campo[data-nivel="2"] .inspeccion-condiciones .indicador-red { margin-inline-start: 0; }
+
+/* Sin el cromo de su pantalla: la tarjeta de la ficha ya da el aire y el ancho. */
+.fm-campo :is(.inspeccion, .entrega) { padding: 0; margin: 0; max-inline-size: none; }
+.fm-campo[data-nivel="1"] { background: transparent; padding: 0; border: 0; box-shadow: none; }
+
+/* La barra de la ficha es la única franja flotante: la franja de la respuesta de la inspección se queda en su
+ * tarjeta, junto a la pregunta, en vez de pegarse abajo encima de la barra. Sin el trabajo (nivel 1) no hay barra
+ * y la inspección conserva su franja pegada sobre el dock (TMP-52 P1-4). */
+html .fm-campo[data-nivel="2"] .punto .accion-fija,
+html .fm-campo[data-nivel="2"] .punto > .respuestas { position: static; box-shadow: none; padding-block: 0; background: transparent; }
+
+/* Campo y Túnel (ADR 0010): objetivos de 56 y principal de 64, texto de 16 o más en las acciones de la entrega. */
+[data-modo="tunel"] .fm-campo :is(.entrega-boton, .tb-boton) { min-block-size: var(--objetivo-min); font-size: max(1rem, var(--texto-etiqueta)); }
+[data-modo="tunel"] .fm-campo .entrega-boton-principal { min-block-size: var(--objetivo-principal); }
+[data-modo="tunel"] :is(.fm-ficha, .tb-ficha) :is(.tb-boton, .tb-volver) { min-block-size: var(--objetivo-min); }
+[data-modo="tunel"] .fm-ficha .tb-ficha-nav .tb-boton-icono { inline-size: var(--objetivo-min); min-block-size: var(--objetivo-min); }
+/* En Túnel nada de la ficha baja de 16 px: pastillas, referencia, pasos de la cadena y botones heredados del tablero. */
+[data-modo="tunel"] .fm-ficha :is(.tb-chip, .tb-ref, .pilas-rieles__pasos, .tb-boton, .tb-dato, .tb-suave, .tb-nota, .tb-volver,
+  .tb-hora, .tb-prioridad, .tb-actividad-linea, .tb-actividad-momento, .tb-actividad-texto,
+  .tb-avatar, .tb-placa, .tb-responsable-nombre, .tb-pendiente, .tb-comentar-estado, .tb-propiedades dt, .tb-propiedades dd) { font-size: max(1rem, var(--texto-etiqueta)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-barra-principal { transition: none; }
+}
+
+/* Las regiones de estado permanecen en el árbol accesible mientras esperan texto. */
+.fm-estado:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+
+.fm-ficha .tb-conflicto a {
+  display: inline-block;
+  padding-block: var(--espacio-1);
+}
+
+.fm-cabecera-identidad { display: grid; gap: var(--espacio-1); min-inline-size: 0; }
+.fm-lateral, .fm-miga { display: none; }
+
+@media (min-width: 961px) {
+  .fm-cabecera { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); align-items: start; }
+  .fm-cabecera .fm-barra { inline-size: 100%; margin: 0; }
+  .fm-cabecera .tb-ficha-esenciales { grid-column: 1 / -1; }
+}
+
+/* PULIDO-PANTALLAS (TMP-166): con columnas automáticas la referencia quedaba sola a la izquierda (120 px vacíos a
+ * 1024) y la acción, corta junto a un título de tres líneas. Desde 961 la cabecera va en una columna y la acción dice
+ * su detalle en la misma línea: 44 px de alto, también en Túnel. */
+@media (min-width: 961px) {
+  .fm-cabecera { grid-template-columns: minmax(0, 1fr); }
+  .fm-cabecera .fm-barra { max-inline-size: 34rem; }
+  .fm-cabecera .fm-barra-principal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: center;
+    column-gap: var(--espacio-2);
+    padding-block: var(--espacio-1);
+  }
+  .fm-cabecera .fm-barra-mas { inline-size: var(--objetivo-toque); block-size: var(--objetivo-toque); }
+}
+
+/* Escritorio (1024 o más): el panel de propiedades mide 20 rem (320 px) al lado y la columna principal toma el resto,
+ * con sitio para la cadena horizontal. Entre 961 y 1023 no lo habría: el panel pasa debajo y los esenciales suben bajo
+ * el título, como en el teléfono. */
+/* PULIDO-PANTALLAS r2 (TMP-166): dentro de la ficha, la compuerta de Entrega y la cadena de custodia van apiladas. Entre
+ * el último motivo y «Cadena de custodia» sumaban 85–94 px vacíos (relleno de 24 + hueco de 24 + relleno de 24). La
+ * franja baja a menos de 80 con 16 de relleno vertical y 12 entre tarjetas; el relleno lateral no cambia. */
+.fm-ficha .entrega-columnas { row-gap: var(--espacio-3); }
+.fm-ficha :is(.entrega-compuerta, .entrega-cadena) { padding-block: var(--espacio-4); }
+
+@media (min-width: 961px) and (max-width: 1023px) {
+  .fm-ficha .tb-ficha-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .fm-ficha .tb-ficha-esenciales { display: flex; }
+  .fm-ficha .tb-propiedades { position: static; }
+}
+
+@media (min-width: 1024px) {
+  /* Con el texto ampliado los 20 rem crecen: el tope del 36 % deja a la columna principal sin partir palabras. */
+  /* 21 rem (P2-3): lo más ancho que deja a la vía horizontal a 1280 con el lateral de secciones (604 → 588 ≥ 576). */
+  .fm-ficha .tb-ficha-rejilla { grid-template-columns: minmax(0, 1fr) minmax(0, min(21rem, 36%)); gap: var(--espacio-4); }
+  .fm-ficha .entrega-columnas { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* El lateral de secciones, desde 1280: por debajo le quitaría a la columna principal el ancho de la cadena. */
+@media (min-width: 1280px) {
+  .fm-ficha[data-con-marco] {
+    display: grid;
+    grid-template-columns: minmax(0, min(26%, 15.25rem)) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--espacio-4);
+    max-inline-size: 1400px;
+  }
+
+  .fm-lateral { display: block; grid-row: 1 / 3; }
+  .fm-lateral .tb-lateral-enlace { overflow-wrap: anywhere; }
+  .fm-ficha[data-con-marco] .tb-ficha-barra > .tb-volver,
+  .fm-ficha[data-con-marco] .tb-ficha-ref { display: none; }
+  .fm-miga { display: flex; align-items: center; flex-wrap: wrap; gap: var(--espacio-1); }
+  .fm-miga .tb-volver { min-block-size: max(var(--objetivo-toque), var(--objetivo-min)); }
+}
+
+[data-modo="tunel"] .fm-ficha :is(.tb-lateral-enlace, .tb-lateral-rotulo, .tb-lateral-cuenta, .tb-menu-rotulo) {
+  font-size: var(--texto-etiqueta);
+}
+
+[data-modo="tunel"] .fm-ficha .tb-lateral-enlace { min-block-size: var(--objetivo-min); }
+
+/* Anterior y siguiente desactivados (no hay más trabajos en el recorrido): elevada con tinta tenue, como .ui-boton
+ * (DESIGN.md, «Componentes»). */
+.fm-ficha .tb-ficha-nav .tb-boton:disabled,
+.fm-ficha .tb-ficha-nav .tb-boton:disabled:hover {
+  border-color: var(--color-linea-suave);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-tenue);
+  cursor: default;
+}

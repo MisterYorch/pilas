@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompuFest · Iconos y botones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Copia de los tokens de docs/diseno/tokens.css (TMP-14) para que la página funcione sola. */
+:root, [data-tema="claro"] {
+  color-scheme: light;
+  --color-fondo: #f3f1eb; --color-superficie: #ffffff; --color-superficie-alta: #e9e6dd;
+  --color-linea: #827d71; --color-linea-suave: #d6d1c5; --color-tinta: #1b1e20; --color-tinta-suave: #4f5356;
+  --color-acento: #e8cf3f; --color-acento-hover: #d9bf2a; --color-sobre-acento: #17150a; --color-acento-texto: #5f5000;
+  --color-foco: #1f4fd1;
+  --color-conflicto: #8f4300; --color-conflicto-fondo: #fbe8d4;
+  --color-bloqueado: #a8231b; --color-bloqueado-fondo: #f9dcd8;
+  --color-aprobado: #1c6a3b; --color-aprobado-fondo: #d9efdf;
+  --color-pendiente: #3a5a7a; --color-pendiente-fondo: #dde7f0;
+  /* Propuesta TMP-32: borde del botón principal (el amarillo sobre papel solo da 1,38:1). */
+  --color-acento-borde: #5f5000;
+}
+[data-tema="oscuro"], [data-modo="tunel"] {
+  color-scheme: dark;
+  --color-fondo: #0e1113; --color-superficie: #161a1d; --color-superficie-alta: #20262a;
+  --color-linea: #6b747b; --color-linea-suave: #2c3338; --color-tinta: #ebe6da; --color-tinta-suave: #aeaaa0;
+  --color-acento: #e8cf3f; --color-acento-hover: #f2dc5a; --color-sobre-acento: #17150a; --color-acento-texto: #e8cf3f;
+  --color-foco: #8fc1ff;
+  --color-conflicto: #f4a64a; --color-conflicto-fondo: #3a2711;
+  --color-bloqueado: #ff7a6e; --color-bloqueado-fondo: #3d1714;
+  --color-aprobado: #6ad394; --color-aprobado-fondo: #13301f;
+  --color-pendiente: #9cc2e6; --color-pendiente-fondo: #182735;
+  --color-acento-borde: #e8cf3f;
+}
+:root {
+  --fuente-rotulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fuente-texto: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --fuente-dato: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --texto-etiqueta: 0.875rem; --texto-cuerpo: 1rem; --texto-titulo: 1.25rem; --texto-rotulo: 2.5rem;
+  --espacio-1: 4px; --espacio-2: 8px; --espacio-3: 12px; --espacio-4: 16px; --espacio-5: 24px; --espacio-6: 32px; --espacio-7: 48px;
+  --radio-sm: 6px; --radio-md: 10px; --radio-lg: 14px;
+  --mov-rapido: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Propuesta TMP-32: iconos. Rejilla de 14 px: 21 px = 1,5x y 28 px = 2x, trazo nítido en pantallas 2x. */
+  --icono-tam: 21px;
+  --icono-trazo: 1;            /* 1,5 px a 21 px, junto a texto de peso 400 */
+  --icono-trazo-medio: 1.333;  /* 2 px, junto a peso 600 */
+  --icono-trazo-fuerte: 1.667; /* 2,5 px, junto a peso 700 */
+
+  /* Propuesta TMP-32: botones en Planificación */
+  --boton-alto-principal: 48px;
+  --boton-alto: 44px;
+  --boton-relleno: 20px;
+  --boton-hueco: 8px;
+  --boton-texto: 1rem;
+}
+[data-modo="tunel"] {
+  --texto-etiqueta: 1.0625rem; --texto-cuerpo: 1.25rem; --texto-titulo: 1.5rem; --texto-rotulo: 2.75rem;
+  --icono-tam: 28px;
+  --icono-trazo: 1;            /* 2 px a 28 px: nunca más fino en el túnel */
+  --icono-trazo-medio: 1;      /* 2 px */
+  --icono-trazo-fuerte: 1.25;  /* 2,5 px */
+  --boton-alto-principal: 64px;
+  --boton-alto: 56px;
+  --boton-relleno: 24px;
+  --boton-hueco: 12px;
+  --boton-texto: 1.25rem;
+}
+
+/* Icono: un símbolo del sprite, color y grosor heredados */
+.icono {
+  width: var(--icono-tam); height: var(--icono-tam); flex: none; overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: var(--icono-trazo);
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Botones (propuesta TMP-32) ---------- */
+.boton {
+  --alto: var(--boton-alto); --fondo: var(--color-superficie); --borde: var(--color-linea); --texto: var(--color-tinta); --peso: 600;
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--boton-hueco);
+  min-height: var(--alto); min-width: var(--alto);
+  padding: 0 var(--boton-relleno);
+  border: 1px solid var(--borde); border-radius: var(--radio-md);
+  background: var(--fondo); color: var(--texto);
+  font-family: var(--fuente-texto); font-size: var(--boton-texto); font-weight: var(--peso); line-height: 1.2; letter-spacing: 0;
+  text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido), color var(--mov-rapido), transform var(--mov-rapido);
+}
+.boton > .icono:first-child { margin-inline-start: -2px; } /* compensación óptica del lado del icono */
+.boton .icono { --icono-trazo: var(--icono-trazo-medio); }
+.boton:focus-visible, .boton.es-foco { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+
+.boton--principal {
+  --alto: var(--boton-alto-principal); --fondo: var(--color-acento); --borde: var(--color-acento-borde); --texto: var(--color-sobre-acento); --peso: 700;
+}
+.boton--principal .icono, .boton--peligro .icono { --icono-trazo: var(--icono-trazo-fuerte); }
+.boton--peligro {
+  --fondo: var(--color-bloqueado-fondo); --borde: var(--color-bloqueado); --texto: var(--color-bloqueado); --peso: 700;
+  border-width: 2px; padding-inline: calc(var(--boton-relleno) - 1px);
+}
+
+@media (hover: hover) {
+  .boton--principal:not([aria-disabled="true"]):hover { --fondo: var(--color-acento-hover); }
+  .boton--secundario:not([aria-disabled="true"]):hover { --fondo: var(--color-superficie-alta); }
+  .boton--peligro:not([aria-disabled="true"]):hover { --fondo: var(--color-bloqueado); --texto: var(--color-superficie); }
+}
+.boton--principal.es-hover { --fondo: var(--color-acento-hover); }
+.boton--secundario.es-hover { --fondo: var(--color-superficie-alta); }
+.boton--peligro.es-hover { --fondo: var(--color-bloqueado); --texto: var(--color-superficie); }
+
+.boton:not([aria-disabled="true"]):active, .boton.es-activo { transform: translateY(1px); transition-duration: 0ms; }
+.boton--principal:not([aria-disabled="true"]):active, .boton--principal.es-activo { --fondo: var(--color-acento-hover); }
+.boton--secundario:not([aria-disabled="true"]):active, .boton--secundario.es-activo { --fondo: var(--color-superficie-alta); --borde: var(--color-tinta); }
+.boton--peligro:not([aria-disabled="true"]):active, .boton--peligro.es-activo { --fondo: var(--color-bloqueado); --texto: var(--color-superficie); }
+
+.boton[aria-disabled="true"] {
+  --fondo: var(--color-superficie-alta); --borde: var(--color-linea); --texto: var(--color-tinta-suave);
+  border-style: dashed; border-width: 1px; padding-inline: var(--boton-relleno); cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+  .boton:active, .boton.es-activo { transform: none; }
+}
+
+/* ---------- Estado (átomo de DESIGN.md con los iconos nuevos) ---------- */
+.estado {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 2px var(--espacio-2) 2px 6px;
+  border: 1px solid currentColor; border-radius: var(--radio-sm);
+  font-size: var(--texto-etiqueta); font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.estado .icono { width: 1.25em; height: 1.25em; --icono-trazo: 1.2; }
+.estado--conflicto { color: var(--color-conflicto); background: var(--color-conflicto-fondo); }
+.estado--bloqueado { color: var(--color-bloqueado); background: var(--color-bloqueado-fondo); }
+.estado--aprobado  { color: var(--color-aprobado);  background: var(--color-aprobado-fondo); }
+.estado--pendiente { color: var(--color-pendiente); background: var(--color-pendiente-fondo); }
+
+/* ---------- Página ---------- */
+* { box-sizing: border-box; }
+html { background: #f3f1eb; }
+body {
+  margin: 0; background: var(--color-fondo); color: var(--color-tinta);
+  font-family: var(--fuente-texto); font-size: 1rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.pagina { max-width: 1180px; margin: 0 auto; padding: var(--espacio-6) var(--espacio-5) var(--espacio-7); }
+.aviso { margin: 0; padding: var(--espacio-2) var(--espacio-5); background: var(--color-superficie-alta); border-bottom: 1px solid var(--color-linea-suave); font-size: 0.875rem; }
+.cabecera { display: grid; grid-template-columns: 1fr auto; gap: var(--espacio-5); align-items: end; padding-bottom: var(--espacio-5); border-bottom: 3px solid var(--color-tinta); }
+.rotulo { margin: 0; font-family: var(--fuente-rotulo); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; }
+.rotulo small { display: block; font-size: 0.42em; letter-spacing: 0.04em; color: var(--color-tinta-suave); }
+.ficha { margin: 0; display: grid; grid-template-columns: auto auto; gap: 2px var(--espacio-4); font-size: 0.875rem; }
+.ficha dt { color: var(--color-tinta-suave); }
+.ficha dd { margin: 0; font-family: var(--fuente-dato); }
+.seccion { padding-top: var(--espacio-7); }
+.seccion > header { display: grid; grid-template-columns: 56px 1fr; gap: var(--espacio-4); align-items: baseline; margin-bottom: var(--espacio-5); }
+.num { font-family: var(--fuente-rotulo); font-weight: 700; font-size: 2rem; line-height: 1; border: 2px solid var(--color-tinta); border-radius: var(--radio-sm); text-align: center; padding: 6px 0 4px; }
+.seccion h2 { margin: 0; font-family: var(--fuente-rotulo); font-weight: 700; font-size: 2rem; line-height: 1; text-transform: uppercase; }
+.seccion header p { grid-column: 2; margin: var(--espacio-2) 0 0; max-width: 68ch; color: var(--color-tinta-suave); }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: 1px solid var(--color-linea-suave); border-radius: var(--radio-lg); overflow: hidden; }
+.panel { background: var(--color-fondo); color: var(--color-tinta); padding: var(--espacio-5); }
+.panel + .panel { border-left: 1px solid var(--color-linea-suave); }
+.dos--apilado { grid-template-columns: minmax(0, 1fr); }
+.dos--apilado .panel + .panel { border-left: 0; border-top: 1px solid var(--color-linea-suave); }
+.dos--apilado .tunel-pila, .dos--apilado [data-modo="tunel"] .vivo { max-width: 420px; }
+.dos--apilado [data-modo="tunel"] { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 0 var(--espacio-6); align-items: start; }
+.dos--apilado [data-modo="tunel"] .panel-titulo { grid-column: 1 / -1; }
+.dos--apilado [data-modo="tunel"] .vivo { margin-top: 0; padding-top: 0; border-top: 0; }
+.subtitulo { margin: var(--espacio-6) 0 0; font-size: 0.875rem; color: var(--color-tinta-suave); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.panel[data-modo="tunel"] { background: var(--color-fondo); }
+.panel-titulo { display: flex; justify-content: space-between; gap: var(--espacio-3); margin: 0 0 var(--espacio-4); font-size: 0.875rem; color: var(--color-tinta-suave); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.panel-titulo span:last-child { font-family: var(--fuente-dato); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.matriz { display: grid; grid-template-columns: max-content repeat(5, max-content); gap: var(--espacio-3) var(--espacio-4); align-items: center; overflow-x: auto; padding: 6px 6px var(--espacio-2); }
+.matriz .cab { font-size: 0.8125rem; color: var(--color-tinta-suave); font-family: var(--fuente-dato); }
+.panel[data-modo="tunel"] .matriz { grid-template-columns: max-content; }
+.vivo { display: flex; flex-wrap: wrap; gap: var(--espacio-3); align-items: center; margin-top: var(--espacio-5); padding-top: var(--espacio-4); border-top: 1px dashed var(--color-linea-suave); }
+.panel[data-modo="tunel"] .vivo { flex-direction: column; align-items: stretch; gap: var(--espacio-3); }
+.motivo { margin: var(--espacio-2) 0 0; font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); max-width: 46ch; }
+.motivo a { color: var(--color-acento-texto); font-weight: 600; }
+.tunel-pila { display: grid; gap: var(--espacio-4); }
+.tunel-pila .fila-estado { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--espacio-3); align-items: center; }
+.tunel-pila .fila-estado > span:first-child { font-family: var(--fuente-dato); font-size: 0.9375rem; color: var(--color-tinta-suave); }
+.tunel-pila .boton { width: 100%; }
+table.spec { width: 100%; border-collapse: collapse; margin-top: var(--espacio-3); font-size: 0.875rem; }
+.spec th, .spec td { text-align: left; vertical-align: top; padding: var(--espacio-2) var(--espacio-3); border-bottom: 1px solid var(--color-linea-suave); }
+.spec th { font-weight: 600; color: var(--color-tinta-suave); white-space: nowrap; }
+.spec td { font-family: var(--fuente-dato); font-size: 0.8125rem; }
+.spec td:first-child { font-family: var(--fuente-texto); font-size: 0.875rem; font-weight: 600; }
+.estados { display: flex; flex-wrap: wrap; gap: var(--espacio-3); }
+.catalogo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 0; border-top: 1px solid var(--color-linea-suave); border-left: 1px solid var(--color-linea-suave); }
+.catalogo li { display: grid; grid-template-rows: 44px auto auto; justify-items: start; gap: 2px; padding: var(--espacio-3); border-right: 1px solid var(--color-linea-suave); border-bottom: 1px solid var(--color-linea-suave); min-height: 112px; }
+.catalogo li span { font-size: 0.875rem; font-weight: 600; line-height: 1.25; }
+.catalogo li small { font-family: var(--fuente-dato); font-size: 0.75rem; color: var(--color-tinta-suave); }
+.catalogo li small.propio { color: var(--color-acento-texto); }
+.panel[data-modo="tunel"] .catalogo li span { font-size: 1rem; }
+.panel[data-modo="tunel"] .catalogo li small { font-size: 0.8125rem; }
+.comp { width: 100%; border-collapse: collapse; }
+.comp th, .comp td { padding: var(--espacio-3); border-bottom: 1px solid var(--color-linea-suave); text-align: left; vertical-align: middle; }
+.comp thead th { font-size: 0.875rem; color: var(--color-tinta-suave); font-weight: 600; vertical-align: bottom; }
+.comp thead th small { display: block; font-family: var(--fuente-dato); font-weight: 400; font-size: 0.75rem; }
+.comp tbody th { font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+.comp td svg { width: 28px; height: 28px; display: block; }
+.comp td.elegido { background: var(--color-superficie); }
+.comp .falta { font-family: var(--fuente-dato); font-size: 0.75rem; color: var(--color-tinta-suave); }
+.comp tfoot td, .comp tfoot th { font-family: var(--fuente-dato); font-size: 0.8125rem; border-bottom: 0; }
+.notas { margin: var(--espacio-4) 0 0; padding-left: 1.1em; max-width: 80ch; color: var(--color-tinta-suave); font-size: 0.9375rem; }
+.pie { margin-top: var(--espacio-7); padding-top: var(--espacio-4); border-top: 3px solid var(--color-tinta); font-size: 0.875rem; display: grid; gap: var(--espacio-2); max-width: 90ch; }
+.pie p { margin: 0; }
+.pie a { color: var(--color-acento-texto); }
+@media (max-width: 860px) {
+  .dos { grid-template-columns: 1fr; }
+  .panel + .panel { border-left: 0; border-top: 1px solid var(--color-linea-suave); }
+  .cabecera { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!-- sprite:inicio -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:none">
+  <!-- Streamline Core Line (free) de Streamline, https://streamlinehq.com, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Modificados; ver LICENCIA.md. -->
+  <symbol id="i-zona" viewBox="0 0 14 14"><path d="M11.5 5c0 3 -4.5 6.5 -4.5 6.5S2.5 8 2.5 5C2.5 2.549 4.549 0.5 7 0.5s4.5 2.049 4.5 4.5Z"/><path d="M7 6.5c0.82843 0 1.5 -0.67157 1.5 -1.5S7.82843 3.5 7 3.5 5.5 4.17157 5.5 5 6.17157 6.5 7 6.5Z"/><path d="M11.0773 10H12l1.5 3.5H0.5L2 10h0.9227"/></symbol>
+  <symbol id="i-interestacion" viewBox="0 0 14 14"><circle cx="3" cy="3" r="2.5"/><circle cx="11" cy="11" r="2.5"/><path d="M4.76777 4.76777 9.23223 9.23223"/></symbol>
+  <symbol id="i-pozo" viewBox="0 0 14 14"><path d="M3.5 0.5v13"/><path d="M10.5 0.5v13"/><path d="M3.5 3h7"/><path d="M3.5 7h7"/><path d="M3.5 11h7"/></symbol>
+  <symbol id="i-tren" viewBox="0 0 14 14"><path d="M3.5 0.5h7a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2Z"/><path d="M4 2.5h6c0.27614 0 0.5 0.22386 0.5 0.5v2.5c0 0.27614 -0.22386 0.5 -0.5 0.5H4c-0.27614 0 -0.5 -0.22386 -0.5 -0.5V3c0 -0.27614 0.22386 -0.5 0.5 -0.5Z"/><path d="M4.5 8.25h0.01M9.5 8.25h0.01"/><path d="M4.5 10.5 3 13.5M9.5 10.5l1.5 3"/></symbol>
+  <symbol id="i-energia" viewBox="0 0 14 14"><path d="M4.25 0.5 2 5.81c-0.03112 0.07575 -0.04315 0.15798 -0.03505 0.23947 0.0081 0.08149 0.03609 0.15975 0.08152 0.22789 0.04542 0.06813 0.10689 0.12407 0.179 0.16289 0.0721 0.03883 0.15264 0.05934 0.23453 0.05975h2.79l-2 7 8.59 -8.14c0.0714 -0.06876 0.1207 -0.15716 0.1417 -0.254 0.021 -0.09683 0.0128 -0.19773 -0.0237 -0.28988 -0.0364 -0.09215 -0.0994 -0.17139 -0.1809 -0.22768 -0.0816 -0.05628 -0.178 -0.08707 -0.2771 -0.08844H7.75l2 -4h-5.5Z"/></symbol>
+  <symbol id="i-corte-traccion" viewBox="0 0 14 14"><path d="m0.5 0.5 13 13"/><path d="M5.19 5.19 8.5 0.5V5h3L8.81 8.81"/><path d="M7.15 11.16 5.5 13.5V9h-3l1.41 -2"/></symbol>
+  <symbol id="i-senal" viewBox="0 0 14 14"><path d="M7 0.5c1.38071 0 2.5 1.11929 2.5 2.5v4c0 1.38071 -1.11929 2.5 -2.5 2.5S4.5 8.38071 4.5 7V3c0 -1.38071 1.11929 -2.5 2.5 -2.5Z"/><circle cx="7" cy="3.1" r="1.1"/><circle cx="7" cy="6.9" r="1.1"/><path d="M7 9.5v4M4.5 13.5h5"/></symbol>
+  <symbol id="i-bomba" viewBox="0 0 14 14"><circle cx="6.5" cy="8" r="5.5"/><path d="M6.5 2.5h7M13.5 1v3"/><path d="M6.5 5.75c0 0 -2 2.2 -2 3.5c0 1.10457 0.89543 2 2 2s2 -0.89543 2 -2c0 -1.3 -2 -3.5 -2 -3.5Z"/></symbol>
+  <symbol id="i-ventilacion" viewBox="0 0 14 14"><path d="M7.5 0.5c0.46413 0 0.90925 0.184374 1.23744 0.51256 0.32819 0.32819 0.51256 0.77331 0.51256 1.23744 0 0.46413 -0.18437 0.90925 -0.51256 1.23744C8.40925 3.81563 7.96413 4 7.5 4h-7"/><path d="M11.75 10.5c0.4641 0 0.9092 -0.1844 1.2374 -0.51256 0.3282 -0.32819 0.5126 -0.77331 0.5126 -1.23744 0 -0.46413 -0.1844 -0.90925 -0.5126 -1.23744C12.6592 7.18437 12.2141 7 11.75 7H2"/><path d="M7.25 13.5c0.46413 0 0.90925 -0.1844 1.23744 -0.5126C8.81563 12.6592 9 12.2141 9 11.75c0 -0.4641 -0.18437 -0.9092 -0.51256 -1.2374C8.15925 10.1844 7.71413 10 7.25 10H1.5"/></symbol>
+  <symbol id="i-pci" viewBox="0 0 14 14"><path d="M7.5 13.5h-4c-0.55228 0 -1 -0.4477 -1 -1v-5c0 -1.65685 1.34315 -3 3 -3s3 1.34315 3 3v5c0 0.5523 -0.44772 1 -1 1Z"/><path d="M5.5 4.5v-2"/><path d="M0.5 6.5v-2c0 -1.10457 0.89543 -2 2 -2h7"/><path d="M9.5 3.10961V1.89039c0 -0.22944 0.15615 -0.42943 0.37873 -0.48507L12.8787 0.655317c0.3156 -0.078893 0.6213 0.159786 0.6213 0.485073v2.71922c0 0.32529 -0.3057 0.56397 -0.6213 0.48507l-2.99997 -0.75C9.65615 3.53904 9.5 3.33905 9.5 3.10961Z"/><path d="M8.5 8h-2c-0.55228 0 -1 0.44772 -1 1v1c0 0.5523 0.44772 1 1 1h2"/></symbol>
+  <symbol id="i-puerta-emergencia" viewBox="0 0 14 14"><path d="M5.21436 1.64286c0 -0.49311 0.39974 -0.89286 0.89285 -0.89286h6.24999c0.4931 0 0.8929 0.39975 0.8929 0.89286V12.3571c0 0.4932 -0.3998 0.8929 -0.8929 0.8929H9.23221"/><path d="M6.553 5.438a1.563 1.563 0 1 0 3.126 0 1.563 1.563 0 1 0 -3.126 0"/><path d="m2.53564 6.10718 1.81805 0.00002c0.26521 0 0.51956 0.10536 0.70709 0.29289L7.6 8.93931c0.18754 0.18754 0.4419 0.29289 0.70712 0.29289l1.37138 -0.00002"/><path d="M6.10714 7.44641 3.72146 9.83209c-0.18753 0.18751 -0.44189 0.29291 -0.7071 0.29291H0.75"/><path d="M4.32141 9.23218 5.81423 10.725c0.18754 0.1875 0.2929 0.4419 0.2929 0.7071V13.25"/></symbol>
+  <symbol id="i-conflicto" viewBox="0 0 14 14"><path d="M7.89003 1.0499C7.80611 0.886097 7.67861 0.748632 7.52158 0.652642 7.36455 0.556651 7.18407 0.505859 7.00003 0.505859c-0.18405 0 -0.36453 0.050792 -0.52156 0.146783 -0.15703 0.09599 -0.28453 0.233455 -0.36844 0.397258l-5.500004 11c-0.07671 0.1522 -0.113232 0.3215 -0.106098 0.4919 0.007134 0.1703 0.057688 0.3359 0.146861 0.4812 0.089172 0.1453 0.214003 0.2654 0.362641 0.3488 0.14863 0.0835 0.31613 0.1276 0.4866 0.1281H12.5c0.1705 -0.0005 0.338 -0.0446 0.4866 -0.1281 0.1487 -0.0834 0.2735 -0.2035 0.3627 -0.3488 0.0891 -0.1453 0.1397 -0.3109 0.1468 -0.4812 0.0072 -0.1704 -0.0294 -0.3397 -0.1061 -0.4919l-5.49997 -11Z"/><path d="M7 5v3.25"/><path d="M7 11c-0.13807 0 -0.25 -0.1119 -0.25 -0.25s0.11193 -0.25 0.25 -0.25"/><path d="M7 11c0.13807 0 0.25 -0.1119 0.25 -0.25s-0.11193 -0.25 -0.25 -0.25"/></symbol>
+  <symbol id="i-hallazgo" viewBox="0 0 14 14"><path d="M13.5 10.5v2c0 0.2652 -0.1054 0.5196 -0.2929 0.7071s-0.4419 0.2929 -0.7071 0.2929h-2"/><path d="M10.5 0.5h2c0.2652 0 0.5196 0.105357 0.7071 0.292893 0.1875 0.187537 0.2929 0.441887 0.2929 0.707107v2"/><path d="M0.5 3.5v-2c0 -0.26522 0.105357 -0.51957 0.292893 -0.707107C0.98043 0.605357 1.23478 0.5 1.5 0.5h2"/><path d="M3.5 13.5h-2c-0.26522 0 -0.51957 -0.1054 -0.707107 -0.2929C0.605357 13.0196 0.5 12.7652 0.5 12.5v-2"/><path d="M3.25 6.25a3 3 0 1 0 6 0 3 3 0 1 0 -6 0"/><path d="m8.5 8.5 2 2"/></symbol>
+  <symbol id="i-critico" viewBox="0 0 14 14"><path d="M9.79289 13.2071c-0.18753 0.1875 -0.44189 0.2929 -0.7071 0.2929H4.91421c-0.26521 0 -0.51957 -0.1054 -0.7071 -0.2929L0.792893 9.79289C0.605357 9.60536 0.5 9.351 0.5 9.08579V4.91421c0 -0.26521 0.105357 -0.51957 0.292893 -0.7071L4.20711 0.792893C4.39464 0.605357 4.649 0.5 4.91421 0.5h4.17158c0.26521 0 0.51957 0.105357 0.7071 0.292893L13.2071 4.20711c0.1875 0.18753 0.2929 0.44189 0.2929 0.7071v4.17158c0 0.26521 -0.1054 0.51957 -0.2929 0.7071L9.79289 13.2071Z"/><path d="M7 4v3.25"/><path d="M7 10c-0.13807 0 -0.25 -0.11193 -0.25 -0.25s0.11193 -0.25 0.25 -0.25"/><path d="M7 10c0.13807 0 0.25 -0.11193 0.25 -0.25S7.13807 9.5 7 9.5"/></symbol>
+  <symbol id="i-evidencia" viewBox="0 0 14 14"><path d="M13.5 5c0 -0.26522 -0.1054 -0.51957 -0.2929 -0.70711C13.0196 4.10536 12.7652 4 12.5 4h-2L9 2H5L3.5 4h-2c-0.26522 0 -0.51957 0.10536 -0.707107 0.29289C0.605357 4.48043 0.5 4.73478 0.5 5v6c0 0.2652 0.105357 0.5196 0.292893 0.7071C0.98043 11.8946 1.23478 12 1.5 12h11c0.2652 0 0.5196 -0.1054 0.7071 -0.2929S13.5 11.2652 13.5 11V5Z"/><path d="M7 9.75c1.24264 0 2.25 -1.00736 2.25 -2.25S8.24264 5.25 7 5.25 4.75 6.25736 4.75 7.5 5.75736 9.75 7 9.75Z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 14 14"><path d="M6 3H4c-0.55228 0 -1 0.44772 -1 1v2c0 0.55228 0.44772 1 1 1h2c0.55228 0 1 -0.44772 1 -1V4c0 -0.55228 -0.44772 -1 -1 -1Z"/><path d="M3 0.5H1.5C1.23478 0.5 0.98043 0.605357 0.792893 0.792893 0.605357 0.98043 0.5 1.23478 0.5 1.5V3"/><path d="M11 0.5h1.5c0.2652 0 0.5196 0.105357 0.7071 0.292893 0.1875 0.187537 0.2929 0.441887 0.2929 0.707107V3"/><path d="M3 13.5H1.5c-0.26522 0 -0.51957 -0.1054 -0.707107 -0.2929C0.605357 13.0196 0.5 12.7652 0.5 12.5V11"/><path d="M11 13.5h1.5c0.2652 0 0.5196 -0.1054 0.7071 -0.2929s0.2929 -0.4419 0.2929 -0.7071V11"/><path d="M3 9.5V11h1.5"/><path d="M7 11V9.5H5.5"/><path d="M11 4.5H9.5V3"/><path d="M11 8V6.5H9.5"/><path d="M9.5 9.5V11H11"/></symbol>
+  <symbol id="i-sin-red" viewBox="0 0 14 14"><path d="m0.5 0.5 13 13"/><path d="M7 13.2499c0.7235 0 1.31 -0.5865 1.31 -1.31s-0.5865 -1.31 -1.31 -1.31c-0.72349 0 -1.31 0.5865 -1.31 1.31s0.58651 1.31 1.31 1.31Z"/><path d="M4.53003 9.00005c0.32517 -0.33383 0.71392 -0.59916 1.14329 -0.78032"/><path d="M2.35999 7.30996c0.60871 -0.61226 1.25708 -0.98574 1.25708 -0.98574"/><path d="M5.55066 5.54287s0.59097 -0.16494 1.45434 -0.16494c0.86336 0 1.71821 0.17069 2.51537 0.50224 0.79713 0.33155 1.52093 0.81744 2.12963 1.4297"/><path d="M3.48206 3.4566c1.11529 -0.46214 2.31071 -0.70001 3.51796 -0.70001 1.20725 0 2.40267 0.23787 3.51798 0.70001 1.1153 0.46214 2.1286 1.13949 2.982 1.99337"/><path d="M0.5 5.45008c0.360584 -0.36078 0.73191 -0.65704 1.17635 -0.99036"/></symbol>
+  <symbol id="i-en-cola" viewBox="0 0 14 14"><path d="M13.5 8H10c-0.26522 0 -0.51957 0.10536 -0.70711 0.29289C9.10536 8.48043 9 8.73478 9 9c0 0.53043 -0.21071 1.0391 -0.58579 1.4142C8.03914 10.7893 7.53043 11 7 11s-1.03914 -0.2107 -1.41421 -0.5858C5.21071 10.0391 5 9.53043 5 9c0 -0.26522 -0.10536 -0.51957 -0.29289 -0.70711C4.51957 8.10536 4.26522 8 4 8H0.5v4.5c0 0.2652 0.105357 0.5196 0.292893 0.7071 0.187537 0.1875 0.441887 0.2929 0.707107 0.2929h11c0.2652 0 0.5196 -0.1054 0.7071 -0.2929s0.2929 -0.4419 0.2929 -0.7071V8Z"/><path d="M4.5 4 7 6.5 9.5 4"/><path d="M7 0.5v6"/></symbol>
+  <symbol id="i-sincronizado" viewBox="0 0 14 14"><path d="M9.80296 8.5498 6.597 12.1565l-1.60298 -1.2022"/><path d="M10.7729 10.9929c0.6681 -0.004 1.3116 -0.2529 1.8086 -0.6995 0.4969 -0.44657 0.8129 -1.05989 0.8881 -1.7238 0.0751 -0.66392 -0.0958 -1.33234 -0.4804 -1.8787s-0.9562 -0.93273 -1.6066 -1.08595c-0.0449 -0.01341 -0.085 -0.03938 -0.1157 -0.07486 -0.0306 -0.03548 -0.0505 -0.07898 -0.0572 -0.12537 -0.0804 -0.88109 -0.4604 -1.70799 -1.0767 -2.3428 -0.61625 -0.63481 -1.43152 -1.03916 -2.30984 -1.14562 -0.87832 -0.10647 -1.76659 0.09139 -2.51669 0.56059 -0.75009 0.46919 -1.31667 1.18134 -1.60524 2.01771 -0.01909 0.039 -0.04895 0.07172 -0.08604 0.0943 -0.0371 0.02257 -0.07987 0.03407 -0.12329 0.03312 -0.41831 0.02808 -0.827 0.13829 -1.20272 0.32432 -0.37573 0.18603 -0.71113 0.44424 -0.98706 0.7599 -0.557277 0.63749 -0.838482 1.47025 -0.781758 2.31507 0.056724 0.84483 0.44673 1.63252 1.084218 2.18979 0.46393 0.4055 1.03126 0.6649 1.63141 0.7542"/></symbol>
+  <symbol id="i-entregar" viewBox="0 0 14 14"><path d="M3.5 13.5h-2c-0.26522 0 -0.51957 -0.1054 -0.707107 -0.2929C0.605357 13.0196 0.5 12.7652 0.5 12.5v-8h13v8c0 0.2652 -0.1054 0.5196 -0.2929 0.7071s-0.4419 0.2929 -0.7071 0.2929h-2"/><path d="M4.5 10 7 7.5 9.5 10"/><path d="M7 7.5v6"/><path d="M11.29 1c-0.0855 -0.148262 -0.2077 -0.272092 -0.3547 -0.359637C10.7882 0.552818 10.6211 0.504488 10.45 0.5h-6.9c-0.1711 0.004488 -0.33818 0.052818 -0.48526 0.140363C2.91766 0.727908 2.79552 0.851738 2.71 1L0.5 4.5h13L11.29 1Z"/><path d="M7 0.5v4"/></symbol>
+  <symbol id="i-recibir" viewBox="0 0 14 14"><path d="M2.5 13.5h-1c-0.26522 0 -0.51957 -0.1054 -0.707107 -0.2929C0.605357 13.0196 0.5 12.7652 0.5 12.5v-8h13v8c0 0.2652 -0.1054 0.5196 -0.2929 0.7071s-0.4419 0.2929 -0.7071 0.2929h-1"/><path d="M4.5 11 7 13.5 9.5 11"/><path d="M7 13.5v-6"/><path d="M11.29 1c-0.0855 -0.148262 -0.2077 -0.272092 -0.3547 -0.359637C10.7882 0.552818 10.6211 0.504488 10.45 0.5h-6.9c-0.1711 0.004488 -0.33818 0.052818 -0.48526 0.140363C2.91766 0.727908 2.79552 0.851738 2.71 1L0.5 4.5h13L11.29 1Z"/><path d="M7 0.5v4"/></symbol>
+  <symbol id="i-verificar" viewBox="0 0 14 14"><path d="M7.35359 13.3836c-0.22977 0.0886 -0.4843 0.0886 -0.71407 0v0c-1.79285 -0.6884 -3.33473 -1.9043 -4.42196 -3.48738C1.13032 8.31318 0.548888 6.43757 0.550051 4.51713V1.54182c0 -0.26303 0.104489 -0.5153 0.290482 -0.701288 0.185997 -0.185993 0.438257 -0.290483 0.701287 -0.290483H12.4513c0.263 0 0.5153 0.10449 0.7013 0.290483 0.186 0.185988 0.2905 0.438258 0.2905 0.701288v2.97531c0.0011 1.92044 -0.5803 3.79605 -1.6675 5.37909 -1.0873 1.58308 -2.62915 2.79898 -4.42201 3.48738v0Z"/><path d="M10 4 6 8.5 4 7"/></symbol>
+  <symbol id="i-aprobar" viewBox="0 0 14 14"><path d="M5 5.5c1.38071 0 2.5 -1.11929 2.5 -2.5S6.38071 0.5 5 0.5 2.5 1.61929 2.5 3 3.61929 5.5 5 5.5Z"/><path d="M5 12.5H0.5l0 -0.5421c0.007961 -0.7622 0.208977 -1.51 0.58427 -2.17343 0.3753 -0.66346 0.91263 -1.22097 1.5618 -1.62046 0.64918 -0.3995 1.38902 -0.62793 2.15041 -0.66398 0.06788 -0.00321 0.13574 -0.00489 0.20352 -0.00503 0.06778 0.00014 0.13565 0.00182 0.20353 0.00503 0.76139 0.03605 1.50123 0.26448 2.15041 0.66398 0.3733 0.22972 0.70961 0.51169 0.9994 0.83602"/><path d="m13.5 8.5 -4 5 -2 -1.5"/></symbol>
+  <symbol id="i-bloqueado" viewBox="0 0 14 14"><path d="M9.79289 13.2071c-0.18753 0.1875 -0.44189 0.2929 -0.7071 0.2929H4.91421c-0.26521 0 -0.51957 -0.1054 -0.7071 -0.2929L0.792893 9.79289C0.605357 9.60536 0.5 9.351 0.5 9.08579V4.91421c0 -0.26521 0.105357 -0.51957 0.292893 -0.7071L4.20711 0.792893C4.39464 0.605357 4.649 0.5 4.91421 0.5h4.17158c0.26521 0 0.51957 0.105357 0.7071 0.292893L13.2071 4.20711c0.1875 0.18753 0.2929 0.44189 0.2929 0.7071v4.17158c0 0.26521 -0.1054 0.51957 -0.2929 0.7071L9.79289 13.2071Z"/><path d="M4 7h6"/></symbol>
+  <symbol id="i-exportar" viewBox="0 0 14 14"><path d="M12.5 12.5c0 0.2652 -0.1054 0.5196 -0.2929 0.7071s-0.4419 0.2929 -0.7071 0.2929h-9c-0.26522 0 -0.51957 -0.1054 -0.70711 -0.2929C1.60536 13.0196 1.5 12.7652 1.5 12.5v-11c0 -0.26522 0.10536 -0.51957 0.29289 -0.707107C1.98043 0.605357 2.23478 0.5 2.5 0.5H9L12.5 4v8.5Z"/><path d="m9 8 -2 2 -2 -2"/><path d="m7 10 0 -5.5"/></symbol>
+  <symbol id="i-excel" viewBox="0 0 14 14"><path d="M12.5 12.5c0 0.2652 -0.1054 0.5196 -0.2929 0.7071s-0.4419 0.2929 -0.7071 0.2929h-9c-0.26522 0 -0.51957 -0.1054 -0.70711 -0.2929C1.60536 13.0196 1.5 12.7652 1.5 12.5v-11c0 -0.26522 0.10536 -0.51957 0.29289 -0.707107C1.98043 0.605357 2.23478 0.5 2.5 0.5H9L12.5 4v8.5Z"/><path d="M8.5 0.5v4h4"/><path d="M4 6.5h6v5H4Z"/><path d="M4 9h6M7 6.5v5"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 14 14"><path d="M13.5 0.5H0.5l5 7v6l3 -2v-4l5 -7Z"/></symbol>
+  <symbol id="i-rol" viewBox="0 0 14 14"><path d="M1.358 2.266h11.284s0.858 0 0.858 0.858v7.752s0 0.858 -0.858 0.858H1.358s-0.858 0 -0.858 -0.858V3.124s0 -0.858 0.858 -0.858"/><path d="m9.35938 5.87939 1.98682 0"/><path d="m9.35938 7.84851 1.98682 0"/><path d="M3.5072 6.20769c0 0.90619 0.73461 1.6408 1.6408 1.6408 0.22909 0 0.44721 -0.04695 0.64527 -0.13175 0.58539 -0.25065 0.99552 -0.83195 0.99552 -1.50905 0 -0.90619 -0.7346 -1.6408 -1.64079 -1.6408 -0.90619 0 -1.6408 0.73461 -1.6408 1.6408Z"/><path d="M2.65381 9.47328c0.26072 -0.4959 0.62715 -0.90575 1.06406 -1.19014 0.43691 -0.2844 0.92961 -0.43377 1.43073 -0.43377 0.50113 0 0.99383 0.14937 1.43074 0.43377 0.43691 0.28439 0.80334 0.69424 1.06406 1.19014"/></symbol>
+  <symbol id="i-aprobado" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.5"/><path d="M4 7.25 6 9.25 10 4.75"/></symbol>
+  <symbol id="i-pendiente" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6.5" pathLength="40" stroke-dasharray="2.5 1.5"/><path d="M7 3.75V7l2.25 1.5"/></symbol>
+  <symbol id="i-sincronizando" viewBox="0 0 14 14"><path d="M2.5 11.3195c-0.32397 -0.1322 -0.627 -0.3179 -0.89542 -0.5525C0.967092 10.2097 0.577086 9.42205 0.520362 8.57722c-0.056724 -0.84482 0.224481 -1.67758 0.781758 -2.31507 0.27593 -0.31566 0.61133 -0.57387 0.98706 -0.7599 0.37572 -0.18603 0.78441 -0.29624 1.20272 -0.32433 0.04342 0.00095 0.08619 -0.01054 0.12329 -0.03312 0.03709 -0.02257 0.06695 -0.05529 0.08604 -0.09429 0.28857 -0.83637 0.85515 -1.54853 1.60524 -2.01772 0.7501 -0.46919 1.63837 -0.66705 2.51669 -0.56059 0.87832 0.10647 1.69359 0.51082 2.30984 1.14563 0.6163 0.63481 0.9963 1.46171 1.0767 2.3428 0.0067 0.04639 0.0266 0.08989 0.0572 0.12537 0.0307 0.03548 0.0708 0.06145 0.1157 0.07485 0.6504 0.15322 1.222 0.5396 1.6066 1.08596 0.3846 0.54636 0.5555 1.21478 0.4804 1.87869 -0.0752 0.66392 -0.3912 1.2772 -0.8881 1.7238 -0.1771 0.1591 -0.3728 0.2931 -0.5815 0.3999"/><path d="M9.44999 10.5C9.21836 9.35888 8.20948 8.5 7 8.5c-1.38071 0 -2.5 1.11929 -2.5 2.5 0 1.3807 1.11929 2.5 2.5 2.5 0.61687 0 1.18156 -0.2234 1.61756 -0.5938"/><path d="m10 9 -0.55001 1.5L8 10.25"/></symbol>
+  <symbol id="i-traspaso" viewBox="0 0 14 14"><path d="M0.548066 3.08479 2.74248 4.26577l1.95876 -0.33914c0.66122 -0.11448 1.33884 0.0748 1.84502 0.51537v0"/><path d="M11.2822 9.28247 8.17961 11.4859c-0.682 0.4844 -1.5934 0.4931 -2.28458 0.0219L0.54806 7.86287"/><path d="M13.4023 7.83946 11.207 9.33957 7.80082 6.58926l-1.2529 0.91188c-0.50945 0.37079 -1.22114 0.27089 -1.60882 -0.22583v0c-0.38679 -0.49558 -0.31217 -1.20836 0.16887 -1.6131l1.30458 -1.09765c0.62527 -0.52609 1.43809 -0.77436 2.2506 -0.68742l2.03325 0.21754 2.7059 -1.46261"/><path d="M7.80127 6.59656c0.81961 0.73022 1.98195 0.35769 2.41413 -0.23841"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 14 14"><path d="M5 12.24 0.5 13.5l1.26 -4.49998L10 0.800021c0.0931 -0.095246 0.2044 -0.170925 0.3271 -0.222592 0.1228 -0.051668 0.2547 -0.078283 0.3879 -0.078283 0.1332 0 0.2651 0.026615 0.3879 0.078283 0.1227 0.051667 0.234 0.127346 0.3271 0.222592L13.2 2.58002c0.0937 0.09296 0.1681 0.20357 0.2189 0.32542 0.0508 0.12186 0.0769 0.25257 0.0769 0.38458 0 0.13201 -0.0261 0.26272 -0.0769 0.38458 -0.0508 0.12186 -0.1252 0.23246 -0.2189 0.32542L5 12.24Z"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 14 14"><path d="M10.5 0.5h-7c-0.55228 0 -1 0.447715 -1 1v11c0 0.5523 0.44772 1 1 1h7c0.5523 0 1 -0.4477 1 -1v-11c0 -0.552285 -0.4477 -1 -1 -1Z"/><path d="M6.5 11h1"/></symbol>
+  <symbol id="i-hora" viewBox="0 0 14 14"><path d="M7 13.5c3.5899 0 6.5 -2.9101 6.5 -6.5C13.5 3.41015 10.5899 0.5 7 0.5 3.41015 0.5 0.5 3.41015 0.5 7c0 3.5899 2.91015 6.5 6.5 6.5Z"/><path d="M7 4.5V7l2.54 2.96"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 14 14"><path d="M11.7188 12.5c0 0.2652 -0.1054 0.5196 -0.2929 0.7071 -0.1876 0.1875 -0.4419 0.2929 -0.7071 0.2929H1.71875c-0.26522 0 -0.51957 -0.1054 -0.70711 -0.2929 -0.187533 -0.1875 -0.29289 -0.4419 -0.29289 -0.7071v-11c0 -0.26522 0.105357 -0.51957 0.29289 -0.707107C1.19918 0.605357 1.45353 0.5 1.71875 0.5h5.58579c0.26521 0 0.51957 0.105357 0.7071 0.292893L11.4259 4.20711c0.1875 0.18753 0.2929 0.44189 0.2929 0.7071V12.5Z"/><path d="m6.77734 6.375 2.5 0"/><path d="m6.77734 9.84375 2.5 0"/><path d="m2.91016 9.78711 0.83789 0.83789 1.39648 -1.95508"/><path d="m2.91016 6.25586 0.83789 0.83789 1.39648 -1.95508"/></symbol>
+  <symbol id="i-herramienta" viewBox="0 0 14 14"><path d="M13.4096 3.59643c-0.0193 -0.10479 -0.0604 -0.20435 -0.1207 -0.29222 -0.0603 -0.08786 -0.1384 -0.16206 -0.2293 -0.21778l-2 2c-0.0933 0.09678 -0.2051 0.17377 -0.3288 0.22635 -0.1237 0.05258 -0.2568 0.07968 -0.3912 0.07968 -0.1344 0 -0.2674 -0.0271 -0.39114 -0.07968 -0.12371 -0.05258 -0.23555 -0.12957 -0.32883 -0.22635l-0.76 -0.68c-0.18323 -0.18693 -0.28586 -0.43825 -0.28586 -0.7s0.10263 -0.51307 0.28586 -0.7l1.99997 -2c-0.0436 -0.102462 -0.1092 -0.194088 -0.1921 -0.268394 -0.083 -0.074305 -0.1812 -0.129475 -0.2879 -0.161605 -0.6978 -0.13916 -1.42068 -0.079592 -2.08631 0.171923 -0.66563 0.251515 -1.24727 0.684866 -1.6787 1.250726s-0.69531 1.24149 -0.7616 1.94996c-0.0621 0.66366 0.05153 1.33116 0.32834 1.9358L0.814623 11.2515C0.418454 11.6477 0.425024 12.292 0.82919 12.68l0.56078 0.5384c0.39114 0.3755 1.01029 0.3709 1.39578 -0.0105l5.42833 -5.36951c0.58712 0.24247 1.22666 0.3347 1.86042 0.26676 0.7007 -0.07512 1.3669 -0.34313 1.9244 -0.77423 0.5576 -0.43111 0.9846 -1.0084 1.2336 -1.6677 0.2491 -0.65929 0.3104 -1.37474 0.1771 -2.06679Z"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 14 14"><path d="M13 7H1.5M6.5 2 1.5 7l5 5"/></symbol>
+  <symbol id="i-siguiente" viewBox="0 0 14 14"><path d="M1 7h11.5M7.5 2l5 5 -5 5"/></symbol>
+</svg>
+<!-- sprite:fin -->
+<p class="aviso"><strong>Ejemplos inventados.</strong> Ningún dato viene del Metro. Página de diseño de la pieza TMP-32 de Ventana Segura.</p>
+<div class="pagina">
+  <header class="cabecera">
+    <h1 class="rotulo"><small>Ventana Segura · La linterna de túnel</small>Iconos y botones</h1>
+    <dl class="ficha">
+      <dt>Set</dt><dd>Streamline Core Line (gratis)</dd>
+      <dt>Licencia</dt><dd>CC BY 4.0, con atribución</dd>
+      <dt>Iconos</dt><dd>31 Streamline · 8 propios</dd>
+      <dt>Rejilla</dt><dd>14 px · trazo 1 · redondo</dd>
+    </dl>
+  </header>
+
+  <section class="seccion" aria-labelledby="t-botones">
+    <header>
+      <span class="num" aria-hidden="true">1</span>
+      <h2 id="t-botones">Botones</h2>
+      <p>Tres variantes con un solo borde y sin sombra. El amarillo marca la siguiente acción y aparece una vez por pantalla. Peligro se reconoce por su borde de 2 px y el octágono, además del color. Las filas muestran cada estado fijo; la línea de abajo responde al ratón, al teclado y al toque.</p>
+    </header>
+    <div class="dos dos--apilado">
+      <div class="panel" data-tema="claro">
+        <p class="panel-titulo"><span>Planificación · claro</span><span>44 / 48 px</span></p>
+        <div class="matriz" aria-hidden="true">
+          <span></span><span class="cab">reposo</span><span class="cab">hover</span><span class="cab">foco</span><span class="cab">activo</span><span class="cab">no disponible</span>
+          <span class="cab">principal</span>
+          <span class="boton boton--principal"><svg class="icono"><use href="#i-entregar"/></svg>Entregar vía</span>
+          <span class="boton boton--principal es-hover"><svg class="icono"><use href="#i-entregar"/></svg>Entregar vía</span>
+          <span class="boton boton--principal es-foco"><svg class="icono"><use href="#i-entregar"/></svg>Entregar vía</span>
+          <span class="boton boton--principal es-activo"><svg class="icono"><use href="#i-entregar"/></svg>Entregar vía</span>
+          <span class="boton boton--principal" aria-disabled="true"><svg class="icono"><use href="#i-entregar"/></svg>Entregar vía</span>
+          <span class="cab">secundario</span>
+          <span class="boton boton--secundario"><svg class="icono"><use href="#i-excel"/></svg>Exportar</span>
+          <span class="boton boton--secundario es-hover"><svg class="icono"><use href="#i-excel"/></svg>Exportar</span>
+          <span class="boton boton--secundario es-foco"><svg class="icono"><use href="#i-excel"/></svg>Exportar</span>
+          <span class="boton boton--secundario es-activo"><svg class="icono"><use href="#i-excel"/></svg>Exportar</span>
+          <span class="boton boton--secundario" aria-disabled="true"><svg class="icono"><use href="#i-excel"/></svg>Exportar</span>
+          <span class="cab">peligro</span>
+          <span class="boton boton--peligro"><svg class="icono"><use href="#i-bloqueado"/></svg>Bloquear</span>
+          <span class="boton boton--peligro es-hover"><svg class="icono"><use href="#i-bloqueado"/></svg>Bloquear</span>
+          <span class="boton boton--peligro es-foco"><svg class="icono"><use href="#i-bloqueado"/></svg>Bloquear</span>
+          <span class="boton boton--peligro es-activo"><svg class="icono"><use href="#i-bloqueado"/></svg>Bloquear</span>
+          <span class="boton boton--peligro" aria-disabled="true"><svg class="icono"><use href="#i-bloqueado"/></svg>Bloquear</span>
+        </div>
+        <div class="vivo">
+          <button type="button" class="boton boton--principal"><svg class="icono" aria-hidden="true"><use href="#i-aprobar"/></svg>Aprobar entrega</button>
+          <button type="button" class="boton boton--secundario"><svg class="icono" aria-hidden="true"><use href="#i-filtro"/></svg>Filtrar</button>
+          <button type="button" class="boton boton--peligro"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloquear entrega</button>
+        </div>
+        <div class="vivo">
+          <button type="button" class="boton boton--principal" aria-disabled="true" aria-describedby="motivo-claro"><svg class="icono" aria-hidden="true"><use href="#i-aprobar"/></svg>Aprobar entrega</button>
+          <p class="motivo" id="motivo-claro">No se puede aprobar: el hallazgo H-DEMO-04 (inventado) sigue abierto. <a href="#t-estados">Ver hallazgo</a></p>
+        </div>
+      </div>
+      <div class="panel" data-modo="tunel">
+        <p class="panel-titulo"><span>Modo Túnel</span><span>56 / 64 px</span></p>
+        <div class="tunel-pila" aria-hidden="true">
+          <div class="fila-estado"><span>reposo</span><span class="boton boton--principal"><svg class="icono"><use href="#i-evidencia"/></svg>Guardar hallazgo</span></div>
+          <div class="fila-estado"><span>activo</span><span class="boton boton--principal es-activo"><svg class="icono"><use href="#i-evidencia"/></svg>Guardar hallazgo</span></div>
+          <div class="fila-estado"><span>foco</span><span class="boton boton--secundario es-foco"><svg class="icono"><use href="#i-qr"/></svg>Escanear QR del pozo</span></div>
+          <div class="fila-estado"><span>peligro</span><span class="boton boton--peligro"><svg class="icono"><use href="#i-corte-traccion"/></svg>Sin corte de tracción</span></div>
+          <div class="fila-estado"><span>peligro activo</span><span class="boton boton--peligro es-activo"><svg class="icono"><use href="#i-corte-traccion"/></svg>Sin corte de tracción</span></div>
+          <div class="fila-estado"><span>no disponible</span><span class="boton boton--principal" aria-disabled="true"><svg class="icono"><use href="#i-recibir"/></svg>Recibir vía</span></div>
+        </div>
+        <div class="vivo">
+          <button type="button" class="boton boton--secundario"><svg class="icono" aria-hidden="true"><use href="#i-atras"/></svg>Volver</button>
+          <button type="button" class="boton boton--principal"><svg class="icono" aria-hidden="true"><use href="#i-siguiente"/></svg>Siguiente punto</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subtitulo">Valores exactos · Planificación / Túnel</h3>
+    <table class="spec">
+      <thead><tr><th scope="col">Propiedad</th><th scope="col">Principal</th><th scope="col">Secundario</th><th scope="col">Peligro</th></tr></thead>
+      <tbody>
+        <tr><td>Alto mínimo</td><td>48 / 64 px</td><td>44 / 56 px</td><td>44 / 56 px</td></tr>
+        <tr><td>Relleno horizontal</td><td>20 / 24 px (lado del icono −2 px)</td><td>20 / 24 px (−2 px)</td><td>19 / 23 px (borde de 2 px)</td></tr>
+        <tr><td>Radio</td><td>10 px (--radio-md)</td><td>10 px</td><td>10 px</td></tr>
+        <tr><td>Texto</td><td>Atkinson 700 · 16 / 20 px · interlínea 1,2</td><td>Atkinson 600 · 16 / 20 px</td><td>Atkinson 700 · 16 / 20 px</td></tr>
+        <tr><td>Icono</td><td>21 / 28 px · trazo 2,5 px</td><td>21 / 28 px · trazo 2 px</td><td>21 / 28 px · trazo 2,5 px</td></tr>
+        <tr><td>Hueco icono-texto</td><td>8 / 12 px</td><td>8 / 12 px</td><td>8 / 12 px</td></tr>
+        <tr><td>Reposo</td><td>fondo acento · texto sobre-acento · borde 1 px acento-borde</td><td>fondo superficie · texto tinta · borde 1 px línea</td><td>fondo bloqueado-fondo · texto bloqueado · borde 2 px bloqueado</td></tr>
+        <tr><td>Hover (solo puntero fino)</td><td>fondo acento-hover</td><td>fondo superficie-alta</td><td>fondo bloqueado · texto superficie</td></tr>
+        <tr><td>Foco (teclado)</td><td colspan="3">contorno 3 px color foco, separación 2 px; igual en las tres</td></tr>
+        <tr><td>Activo (pulsado)</td><td>fondo acento-hover · baja 1 px al instante</td><td>fondo superficie-alta · borde tinta · baja 1 px</td><td>fondo bloqueado · texto superficie · baja 1 px</td></tr>
+        <tr><td>No disponible</td><td colspan="3">aria-disabled="true", sigue enfocable · fondo superficie-alta · borde 1 px discontinuo línea · texto tinta-suave · motivo al lado con aria-describedby</td></tr>
+        <tr><td>Transición</td><td colspan="3">fondo, borde y color 160 ms cubic-bezier(0.2, 0, 0, 1); al pulsar 0 ms; con movimiento reducido, sin transición ni desplazamiento</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-estados">
+    <header>
+      <span class="num" aria-hidden="true">2</span>
+      <h2 id="t-estados">Estados</h2>
+      <p>Forma, palabra y color, en ese orden. Triángulo, octágono con barra, círculo con marca y círculo discontinuo con reloj se distinguen en gris y con daltonismo.</p>
+    </header>
+    <div class="dos">
+      <div class="panel" data-tema="claro">
+        <p class="panel-titulo"><span>Planificación · claro</span><span>21 px</span></p>
+        <div class="estados">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>Conflicto C-DEMO-01</span>
+          <span class="estado estado--bloqueado"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloqueado</span>
+          <span class="estado estado--aprobado"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Aprobado</span>
+          <span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>En cola · 2</span>
+        </div>
+      </div>
+      <div class="panel" data-modo="tunel">
+        <p class="panel-titulo"><span>Modo Túnel</span><span>1,25 em</span></p>
+        <div class="estados">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>Conflicto C-DEMO-01</span>
+          <span class="estado estado--bloqueado"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloqueado</span>
+          <span class="estado estado--aprobado"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Aprobado</span>
+          <span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>En cola · 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-catalogo">
+    <header>
+      <span class="num" aria-hidden="true">3</span>
+      <h2 id="t-catalogo">Catálogo</h2>
+      <p>Los 28 conceptos del encargo y 11 de uso diario. «Streamline» es el archivo de Core Line con el color pasado a currentColor; «adaptado» añade o cambia un trazo; «propio» está dibujado aquí, en la misma rejilla, porque el set gratuito no lo trae.</p>
+    </header>
+    <div class="dos">
+      <div class="panel" data-tema="claro">
+        <p class="panel-titulo"><span>Planificación · claro</span><span>21 px · 1,5 px</span></p>
+        <!-- catalogo:inicio -->
+        <ul class="catalogo">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-zona"/></svg><span>Zona</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-interestacion"/></svg><span>Interestación</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pozo"/></svg><span>Pozo</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-tren"/></svg><span>Tren</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-energia"/></svg><span>Energía</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-corte-traccion"/></svg><span>Corte de tracción</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-senal"/></svg><span>Señal</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-bomba"/></svg><span>Bomba</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-ventilacion"/></svg><span>Ventilación</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pci"/></svg><span>PCI (extintor)</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-puerta-emergencia"/></svg><span>Puerta de emergencia</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg><span>Conflicto</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-hallazgo"/></svg><span>Hallazgo</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-critico"/></svg><span>Crítico</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-evidencia"/></svg><span>Evidencia (foto)</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-qr"/></svg><span>QR</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sin-red"/></svg><span>Sin red</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-en-cola"/></svg><span>En cola</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sincronizado"/></svg><span>Sincronizado</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-entregar"/></svg><span>Entregar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-recibir"/></svg><span>Recibir</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-verificar"/></svg><span>Verificar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-aprobar"/></svg><span>Aprobar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg><span>Bloqueado</span><small class="adaptado">adaptado</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-exportar"/></svg><span>Exportar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-excel"/></svg><span>Excel</span><small class="adaptado">adaptado</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-filtro"/></svg><span>Filtro</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-rol"/></svg><span>Rol</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg><span>Aprobado</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg><span>Pendiente</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sincronizando"/></svg><span>Sincronizando</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-traspaso"/></svg><span>Traspaso</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg><span>Editar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><span>Guardado en el teléfono</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-hora"/></svg><span>Hora</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-checklist"/></svg><span>Checklist</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-herramienta"/></svg><span>Mantenimiento</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-atras"/></svg><span>Atrás</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-siguiente"/></svg><span>Siguiente</span><small class="propio">propio</small></li>
+        </ul>
+        <!-- catalogo:fin -->
+      </div>
+      <div class="panel" data-modo="tunel">
+        <p class="panel-titulo"><span>Modo Túnel</span><span>28 px · 2 px</span></p>
+        <!-- catalogo:inicio -->
+        <ul class="catalogo">
+          <li><svg class="icono" aria-hidden="true"><use href="#i-zona"/></svg><span>Zona</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-interestacion"/></svg><span>Interestación</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pozo"/></svg><span>Pozo</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-tren"/></svg><span>Tren</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-energia"/></svg><span>Energía</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-corte-traccion"/></svg><span>Corte de tracción</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-senal"/></svg><span>Señal</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-bomba"/></svg><span>Bomba</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-ventilacion"/></svg><span>Ventilación</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pci"/></svg><span>PCI (extintor)</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-puerta-emergencia"/></svg><span>Puerta de emergencia</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg><span>Conflicto</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-hallazgo"/></svg><span>Hallazgo</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-critico"/></svg><span>Crítico</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-evidencia"/></svg><span>Evidencia (foto)</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-qr"/></svg><span>QR</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sin-red"/></svg><span>Sin red</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-en-cola"/></svg><span>En cola</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sincronizado"/></svg><span>Sincronizado</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-entregar"/></svg><span>Entregar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-recibir"/></svg><span>Recibir</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-verificar"/></svg><span>Verificar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-aprobar"/></svg><span>Aprobar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg><span>Bloqueado</span><small class="adaptado">adaptado</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-exportar"/></svg><span>Exportar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-excel"/></svg><span>Excel</span><small class="adaptado">adaptado</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-filtro"/></svg><span>Filtro</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-rol"/></svg><span>Rol</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg><span>Aprobado</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg><span>Pendiente</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-sincronizando"/></svg><span>Sincronizando</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-traspaso"/></svg><span>Traspaso</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-editar"/></svg><span>Editar</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-telefono"/></svg><span>Guardado en el teléfono</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-hora"/></svg><span>Hora</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-checklist"/></svg><span>Checklist</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-herramienta"/></svg><span>Mantenimiento</span><small class="sl">Streamline</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-atras"/></svg><span>Atrás</span><small class="propio">propio</small></li>
+          <li><svg class="icono" aria-hidden="true"><use href="#i-siguiente"/></svg><span>Siguiente</span><small class="propio">propio</small></li>
+        </ul>
+        <!-- catalogo:fin -->
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-comparacion">
+    <header>
+      <span class="num" aria-hidden="true">4</span>
+      <h2 id="t-comparacion">Comparación</h2>
+      <p>Los seis conceptos más difíciles en los cuatro sets, a 28 px. Ninguno trae una bomba de achique: se dibuja en cualquier caso.</p>
+    </header>
+    <!-- comparacion:inicio -->
+<div class="panel" data-tema="claro" style="padding:0">
+<table class="comp">
+<thead><tr><th scope="col">Concepto</th><th scope="col">Streamline Core Line<small>elegido · CC BY 4.0</small></th><th scope="col">Lucide<small>ISC · 1.89.0</small></th><th scope="col">Phosphor<small>MIT · 2.1.1 regular</small></th><th scope="col">Tabler<small>MIT · 3.56.0 outline</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Tren</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-tren"/></svg><span class="falta">propio</span></span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 22V12a10 10 0 1 1 20 0v10" /> <path d="M15 6.8v1.4a3 2.8 0 1 1-6 0V6.8" /> <path d="M10 15h.01" /> <path d="M14 15h.01" /> <path d="M10 19a4 4 0 0 1-4-4v-3a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4Z" /> <path d="m9 19-2 3" /> <path d="m15 19 2 3" /> </svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,96V208a8,8,0,0,1-16,0V96a56.06,56.06,0,0,0-56-56H104A56.06,56.06,0,0,0,48,96V208a8,8,0,0,1-16,0V96a72.08,72.08,0,0,1,72-72h48A72.08,72.08,0,0,1,224,96Zm-40,0v72a24,24,0,0,1-19.29,23.53l2.45,4.89a8,8,0,0,1-14.32,7.16L147.06,192H108.94l-5.78,11.58a8,8,0,0,1-14.32-7.16l2.45-4.89A24,24,0,0,1,72,168V96A24,24,0,0,1,96,72h64A24,24,0,0,1,184,96ZM88,96v48h80V96a8,8,0,0,0-8-8H96A8,8,0,0,0,88,96Zm32,64v16h16V160ZM96,176h8V160H88v8A8,8,0,0,0,96,176Zm72-8v-8H152v16h8A8,8,0,0,0,168,168Z"/></svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M21 13c0 -3.87 -3.37 -7 -10 -7h-8" /> <path d="M3 15h16a2 2 0 0 0 2 -2" /> <path d="M3 6v5h17.5" /> <path d="M3 11v4" /> <path d="M8 11v-5" /> <path d="M13 11v-4.5" /> <path d="M3 19h18" /> </svg></td></tr>
+<tr><th scope="row">Corte de tracción</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-corte-traccion"/></svg></span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.768 5.111 13.44 2.44a1.5 1.5 0 0 1 2.474 1.561l-1.633 4.625" /> <path d="m18.889 13.232.672-.672A1.5 1.5 0 0 0 18.5 10h-2.844" /> <path d="m2 2 20 20" /> <path d="m7.94 7.94-3.5 3.499A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l5.5-5.5" /> </svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L81.33,88.56l-39.18,42a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l61.86-66.28,38.37,42.2a8,8,0,1,0,11.84-10.76ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l30.12-32.27,60.78,66.86ZM108.66,71a8,8,0,0,1-.39-11.31l45.88-49.16a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95l-22.3,23.89a8,8,0,0,1-11.7-10.91L194,123.29l-52.8-19.8a8,8,0,0,1-5-9.06l10.47-52.38L120,70.62A8,8,0,0,1,108.66,71Z"/></svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 3l18 18" /> <path d="M15.212 15.21l-4.212 5.79v-7h-6l3.79 -5.21m1.685 -2.32l2.525 -3.47v6m1 1h5l-2.104 2.893" /> </svg></td></tr>
+<tr><th scope="row">Señal</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-senal"/></svg><span class="falta">propio</span></span></td><td><span class="falta">no existe</span></td><td><span class="falta">no existe</span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M7 7a5 5 0 0 1 5 -5a5 5 0 0 1 5 5v10a5 5 0 0 1 -5 5a5 5 0 0 1 -5 -5l0 -10" /> <path d="M11 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M11 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg></td></tr>
+<tr><th scope="row">Bomba</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-bomba"/></svg><span class="falta">propio</span></span></td><td><span class="falta">no existe</span></td><td><span class="falta">no existe</span></td><td><span class="falta">no existe</span></td></tr>
+<tr><th scope="row">Conflicto</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-conflicto"/></svg></span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /> </svg></td></tr>
+<tr><th scope="row">Sin red</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-sin-red"/></svg></span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /> </svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M213.92,210.62a8,8,0,1,1-11.84,10.76l-52-57.15a60,60,0,0,0-57.41,7.24,8,8,0,1,1-9.42-12.93A75.43,75.43,0,0,1,128,144c1.28,0,2.55,0,3.82.1L104.9,114.49A108,108,0,0,0,61,135.31,8,8,0,0,1,49.73,134,8,8,0,0,1,51,122.77a124.27,124.27,0,0,1,41.71-21.66L69.37,75.4a155.43,155.43,0,0,0-40.29,24A8,8,0,0,1,18.92,87,171.87,171.87,0,0,1,58,62.86L42.08,45.38A8,8,0,1,1,53.92,34.62ZM128,192a12,12,0,1,0,12,12A12,12,0,0,0,128,192ZM237.08,87A172.3,172.3,0,0,0,106,49.4a8,8,0,1,0,2,15.87A158.33,158.33,0,0,1,128,64a156.25,156.25,0,0,1,98.92,35.37A8,8,0,0,0,237.08,87ZM195,135.31a8,8,0,0,0,11.24-1.3,8,8,0,0,0-1.3-11.24,124.25,124.25,0,0,0-51.73-24.2A8,8,0,1,0,150,114.24,108.12,108.12,0,0,1,195,135.31Z"/></svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 18l.01 0" /> <path d="M9.172 15.172a4 4 0 0 1 5.656 0" /> <path d="M6.343 12.343a7.963 7.963 0 0 1 3.864 -2.14m4.163 .155a7.965 7.965 0 0 1 3.287 2" /> <path d="M3.515 9.515a12 12 0 0 1 3.544 -2.455m3.101 -.92a12 12 0 0 1 10.325 3.374" /> <path d="M3 3l18 18" /> </svg></td></tr>
+<tr><th scope="row">Excel</th><td class="elegido"><span style="display:flex;gap:8px;align-items:center"><svg class="icono" style="--icono-tam:28px" aria-hidden="true"><use href="#i-excel"/></svg><span class="falta">adaptado</span></span></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /> </svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M156,208a8,8,0,0,1-8,8H120a8,8,0,0,1-8-8V152a8,8,0,0,1,16,0v48h20A8,8,0,0,1,156,208ZM92.65,145.49a8,8,0,0,0-11.16,1.86L68,166.24,54.51,147.35a8,8,0,1,0-13,9.3L58.17,180,41.49,203.35a8,8,0,0,0,13,9.3L68,193.76l13.49,18.89a8,8,0,0,0,13-9.3L77.83,180l16.68-23.35A8,8,0,0,0,92.65,145.49Zm98.94,25.82c-4-1.16-8.14-2.35-10.45-3.84-1.25-.82-1.23-1-1.12-1.9a4.54,4.54,0,0,1,2-3.67c4.6-3.12,15.34-1.72,19.82-.56a8,8,0,0,0,4.07-15.48c-2.11-.55-21-5.22-32.83,2.76a20.58,20.58,0,0,0-8.95,14.95c-2,15.88,13.65,20.41,23,23.11,12.06,3.49,13.12,4.92,12.78,7.59-.31,2.41-1.26,3.33-2.15,3.93-4.6,3.06-15.16,1.55-19.54.35A8,8,0,0,0,173.93,214a60.63,60.63,0,0,0,15.19,2c5.82,0,12.3-1,17.49-4.46a20.81,20.81,0,0,0,9.18-15.23C218,179,201.48,174.17,191.59,171.31ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,1,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.68L160,51.31Z"/></svg></td><td><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M14 3v4a1 1 0 0 0 1 1h4" /> <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /> <path d="M8 11h8v7h-8l0 -7" /> <path d="M8 15h8" /> <path d="M11 11v7" /> </svg></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row">Cobertura de los 28</th><td class="elegido">22 directos + 6 propios o adaptados</td><td>25 (sin pozo, señal, bomba)</td><td>25 (sin interestación, señal, bomba)</td><td>27 (sin bomba)</td></tr>
+<tr><th scope="row">Trazo</th><td class="elegido">1 en 14 px: 2 px a 28 px, ajustable</td><td>2 en 24 px, ajustable</td><td>relleno: 6 pesos en archivos separados</td><td>2 en 24 px, ajustable</td></tr>
+<tr><th scope="row">Atribución</th><td class="elegido">obligatoria, con enlace</td><td>aviso de copyright en el código</td><td>aviso de copyright en el código</td><td>aviso de copyright en el código</td></tr>
+</tfoot>
+</table>
+</div>
+<ul class="notas"><li>Lucide es el set por defecto de shadcn/ui: es el que más se repite en las apps generadas con IA que verá el jurado.</li><li>Tabler cubre más, pero mezcla iconos densos y simples; a 28 px se nota.</li><li>Streamline Core trae la voz de señalética que pide «La linterna de túnel» y es el estilo que el propietario eligió.</li></ul>
+    <!-- comparacion:fin -->
+  </section>
+
+  <footer class="pie">
+    <p><strong>Iconos:</strong> <a href="https://streamlinehq.com">Free icons from Streamline</a> (Core Line, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modificados: color a currentColor, sin ids; «bloqueado» y «excel» adaptados). 8 iconos propios en la misma rejilla.</p>
+    <p><strong>Solo en la comparación:</strong> Lucide, ISC, © Lucide Icons and Contributors (<a href="https://lucide.dev/license">lucide.dev/license</a>) · Phosphor, MIT, © 2023 Phosphor Icons (<a href="https://github.com/phosphor-icons/core/blob/main/LICENSE">LICENSE</a>) · Tabler Icons, MIT, © 2020-2026 Paweł Kuna (<a href="https://github.com/tabler/tabler-icons/blob/main/LICENSE">LICENSE</a>).</p>
+    <p>Sin emojis. Sin imágenes de terceros: botones y patrones dibujados con código propio. Ejemplos (H-DEMO-04, C-DEMO-01) inventados.</p>
+  </footer>
+</div>
+</body>
+</html>

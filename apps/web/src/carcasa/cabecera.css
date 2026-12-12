@@ -1,0 +1,23 @@
+@media (width >= 1000px) {
+  /* Mantiene el reflujo de la cabecera cuando se amplía el texto. */
+  @container (width >= 56rem) {
+    .barra .navegacion .navegacion-lista { column-gap: 0; }
+
+    .barra .navegacion .navegacion-lista .navegacion-enlace { padding-inline: var(--espacio-1); }
+
+    .barra .navegacion .navegacion-lista .navegacion-enlace > .navegacion-texto {
+      max-inline-size: none;
+      white-space: nowrap;
+    }
+  }
+
+  /* Conserva el margen compacto al aparecer el texto del chip de sincronización (75rem). */
+  @container (56rem <= width < 85rem) {
+    .barra .barra-interior:has(.navegacion) {
+      padding-inline: var(--espacio-2);
+      column-gap: var(--espacio-1);
+    }
+
+    .barra .barra-controles .pilas-tren-toggle__dibujo { inline-size: var(--objetivo-toque); }
+  }
+}

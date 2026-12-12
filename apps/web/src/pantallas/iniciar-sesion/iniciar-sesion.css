@@ -1,0 +1,94 @@
+.entrada-pilas {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100dvh;
+  padding: var(--espacio-5);
+  gap: var(--espacio-5);
+}
+
+.entrada-pilas-marca {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-3);
+  inline-size: 100%;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.entrada-pilas-marca button {
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+}
+
+.entrada-pilas-tarjeta {
+  align-self: safe center;
+  justify-self: center;
+  inline-size: min(100%, 27rem);
+  min-inline-size: 0;
+  padding: clamp(var(--espacio-4), 5vw, var(--espacio-7));
+  background: var(--color-superficie);
+  border-radius: var(--radio-xl);
+}
+
+.entrada-pilas-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-block-end: var(--espacio-4);
+}
+
+.entrada-pilas-titulo h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.entrada-pilas-tarjeta form {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.entrada-pilas-tarjeta label {
+  font-weight: var(--peso-fuerte);
+}
+
+.entrada-pilas-tarjeta input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+  margin-block-end: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  color: var(--color-tinta);
+  background: var(--color-superficie-alta);
+  border: 1px solid var(--color-tinta-suave);
+  border-radius: var(--radio-md);
+  font: inherit;
+  font-size: max(1rem, var(--texto-cuerpo));
+}
+
+.entrada-pilas-tarjeta button {
+  min-block-size: max(var(--objetivo-toque), var(--objetivo-min));
+  margin-block-start: var(--espacio-2);
+}
+
+.entrada-pilas-tarjeta p {
+  margin-block: var(--espacio-3) 0;
+  overflow-wrap: anywhere;
+}
+
+.entrada-pilas-error {
+  color: var(--color-bloqueado);
+}
+
+/* «Mostrar contraseña» queda pegado a su campo y antes de «Entrar». */
+.entrada-pilas-tarjeta .entrada-pilas-ver-clave {
+  justify-self: start;
+  margin-block: calc(-1 * var(--espacio-1)) var(--espacio-1);
+}
+
+.entrada-pilas-ver-clave[aria-pressed="true"] {
+  color: var(--color-tinta);
+  background: var(--color-superficie-alta);
+}

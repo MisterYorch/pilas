@@ -1,0 +1,369 @@
+/* TMP-153 · Plan preventivo · próximas fechas. Solo tokens v4. */
+.preventivo {
+  container: preventivo / inline-size;
+  overflow-wrap: anywhere;
+}
+
+/* TMP-169 · Túnel en tableta y escritorio: objetivos de 44 (56 solo en el teléfono, SISTEMA-DE-DISENO). */
+@media (min-width: 721px) {
+  [data-modo="tunel"] .preventivo {
+    --objetivo-min: 44px;
+    --objetivo-principal: 48px;
+    /* r2 · «Volver a consultar» (Boton) también llega a 44: su alto sale de --boton-alto, no de --objetivo-min. */
+    --boton-alto: var(--objetivo-min);
+  }
+}
+
+/* TMP-169 r2 · Texto largo por defecto; la forma compacta solo cuando el Plan mide menos de 16 rem (abajo). */
+.preventivo-corto { display: none; }
+
+.preventivo h1 {
+  margin: 0;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+.preventivo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--espacio-3) var(--espacio-6);
+  margin-block-end: var(--espacio-4);
+}
+
+.preventivo-encabezado {
+  display: grid;
+  gap: var(--espacio-2);
+  min-inline-size: 0;
+}
+
+.preventivo-periodo {
+  max-inline-size: 100%;
+}
+
+/* TMP-169 r2 · La opción elegida lleva un perímetro de control (3:1 con el carril y con su relleno, en claro y
+   en Túnel): se distingue por forma aunque el foco esté en otro sitio. Cabe dentro de la caja. */
+.preventivo-periodo .pildora-segmento {
+  box-shadow: inset 0 0 0 2px var(--color-linea-control);
+}
+
+.preventivo-rotulo {
+  display: inline-flex;
+  align-items: start;
+  gap: var(--espacio-2);
+  justify-self: start;
+  margin: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-activo-borde);
+  border-radius: var(--radio-md);
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+  font-weight: var(--peso-fuerte);
+}
+
+.preventivo-rotulo svg {
+  flex-shrink: 0;
+  margin-block-start: 0.15em;
+}
+
+.preventivo-estado p,
+.preventivo-ayuda,
+.preventivo-nota {
+  color: var(--color-tinta-suave);
+}
+
+.preventivo-estado p {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+}
+
+/* Período y carga en una línea: los rieles solo acompañan el texto y no lo sustituyen. */
+.preventivo-estado-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin-block-end: var(--espacio-3);
+}
+
+.preventivo-estado {
+  display: grid;
+  gap: var(--espacio-1);
+  min-inline-size: 0;
+}
+
+.preventivo-estado .preventivo-fallo {
+  color: var(--color-conflicto);
+  font-weight: var(--peso-fuerte);
+}
+
+.preventivo-ayuda {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+}
+
+.preventivo-nota-fuerte {
+  color: var(--color-conflicto);
+  font-weight: var(--peso-fuerte);
+}
+
+/* TMP-169 · Cuatro cifras sin huérfanas: en fila (teléfono), 2 x 2 (tableta o texto al 200 %) o 4 en línea.
+   Los rótulos nunca se parten: cada corte deja sitio a «Actividades del plan» en Túnel (16 px). */
+.preventivo-resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2);
+  margin: 0 0 var(--espacio-5);
+}
+
+.preventivo-resumen > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espacio-1) var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+}
+
+@container preventivo (min-inline-size: 26rem) {
+  .preventivo-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preventivo-resumen > div {
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    padding: var(--espacio-3);
+  }
+}
+
+@container preventivo (min-inline-size: 52rem) {
+  .preventivo-resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.preventivo-resumen > div[data-tono="conflicto"] {
+  border-color: var(--color-conflicto-borde);
+  background: var(--color-conflicto-fondo);
+}
+
+.preventivo-resumen dt {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  overflow-wrap: normal;
+}
+
+.preventivo-resumen dd {
+  margin: 0;
+  font: var(--peso-titular) var(--texto-encabezado) / 1.1 var(--fuente-titular);
+  font-variant-numeric: tabular-nums;
+}
+
+@container preventivo (min-inline-size: 26rem) {
+  .preventivo-resumen dt { white-space: nowrap; }
+  .preventivo-resumen dd { font-size: var(--texto-cifra); }
+}
+
+.preventivo-resumen > div[data-tono="conflicto"] dd { color: var(--color-conflicto); }
+
+.preventivo-semanas {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.preventivo-semana {
+  container-type: inline-size;
+}
+
+/* En línea, no flex: así el nombre accesible se lee «Semana 1 · jue 10 dic – mié 16 dic · 4 fechas». */
+.preventivo-semana-titulo {
+  margin: 0 0 var(--espacio-2);
+  font-size: var(--texto-titulo);
+}
+
+.preventivo-semana-rango,
+.preventivo-semana-cuenta {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+}
+
+/* Cada fecha del rango va entera («mié 16 dic» no se parte); el corte cae junto a la raya. */
+.preventivo-semana-rango > span { white-space: nowrap; }
+
+.preventivo-lista,
+.preventivo-sin-lista {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preventivo-fila,
+.preventivo-sin-lista > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2) var(--espacio-4);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+}
+
+.preventivo-fila[data-vencida] {
+  border-color: var(--color-conflicto-borde);
+}
+
+.preventivo-fecha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+/* TMP-169 r2 · Una línea por píldora y por fecha: ninguna se parte. «Desde el» puede bajar antes de su fecha. */
+.preventivo-fecha .ui-pastilla > span,
+.preventivo-fecha time {
+  white-space: nowrap;
+}
+
+.preventivo-desde {
+  margin: 0;
+  color: var(--color-conflicto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-fuerte);
+}
+
+.preventivo-dia {
+  font: var(--peso-fuerte) var(--texto-dato) / var(--interlinea-etiqueta) var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.preventivo-actividad { min-inline-size: 0; }
+
+.preventivo-titulo {
+  margin: 0;
+  font-weight: var(--peso-fuerte);
+  overflow-wrap: break-word;
+}
+
+.preventivo-codigo {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font: var(--texto-etiqueta) / var(--interlinea-etiqueta) var(--fuente-dato);
+}
+
+/* Teléfono: Sistema y Empresa lado a lado; Turno y De dónde sale a todo el ancho (una columna si no caben).
+   Una raya fina separa qué y cuándo (arriba) de los datos que lo explican (abajo). */
+.preventivo-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2) var(--espacio-4);
+  margin: 0;
+  padding-block-start: var(--espacio-2);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.preventivo-datos > div { min-inline-size: 0; }
+.preventivo-datos > div:nth-child(n + 3) { grid-column: 1 / -1; }
+
+.preventivo-datos dt {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  overflow-wrap: normal;
+}
+
+@container (min-inline-size: 18rem) {
+  .preventivo-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preventivo-datos dt { white-space: nowrap; }
+}
+
+.preventivo-datos dd {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+  line-height: var(--interlinea-cuerpo);
+}
+
+/* TMP-169 · Tableta y escritorio: arriba la fecha y la actividad (qué toca y cuándo); debajo, los datos y
+   «De dónde sale» en una fila propia a todo el ancho. Así ninguna columna estrecha estira la tarjeta y deja vacías
+   las demás. Con texto al 200 % vuelve a la tarjeta del teléfono. */
+@container (min-inline-size: 40rem) {
+  .preventivo-fila {
+    grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr) minmax(0, 1.6fr);
+    align-items: start;
+  }
+
+  .preventivo-fecha {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .preventivo-actividad { grid-column: 2 / -1; }
+
+  /* De 40 a 48 rem: Sistema y Empresa en dos columnas; Turno y procedencia a todo el ancho (regla del teléfono). */
+  .preventivo-datos { grid-column: 1 / -1; }
+}
+
+/* r2 · Desde 48 rem, Sistema, Empresa y Turno alineados con las tres columnas de arriba. Antes (desde 40) la
+   columna de Turno estiraba la fila y dejaba hasta 96 px vacíos bajo Sistema o Empresa con texto al 200 %. */
+@container (min-inline-size: 48rem) {
+  .preventivo-datos { grid-template-columns: subgrid; }
+
+  /* Turno vuelve a su columna; «De dónde sale» (cuarto) sigue a todo el ancho por la regla del teléfono. */
+  .preventivo-datos > div:nth-child(3) { grid-column: auto; }
+}
+
+/* TMP-169 r2 · Plan de menos de 16 rem (320 y 390 px al 200 %): rótulos compactos («Sugeridas», «Sin frecuencia»,
+   «Actividades», «Primera») y fechas dd/mm/aaaa, rellenos menores y ningún rótulo partido. «De dónde sale» queda
+   completo. */
+@container preventivo (inline-size < 16rem) {
+  .preventivo-largo { display: none; }
+  .preventivo-corto { display: inline; }
+  .preventivo-resumen > div { padding-inline: var(--espacio-1); }
+  .preventivo-fila { padding-inline: var(--espacio-2); }
+  .preventivo-resumen dt,
+  .preventivo-datos dt { white-space: nowrap; }
+}
+
+.preventivo-sin {
+  margin-block-start: var(--espacio-6);
+}
+
+.preventivo-sin h2 {
+  margin: 0 0 var(--espacio-1);
+  font-size: var(--texto-titulo);
+}
+
+.preventivo-sin > .preventivo-ayuda { margin-block-end: var(--espacio-3); }
+
+.preventivo-sin-lista > li { gap: var(--espacio-1); }
+.preventivo-sin-lista p { margin: 0; }
+
+.preventivo-vacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  max-inline-size: var(--medida-lectura);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+}
+
+.preventivo-vacio > div {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
+.preventivo-vacio p { margin: 0 0 var(--espacio-1); }
+
+.preventivo-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--objetivo-min);
+  color: var(--color-tinta);
+  font-weight: var(--peso-fuerte);
+}

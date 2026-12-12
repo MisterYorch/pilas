@@ -1,0 +1,191 @@
+/* Galería de la marca (ruta /marca). Superficies v4: tarjetas sin borde duro, radios 16–24, sin sombras. */
+
+.galeria-marca { display: grid; gap: var(--espacio-5); }
+
+.galeria-marca__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+.galeria-marca__cabecera h1 { margin: 0; }
+.galeria-marca__cabecera p { margin: var(--espacio-1) 0 0; color: var(--color-tinta-suave); }
+
+.galeria-marca__accion {
+  /* Botón del sistema: alto de --boton-alto (44 px, 56 en Túnel) en la caja que recibe el toque (P2-4), sin píldora. */
+  min-block-size: max(var(--boton-alto), var(--objetivo-toque)); /* v4 (TMP-72) baja --boton-alto a 36 en claro */
+  padding: 0 var(--boton-relleno);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.galeria-marca__accion:focus-visible { outline: var(--borde-foco) solid var(--color-foco); outline-offset: 2px; }
+
+.galeria-marca__temas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: var(--espacio-4);
+}
+
+.galeria-marca__panel {
+  min-inline-size: 0;
+  padding: clamp(12px, 4vw, 24px);
+  border-radius: 24px;
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+}
+.galeria-marca__panel h2 { margin: 0 0 var(--espacio-2); }
+.galeria-marca__panel h3 {
+  margin: var(--espacio-5) 0 var(--espacio-3);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+}
+
+.galeria-marca__cabecera-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  min-block-size: 56px;
+  padding: 0 var(--espacio-3) 0 var(--espacio-4);
+  border-radius: 16px;
+  background: var(--color-superficie);
+}
+
+.galeria-marca__fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-4); }
+.galeria-marca__fila--base { align-items: end; }
+
+.galeria-marca__muestra { display: grid; justify-items: center; gap: var(--espacio-1); margin: 0; }
+.galeria-marca__muestra figcaption,
+.galeria-marca__estados code,
+.galeria-marca__lista code {
+  font-family: var(--fuente-dato);
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+}
+
+.galeria-marca__estados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 124px), 1fr));
+  gap: var(--espacio-3);
+  margin: 0 0 var(--espacio-4);
+  padding: 0;
+  list-style: none;
+}
+.galeria-marca__estados li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--espacio-3) var(--espacio-2);
+  border-radius: 16px;
+  background: var(--color-superficie);
+  text-align: center;
+}
+.galeria-marca__estados span { font-size: var(--texto-etiqueta); }
+.galeria-marca__estados code { overflow-wrap: anywhere; }
+.galeria-marca__estados li > * { max-inline-size: 100%; overflow-wrap: anywhere; }
+
+/* minmax(0, 1fr): con el texto al 200 % la columna implícita tomaba el ancho mínimo del contenido y rebasaba
+ * el panel en Túnel (dictamen MARCA-V3, P1-1). */
+.galeria-marca__usos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-3); }
+
+.galeria-marca__aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: 20px;
+  background: var(--color-superficie);
+}
+.galeria-marca__aviso > div { min-inline-size: 0; overflow-wrap: anywhere; }
+.galeria-marca__aviso p { margin: 2px 0 0; color: var(--color-tinta-suave); }
+
+.galeria-marca__progreso {
+  container-type: inline-size;
+  /* El em de la consulta de abajo es el del contenedor: así se mide en rótulos (14 px, 17 en Túnel, ×2 al 200 %). */
+  font-size: var(--texto-etiqueta);
+  margin: 0;
+  padding: var(--espacio-4);
+  border-radius: 20px;
+  background: var(--color-superficie);
+}
+.galeria-marca__progreso figcaption { font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.galeria-marca__progreso ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.galeria-marca__progreso li { position: relative; display: grid; align-content: start; gap: var(--espacio-2); min-inline-size: 0; }
+.galeria-marca__progreso li::before {
+  content: "";
+  block-size: 6px;
+  border-radius: var(--radio-pildora);
+  margin-inline-end: 3px;
+  background: var(--color-linea-suave);
+}
+.galeria-marca__progreso li[data-estado="hecho"]::before,
+.galeria-marca__progreso li[data-estado="actual"]::before { background: var(--color-tinta-suave); }
+.galeria-marca__paso { font-size: var(--texto-etiqueta); hyphens: auto; overflow-wrap: anywhere; color: var(--color-tinta-suave); }
+.galeria-marca__progreso li[data-estado="actual"] .galeria-marca__paso { color: var(--color-tinta); font-weight: 600; }
+/* La mascota va montada sobre la barra, al final del tramo del paso actual. */
+.galeria-marca__marcador { position: absolute; inset-block-end: calc(100% - 10px); inset-inline-start: 50%; translate: -50% 0; }
+
+/* Contenedor estrecho (390 px, 320 px con el texto al 200 % o el rótulo mayor de Túnel): seis columnas partían
+ * «Entregada» en siete renglones (dictamen MARCA-V3, P2-1). Se apilan, una etapa por fila. 34 rótulos-em son seis
+ * columnas de «Planificada» sin cortar; la consulta va en em del contenedor, así que el texto ampliado también salta. */
+@container (inline-size < 34em) {
+  .galeria-marca__progreso ol { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--espacio-3); }
+  /* Sin columna para la mascota: el rótulo tiene todo el ancho y la mascota se sube al tramo, sobre su etapa. */
+  .galeria-marca__progreso li { grid-template-columns: 6px minmax(0, 1fr); column-gap: var(--espacio-3); row-gap: 0; }
+  .galeria-marca__progreso li::before { grid-column: 1; grid-row: 1; align-self: stretch; block-size: auto; margin: 0 0 3px; }
+  .galeria-marca__progreso li[data-estado="actual"]::before { grid-row: span 2; }
+  .galeria-marca__paso { grid-column: 2; hyphens: manual; overflow-wrap: break-word; }
+  .galeria-marca__marcador { position: static; grid-column: 2; grid-row: 1; justify-self: start; translate: none; }
+}
+
+/* Fila de lista del tablero: la mascota a 16, 20 y 24 px, centrada en su columna de 24 px frente al texto. */
+.galeria-marca__lista {
+  container-type: inline-size;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--color-superficie);
+}
+.galeria-marca__lista li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-4);
+}
+.galeria-marca__lista li + li { border-block-start: 1px solid var(--color-linea-suave); }
+.galeria-marca__lista .pilas-mascota { justify-self: center; }
+.galeria-marca__lista-texto { min-inline-size: 0; overflow-wrap: break-word; }
+/* Lista estrecha (móvil o texto ampliado): la medida baja bajo el texto y el título no se parte por letras. */
+@container (inline-size < 30em) {
+  .galeria-marca__lista li { grid-template-columns: 24px minmax(0, 1fr); }
+  .galeria-marca__lista code { grid-column: 2; }
+}
+.galeria-marca__lista-texto span { color: var(--color-tinta-suave); }
+
+.galeria-marca__vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-1);
+  padding: var(--espacio-5) var(--espacio-4);
+  border-radius: 20px;
+  background: var(--color-superficie);
+  text-align: center;
+}
+.galeria-marca__vacio > * { max-inline-size: 100%; overflow-wrap: anywhere; }
+.galeria-marca__vacio p { margin: 0; color: var(--color-tinta-suave); }

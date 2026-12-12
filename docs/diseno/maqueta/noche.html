@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noche · Ventana Segura (maqueta con datos inventados)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="maqueta.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-conflicto" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-bloqueado" viewBox="0 0 24 24"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2l-5.4-5.4V8.2Z"/><path d="M7.5 12h9"/></symbol>
+  <symbol id="i-aprobado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol>
+  <symbol id="i-pendiente" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" stroke-dasharray="3 2.6"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sin-red" viewBox="0 0 24 24"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.8 12.3a9.3 9.3 0 0 1 12.4 0M9.2 15.8a4.5 4.5 0 0 1 5.6 0M12 19.2v.01M3 3l18 18"/></symbol>
+  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cola" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+</svg>
+<p class="aviso-ejemplo"><strong>Datos de ejemplo inventados.</strong> Estaciones, empresas, trabajos y reglas son ficticios; no vienen del Metro.</p>
+
+<header class="barra">
+  <span class="marca">Ventana <span>Segura</span></span>
+  <nav aria-label="Principal">
+    <a href="noche.html" aria-current="page">Noche</a>
+    <a href="inspeccion.html">Inspección</a>
+    <a href="entrega.html">Entrega de vía</a>
+    <a href="#">Cumplimiento</a>
+  </nav>
+  <span class="rol empuje">Rol simulado: <b>Supervisor</b></span>
+</header>
+
+<main class="noche">
+  <div>
+    <div class="noche-cabecera">
+      <h1 class="rotulo">Noche del jue 10 al vie 11</h1>
+      <p class="noche-resumen">
+        <span><b>7</b> trabajos</span>
+        <span><b>5</b> empresas</span>
+        <span><b>2</b> conflictos sin resolver</span>
+        <span>Vía devuelta a las <b class="dato">04:45</b></span>
+      </p>
+    </div>
+
+    <section class="superficie diagrama" aria-labelledby="t-unifilar">
+      <h2 id="t-unifilar" class="titulo" style="margin-bottom: var(--espacio-3)">Línea unifilar: tramo por hora</h2>
+      <div class="unifilar" role="img" aria-label="Diagrama espacio-tiempo de 22:00 a 05:00 con 7 trabajos y 2 zonas de conflicto; la lista de conflictos a la derecha describe lo mismo en texto.">
+        <div class="unifilar-eje" aria-hidden="true">
+          <span class="dato" style="--h:0">22:00</span><span style="--h:1">23:00</span><span style="--h:2">00:00</span><span style="--h:3">01:00</span><span style="--h:4">02:00</span><span style="--h:5">03:00</span><span style="--h:6">04:00</span><span style="--h:7">05:00</span>
+        </div>
+        <div class="unifilar-tramos" aria-hidden="true">
+          <div class="tramo tramo--estacion">Mirador Norte</div>
+          <div class="tramo tramo--inter">Interestación MN–LR</div>
+          <div class="tramo tramo--estacion">Las Retamas</div>
+          <div class="tramo tramo--inter">Interestación LR–PM</div>
+          <div class="tramo tramo--estacion">Plaza Molino</div>
+          <div class="tramo tramo--inter">Interestación PM–EA</div>
+          <div class="tramo tramo--estacion">El Arenal</div>
+          <div class="tramo tramo--inter">Interestación EA–RS</div>
+          <div class="tramo tramo--estacion">Río Seco</div>
+          <div class="tramo tramo--inter">Interestación RS–ST</div>
+          <div class="tramo tramo--estacion">San Telmo</div>
+        </div>
+        <div class="unifilar-lienzo" aria-hidden="true">
+          <div class="fuera-ventana">Servicio comercial</div>
+          <div class="fuera-ventana fuera-ventana--fin"></div>
+
+          <div class="trabajo" style="--f0:0;--f1:2;--t0:1.25;--t1:3.25"><b>IOT-0405</b><span>Señal Norte · Cambios</span><span class="estado estado--aprobado"><svg class="icono"><use href="#i-aprobado"/></svg>Aprobado</span></div>
+          <div class="trabajo" style="--f0:2;--f1:5;--t0:1.5;--t1:4.5"><b>IOT-0412</b><span>Energía Sur · Catenaria</span><span class="suave">Corte de tensión y revisión de péndolas</span></div>
+          <div class="trabajo trabajo--abajo" style="--f0:4;--f1:6;--t0:2.5;--t1:5.5"><b>IOT-0415</b><span>Ferrovía Andina · Esmerilado de carril</span></div>
+          <div class="trabajo" style="--f0:6;--f1:8;--t0:3;--t1:5"><b>IOT-0420</b><span>Señal Norte · Circuito de vía</span><span class="estado estado--pendiente"><svg class="icono"><use href="#i-pendiente"/></svg>En curso</span></div>
+          <div class="trabajo trabajo--fila" style="--f0:8;--f1:9;--t0:2;--t1:4.5"><b>IOT-0422</b><span>Bombas pluviales</span><span class="estado estado--bloqueado"><svg class="icono"><use href="#i-bloqueado"/></svg>H-07</span></div>
+          <div class="trabajo" style="--f0:7;--f1:10;--t0:5.5;--t1:6.5"><b>IOT-0430</b><span>Energía Sur · Energización</span></div>
+          <div class="trabajo trabajo--abajo" style="--f0:9;--f1:11;--t0:5.75;--t1:6.75" title="Rodantes del Valle · Tren de pruebas"><b>IOT-0433</b><span>Tren de pruebas</span></div>
+
+          <div class="choque choque--seleccionado" style="--f0:4;--f1:5;--t0:2.5;--t1:4.5"><span class="marcador"><svg class="icono"><use href="#i-conflicto"/></svg>C-1</span></div>
+          <div class="choque" style="--f0:9;--f1:10;--t0:5.75;--t1:6.5"><span class="marcador"><svg class="icono"><use href="#i-conflicto"/></svg>C-2</span></div>
+
+          <div class="ahora" style="--t:3.667"><span>Ahora 01:40</span></div>
+        </div>
+      </div>
+      <div class="diagrama-leyenda">
+        <span><i class="muestra" aria-hidden="true"></i>Trabajo autorizado (IOT)</span>
+        <span><i class="muestra muestra--choque" aria-hidden="true"></i>Zona y hora en conflicto</span>
+        <span><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>Conflicto: triángulo</span>
+        <span><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloqueado: octágono</span>
+        <span><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Aprobado: círculo</span>
+      </div>
+    </section>
+  </div>
+
+  <aside class="lateral" aria-label="Conflictos y prioridades de la noche">
+    <section class="superficie">
+      <h2 style="padding: var(--espacio-4) var(--espacio-4) 0"><svg class="icono" aria-hidden="true" style="color: var(--color-conflicto)"><use href="#i-conflicto"/></svg>Conflictos (2)</h2>
+      <article class="conflicto" aria-current="true">
+        <div class="cabeza-estado">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>C-1 · Severidad alta</span>
+          <span class="dato suave">00:30–02:30</span>
+        </div>
+        <h3>Esmeriladora en vía mientras se trabaja en la catenaria</h3>
+        <p class="porque">IOT-0415 ocupa Plaza Molino con personal y chispas mientras IOT-0412 tiene la vagoneta de catenaria en el mismo tramo. Ninguno de los dos declara coordinación.</p>
+        <p class="regla">Regla R-02 · Ocupación simultánea del mismo tramo sin coordinación declarada · <b>regla a validar con el Metro</b></p>
+        <div class="acciones">
+          <a class="boton boton--principal" href="#">Pedir coordinación</a>
+          <a class="boton" href="#">Ver en la línea</a>
+        </div>
+      </article>
+      <article class="conflicto">
+        <div class="cabeza-estado">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>C-2 · Severidad alta</span>
+          <span class="dato suave">03:45–04:30</span>
+        </div>
+        <h3>Tren de pruebas en un tramo que se energiza</h3>
+        <p class="porque">IOT-0433 circula por la interestación RS–ST durante la prueba de energización de IOT-0430. Hace falta la confirmación del PCC antes de las 03:30.</p>
+        <p class="regla">Regla R-05 · Circulación en tramo con maniobra eléctrica · <b>regla a validar con el Metro</b></p>
+      </article>
+    </section>
+
+    <section class="superficie prioridad">
+      <h2>Qué verificar en campo primero</h2>
+      <ol>
+        <li><span><b>IOT-0422</b> Bombas pluviales<span class="por-que">Plan con checklist y lluvias previstas</span></span><a class="boton" href="inspeccion.html">Inspeccionar</a></li>
+        <li><span><b>IOT-0415</b> Esmerilado<span class="por-que">Implicado en C-1</span></span><a class="boton" href="#">Inspeccionar</a></li>
+        <li><span><b>IOT-0433</b> Tren de pruebas<span class="por-que">Implicado en C-2</span></span><a class="boton" href="#">Inspeccionar</a></li>
+      </ol>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

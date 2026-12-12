@@ -1,0 +1,20 @@
+/*
+ * Fuentes v4 (TMP-72, ADR 0010), empaquetadas en local para el túnel sin red. Solo el subconjunto latino
+ * (incluye á, é, í, ó, ú, ñ, ¿ y ¡): los demás subconjuntos de Fontsource no entran en la caché.
+ * Geist para todo y Geist Mono para códigos, horas y cifras. Newsreader se retira de la UI.
+ */
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+}

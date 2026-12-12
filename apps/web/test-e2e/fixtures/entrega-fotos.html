@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Prueba de fotos de Entrega</title>
+<div id="fotos"></div>
+<script type="module">
+  import { createElement } from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { Evidencia } from '/src/pantallas/entrega/custodia.tsx';
+
+  const raiz = createRoot(document.getElementById('fotos'));
+  const fotos = ['a'.repeat(64), 'b'.repeat(64)];
+  window.addEventListener('lectura', ({ detail: { segundo, revision } }) => {
+    const consultadoEn = new Date(segundo * 1000).toISOString();
+    const cabeceras = { 'X-Actor-Id': 'mantenedor', 'X-Servidor-Id': 'prueba', 'X-Revision-Permisos': revision };
+    raiz.render(fotos.map((foto, i) => createElement(Evidencia, {
+      key: foto,
+      titulo: i === 0 ? 'Antes' : 'Después',
+      evento: {
+        actor: { rol: 'mantenedor' },
+        datos: { evidencias: [foto], descripcion: 'Soporte sintético' },
+      },
+      vista: { id: 'trabajo-sintetico', consultadoEn, evidenciasDisponibles: fotos },
+      cabeceras,
+    })));
+  });
+  window.addEventListener('salir-de-entrega', () => raiz.unmount());
+  document.documentElement.dataset.lista = 'si';
+</script>
+</html>

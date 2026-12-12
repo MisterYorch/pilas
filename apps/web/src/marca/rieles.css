@@ -1,0 +1,180 @@
+/* Rieles (OF-MASCOTA, TMP-116): vía con traviesas pastel, estaciones con rótulo debajo y la mascota en el paso
+ * actual. Solo tokens v4; la mascota rueda con --mov-progreso y, con movimiento reducido, salta sin deslizarse. */
+
+.pilas-rieles {
+  --riel-estacion: 20px;          /* punto de estación */
+  --riel-ancho: 12px;             /* separación entre los dos carriles */
+  --riel-tren: 40px;              /* mascota md */
+  --riel-columna: 48px;           /* carril en vertical: cabe la mascota sin tocar los rótulos */
+  --riel-carril: var(--color-linea-control);
+  --riel-traviesa: var(--color-linea);
+  --riel-traviesa-hecha: var(--color-activo-borde);
+  --riel-avance: calc((var(--actual) + 0.5) / var(--pasos));
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+.pilas-rieles__marco {
+  position: relative;
+  /* Hueco para la mascota encima de la vía: nada la tapa y ella no tapa ningún rótulo. */
+  padding-block-start: calc(var(--riel-tren) - var(--riel-estacion) / 2 + var(--riel-ancho) / 2);
+}
+
+/* ---- Vía: traviesas detrás, tramo recorrido en pastel y los dos carriles encima ---- */
+.pilas-rieles__via {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--riel-tren) - var(--riel-estacion) / 2 + var(--riel-ancho) / 2 + (var(--riel-estacion) - var(--riel-ancho)) / 2);
+  block-size: var(--riel-ancho);
+}
+.pilas-rieles__via::before,
+.pilas-rieles__tramo {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block: -4px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--riel-traviesa) 0 5px, transparent 5px 13px);
+}
+.pilas-rieles__tramo {
+  background-image: repeating-linear-gradient(90deg, var(--riel-traviesa-hecha) 0 5px, transparent 5px 13px);
+  clip-path: inset(0 calc((1 - var(--riel-avance)) * 100%) 0 0);
+}
+.pilas-rieles__via::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-block: 2px solid var(--riel-carril);
+  pointer-events: none;
+}
+
+/* ---- Mascota: centrada en la estación actual, con las ruedas sobre la vía ---- */
+.pilas-rieles__tren {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: calc(var(--riel-avance) * 100%);
+  inset-block-end: -2px;
+  translate: -50% 0;
+  display: block;
+  line-height: 0;
+}
+
+/* ---- Estaciones y rótulos: una columna por paso, sin huecos entre columnas para que el centro cuadre ---- */
+.pilas-rieles__pasos {
+  display: grid;
+  grid-template-columns: repeat(var(--pasos), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-tinta-suave);
+  font: var(--peso-medio) var(--texto-etiqueta) / var(--interlinea-etiqueta) var(--fuente-texto);
+}
+.pilas-rieles__pasos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-inline-size: 0;
+  padding-inline: var(--espacio-1);
+  text-align: center;
+}
+.pilas-rieles__estacion {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--riel-estacion);
+  block-size: var(--riel-estacion);
+  box-sizing: border-box;
+  border: 2px solid var(--color-linea-control);
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-activo-icono);
+}
+.pilas-rieles__texto { display: grid; gap: 2px; min-inline-size: 0; }
+.pilas-rieles__rotulo { overflow-wrap: break-word; hyphens: auto; text-wrap: balance; }
+.pilas-rieles__detalle { color: var(--color-tinta-suave); font-weight: var(--peso-normal); }
+
+/* Estado con forma, no solo color: hecho lleva visto, actual la mascota y el rótulo fuerte, pendiente va hueco. */
+.pilas-rieles__pasos li[data-estado="hecho"] { color: var(--color-acento-texto); }
+.pilas-rieles__pasos li[data-estado="hecho"] .pilas-rieles__estacion {
+  border-color: var(--color-activo-icono);
+  background: var(--color-activo-fondo);
+}
+.pilas-rieles__pasos li[data-estado="actual"] { color: var(--color-tinta); font-weight: var(--peso-fuerte); }
+.pilas-rieles__pasos li[data-estado="actual"] .pilas-rieles__estacion {
+  border-color: var(--color-activo-icono);
+  background: var(--color-activo-fondo);
+}
+
+.pilas-rieles--compactos {
+  --riel-tren: 24px;
+  --riel-ancho: var(--espacio-2);
+  position: relative;
+  display: inline-block;
+  container-type: normal;
+  flex: none;
+  inline-size: var(--espacio-7);
+  block-size: calc(var(--riel-tren) + var(--espacio-1));
+}
+
+.pilas-rieles--compactos .pilas-rieles__via { inset-block: auto 0; }
+.pilas-rieles--compactos .pilas-rieles__tren {
+  inset-inline-start: calc(var(--riel-tren) / 2 + var(--riel-avance) * (100% - var(--riel-tren)));
+}
+
+/* ---- Estrecho o texto ampliado: vía vertical a la izquierda y rótulos enteros a su derecha ---- */
+@container (width < 36rem) {
+  .pilas-rieles__marco { padding-block-start: 0; }
+  .pilas-rieles__via {
+    inset-block: 0;
+    inset-inline: calc(var(--riel-columna) / 2 - var(--riel-ancho) / 2) auto;
+    inline-size: var(--riel-ancho);
+    block-size: auto;
+  }
+  .pilas-rieles__via::before,
+  .pilas-rieles__tramo {
+    inset-block: 0;
+    inset-inline: -4px;
+    background: repeating-linear-gradient(180deg, var(--riel-traviesa) 0 5px, transparent 5px 13px);
+  }
+  .pilas-rieles__tramo {
+    background-image: repeating-linear-gradient(180deg, var(--riel-traviesa-hecha) 0 5px, transparent 5px 13px);
+    clip-path: inset(0 0 calc((1 - var(--riel-avance)) * 100%) 0);
+  }
+  .pilas-rieles__via::after { border-block: 0; border-inline: 2px solid var(--riel-carril); }
+  .pilas-rieles__tren {
+    inset-inline-start: 50%;
+    inset-block: calc(var(--riel-avance) * 100%) auto;
+    translate: -50% -50%;
+  }
+  /* Filas iguales (1fr): el centro de cada estación cae en (paso + 0,5) / pasos del alto, como la mascota. */
+  .pilas-rieles__pasos {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(calc(var(--riel-tren) + var(--espacio-3)), 1fr);
+  }
+  .pilas-rieles__pasos li {
+    display: grid;
+    grid-template-columns: var(--riel-columna) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: var(--espacio-2);
+    padding-inline: 0;
+    text-align: start;
+  }
+  .pilas-rieles__estacion { justify-self: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(:root:not([data-animaciones-pausadas])) .pilas-rieles__tren {
+    transition: inset-inline-start var(--mov-tren), inset-block-start var(--mov-tren);
+  }
+  :where(:root:not([data-animaciones-pausadas])) .pilas-rieles__tramo { transition: clip-path var(--mov-tren); }
+
+  @starting-style {
+    :where(:root:not([data-animaciones-pausadas])) .pilas-rieles--compactos .pilas-rieles__tren {
+      inset-inline-start: calc(var(--riel-tren) / 2 - var(--espacio-2));
+    }
+  }
+}

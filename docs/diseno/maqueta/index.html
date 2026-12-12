@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de diseño · Ventana Segura (maqueta)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="maqueta.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-conflicto" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-bloqueado" viewBox="0 0 24 24"><path d="M8.2 2.8h7.6l5.4 5.4v7.6l-5.4 5.4H8.2l-5.4-5.4V8.2Z"/><path d="M7.5 12h9"/></symbol>
+  <symbol id="i-aprobado" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8"/></symbol>
+  <symbol id="i-pendiente" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" stroke-dasharray="3 2.6"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sin-red" viewBox="0 0 24 24"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.8 12.3a9.3 9.3 0 0 1 12.4 0M9.2 15.8a4.5 4.5 0 0 1 5.6 0M12 19.2v.01M3 3l18 18"/></symbol>
+  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5L9 4.5h6L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cola" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-telefono" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+</svg>
+<p class="aviso-ejemplo"><strong>Maqueta con datos de ejemplo inventados.</strong> Ningún dato viene del Metro.</p>
+<main class="indice">
+  <header>
+    <h1 class="rotulo">Ventana Segura · Sistema de diseño</h1>
+    <p class="suave" style="max-width: var(--medida-lectura); margin-top: var(--espacio-2)">«Linterna de túnel»: fondo que no deslumbra, un solo acento amarillo chaleco para la acción, y estados que se leen por forma y palabra antes que por color.</p>
+  </header>
+
+  <section aria-labelledby="t-pantallas">
+    <h2 id="t-pantallas">Pantallas clave</h2>
+    <div class="pantallas">
+      <a class="superficie" href="noche.html"><span class="titulo">Noche</span><span class="suave">Escritorio, Planificación claro. Línea unifilar espacio-tiempo con conflictos explicados.</span></a>
+      <a class="superficie" href="inspeccion.html"><span class="titulo">Inspección</span><span class="suave">Móvil, Modo Túnel. Checklist, hallazgo con foto y cola sin red.</span></a>
+      <a class="superficie" href="entrega.html"><span class="titulo">Entrega de vía</span><span class="suave">Escritorio, Planificación oscuro. Cadena de tres roles bloqueada por un hallazgo crítico.</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-estados">
+    <h2 id="t-estados">Estados: forma, icono, palabra y color</h2>
+    <div class="temas">
+      <div data-tema="claro">
+        <p class="etiqueta">Planificación claro</p>
+        <div class="fila">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>Conflicto</span>
+          <span class="estado estado--bloqueado"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloqueado</span>
+          <span class="estado estado--aprobado"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Aprobado</span>
+          <span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>Pendiente</span>
+        </div>
+        <div class="fila"><button class="boton boton--principal" type="button">Acción principal</button><button class="boton" type="button">Secundaria</button><button class="boton" type="button" aria-disabled="true">No disponible</button></div>
+      </div>
+      <div data-modo="tunel">
+        <p class="etiqueta">Modo Túnel (oscuro calibrado, objetivos de 56 px)</p>
+        <div class="fila">
+          <span class="estado estado--conflicto"><svg class="icono" aria-hidden="true"><use href="#i-conflicto"/></svg>Conflicto</span>
+          <span class="estado estado--bloqueado"><svg class="icono" aria-hidden="true"><use href="#i-bloqueado"/></svg>Bloqueado</span>
+          <span class="estado estado--aprobado"><svg class="icono" aria-hidden="true"><use href="#i-aprobado"/></svg>Aprobado</span>
+          <span class="estado estado--pendiente"><svg class="icono" aria-hidden="true"><use href="#i-pendiente"/></svg>Pendiente</span>
+        </div>
+        <div class="fila"><button class="boton boton--principal" type="button">Acción principal</button><button class="boton" type="button">Secundaria</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-color">
+    <h2 id="t-color">Color (tema claro)</h2>
+    <div class="paleta">
+      <div class="ficha"><i style="--c: var(--color-fondo)"></i><div><b>fondo</b><span class="dato">#f3f1eb</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-superficie)"></i><div><b>superficie</b><span class="dato">#ffffff</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-tinta)"></i><div><b>tinta</b><span class="dato">#1b1e20</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-acento)"></i><div><b>acento</b><span class="dato">#e8cf3f</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-conflicto)"></i><div><b>conflicto</b><span class="dato">#8f4300</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-bloqueado)"></i><div><b>bloqueado</b><span class="dato">#a8231b</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-aprobado)"></i><div><b>aprobado</b><span class="dato">#1c6a3b</span></div></div>
+      <div class="ficha"><i style="--c: var(--color-pendiente)"></i><div><b>pendiente</b><span class="dato">#3a5a7a</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-tipo" class="escala">
+    <h2 id="t-tipo">Tipografía</h2>
+    <p><span class="etiqueta">Rótulo · Barlow Condensed 40</span><span class="rotulo">Noche del jue 10</span></p>
+    <p><span class="etiqueta">Encabezado · 28</span><span class="encabezado">Entrega de vía</span></p>
+    <p><span class="etiqueta">Título · 20</span><span class="titulo">Conflictos de la noche</span></p>
+    <p><span class="etiqueta">Cuerpo · Atkinson Next 16</span><span>La bomba 2 no arranca: salta la protección térmica.</span></p>
+    <p><span class="etiqueta">Dato · Atkinson Mono</span><span class="dato">IOT-0422 · 02:14 · 04:45</span></p>
+  </section>
+</main>
+</body>
+</html>

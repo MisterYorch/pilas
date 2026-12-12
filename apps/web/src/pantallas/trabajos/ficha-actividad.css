@@ -1,0 +1,62 @@
+.tb-comentario-adjunto {
+  display: grid;
+  justify-items: start;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+
+.tb-comentario-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.tb-ficha-actividad .tb-boton {
+  min-block-size: max(var(--objetivo-min), var(--objetivo-toque));
+  line-height: 1.25;
+}
+
+.tb-boton.tb-comentario-pastilla {
+  border-radius: var(--radio-pildora);
+}
+
+.tb-comentario-pastilla[aria-expanded="true"] {
+  background: var(--color-activo-fondo);
+  border-color: var(--color-activo-borde);
+  color: var(--color-activo-texto);
+}
+
+.tb-comentario-previa,
+.tb-comentario-imagen {
+  display: block;
+  max-inline-size: 100%;
+  border-radius: var(--radio-md);
+  object-fit: contain;
+}
+
+.tb-comentario-previa {
+  inline-size: 5rem;
+  block-size: 3.5rem;
+  background: var(--color-superficie-alta);
+}
+
+.tb-comentario-imagen {
+  max-block-size: 22rem;
+}
+
+/* FICHA-ADJ r3 (P3-5 de REV-OF-ADJUNTOS-r2): el aviso del almacén (413, 507) con los tokens de pendiente. */
+.tb-comentar-estado[data-tipo="aviso"] { color: var(--color-pendiente); }
+
+/* P3-4: la imagen que no carga ofrece «Reintentar» en el sitio. */
+.tb-comentario-fallo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+.tb-comentario-fallo p { margin: 0; }
+
+/* P3-2 de REV-OF-FICHA-r2: el atajo «Subir evidencia» alcanza el objetivo táctil también en claro. */
+.tb-boton.fm-atajo-evidencia { min-block-size: max(var(--objetivo-min), var(--objetivo-toque)); }

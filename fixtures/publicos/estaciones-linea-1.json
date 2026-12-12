@@ -1,0 +1,225 @@
+[
+  {
+    "nombre": "Quitumbe",
+    "orden": 1,
+    "posicion": 0.0,
+    "integraciones": [
+      "Acceso directo a Trolebús y Ecovía",
+      "Terminal Terrestre Quitumbe (buses interprovinciales y otros corredores)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://metrodequito.gob.ec/wp-content/uploads/2021/01/Guia-de-Uso-Metro.pdf#page=4",
+        "https://metrodequito.gob.ec/accesos-multimodales/",
+        "https://www.quitoinforma.gob.ec/2023/11/29/terminal-terrestre-quitumbe-se-conecta-con-el-metro-de-quito/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Morán Valverde",
+    "orden": 2,
+    "posicion": 0.0911,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Solanda",
+    "orden": 3,
+    "posicion": 0.1856,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Cardenal de la Torre",
+    "orden": 4,
+    "posicion": 0.2229,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "El Recreo",
+    "orden": 5,
+    "posicion": 0.3218,
+    "integraciones": [
+      "Acceso directo a Trolebús, Ecovía y buses alimentadores"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://metrodequito.gob.ec/wp-content/uploads/2021/01/Guia-de-Uso-Metro.pdf#page=4",
+        "https://metrodequito.gob.ec/accesos-multimodales/",
+        "https://www.quitoinforma.gob.ec/2021/07/12/la-estacion-el-recreo-del-trolebus-cuenta-con-varios-servicios-para-los-pasajeros/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "La Magdalena",
+    "orden": 6,
+    "posicion": 0.4062,
+    "integraciones": [
+      "Estación multimodal",
+      "Corredor Sur Occidental (Ruta 3)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://metrodequito.gob.ec/wp-content/uploads/2021/01/Guia-de-Uso-Metro.pdf#page=4",
+        "https://www.quitoinforma.gob.ec/2025/01/31/ya-no-sufrimos-el-maltrato-en-el-transbordo-dice-usuaria-del-corredor-sur-occidental/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "San Francisco",
+    "orden": 7,
+    "posicion": 0.5318,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "La Alameda",
+    "orden": 8,
+    "posicion": 0.6102,
+    "integraciones": [
+      "Trolebús (en superficie, a pie)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://www.quitoinforma.gob.ec/2025/07/14/cinco-paradas-del-trolebus-entran-en-rehabilitacion-y-se-suman-a-las-36-ya-mejoradas/",
+        "https://metroquito.com/integraciones/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "El Ejido",
+    "orden": 9,
+    "posicion": 0.6571,
+    "integraciones": [
+      "Trolebús (en superficie, a pie)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://www.quitoinforma.gob.ec/2025/07/14/cinco-paradas-del-trolebus-entran-en-rehabilitacion-y-se-suman-a-las-36-ya-mejoradas/",
+        "https://metroquito.com/integraciones/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Universidad Central",
+    "orden": 10,
+    "posicion": 0.7199,
+    "integraciones": [
+      "Estación multimodal",
+      "Corredor Sur Occidental (sector Seminario Mayor, a pie)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://metrodequito.gob.ec/wp-content/uploads/2021/01/Guia-de-Uso-Metro.pdf#page=4",
+        "https://metroquito.com/integraciones/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "La Pradera",
+    "orden": 11,
+    "posicion": 0.7699,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "La Carolina",
+    "orden": 12,
+    "posicion": 0.8119,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Iñaquito",
+    "orden": 13,
+    "posicion": 0.8825,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "Jipijapa",
+    "orden": 14,
+    "posicion": 0.9457,
+    "integraciones": [],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [],
+      "fecha_consulta": "2026-12-10"
+    }
+  },
+  {
+    "nombre": "El Labrador",
+    "orden": 15,
+    "posicion": 1.0,
+    "integraciones": [
+      "Acceso directo a Trolebús y buses alimentadores",
+      "Bus de conexión a la Ecovía (Río Coca)"
+    ],
+    "fuente": {
+      "orden": "https://metrodequito.gob.ec/estaciones/",
+      "posicion": "https://www.eluniverso.com/noticias/ecuador/tramos-mas-largos-y-cortos-metro-quito-pasajeros-nota/",
+      "integraciones": [
+        "https://metrodequito.gob.ec/wp-content/uploads/2021/01/Guia-de-Uso-Metro.pdf#page=4",
+        "https://metrodequito.gob.ec/accesos-multimodales/",
+        "https://www.quitoinforma.gob.ec/2021/06/07/la-estacion-el-labrador-del-trolebus-esta-de-aniversario/",
+        "https://www.quitoinforma.gob.ec/2025/08/28/viajar-en-ecovia-y-trolebus-sera-mas-rapido-desde-septiembre/"
+      ],
+      "fecha_consulta": "2026-12-10"
+    }
+  }
+]

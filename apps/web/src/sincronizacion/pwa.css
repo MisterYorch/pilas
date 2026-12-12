@@ -1,0 +1,53 @@
+.pwa-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-4);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  border-block-end: 1px solid var(--color-linea);
+}
+
+.pwa-fondo-dialogo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--velo);
+}
+
+.pwa-dialogo {
+  position: fixed;
+  z-index: 101;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: min(30rem, calc(100% - 2 * var(--espacio-4)));
+  max-height: calc(100% - 2 * var(--espacio-4));
+  overflow: auto;
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-linea-control);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+}
+
+.pwa-dialogo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+  margin-block-start: var(--espacio-4);
+}
+
+.pwa-almacenamiento summary {
+  cursor: pointer;
+}
+
+.pwa-almacenamiento p {
+  padding-inline: var(--espacio-3);
+}
+
+.pwa-almacenamiento[open] summary::after {
+  transform: translateY(-65%) rotate(135deg);
+}

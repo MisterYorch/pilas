@@ -1,0 +1,24 @@
+/* Galería /sistema (TMP-72): solo composición; las primitivas traen su estilo. */
+.sistema { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-4); overflow-wrap: break-word; hyphens: auto; }
+/* Pistas acotadas y hijos que encogen: con texto al 200 % nada empuja la galería más allá de la pantalla. */
+.sistema > *,
+.sistema-rejilla > *,
+.sistema-bloque > * { min-inline-size: 0; }
+.sistema-cabecera { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-2); margin-block-end: var(--espacio-2); }
+.sistema-entrada { max-inline-size: var(--medida-lectura); margin: 0; color: var(--color-tinta-suave); }
+.sistema-bloque { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-3); }
+.sistema-bloque h2 { font-size: var(--texto-encabezado); }
+.sistema-nota { margin: 0; color: var(--color-tinta-suave); font-size: var(--texto-etiqueta); }
+.sistema-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-2) var(--espacio-3); }
+.sistema-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--espacio-4); }
+.sistema-lista { display: grid; gap: var(--espacio-2); margin: 0; padding: 0; list-style: none; }
+.sistema-ruta { display: flex; flex-wrap: wrap; gap: var(--espacio-2); margin: 0; font-weight: var(--peso-fuerte); font-size: var(--texto-etiqueta); }
+.sistema-ruta [aria-hidden] { color: var(--color-acento-texto); }
+.sistema-avisos { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--espacio-3); }
+.sistema-mascotas { display: flex; flex-wrap: wrap; gap: var(--espacio-3); margin: 0; padding: 0; list-style: none; }
+.sistema-mascotas li { display: grid; justify-items: center; gap: var(--espacio-1); min-inline-size: 72px; padding: var(--espacio-2); border-radius: var(--radio-lg); background: var(--color-superficie-alta); font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+.sistema-barras { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-3); padding: var(--espacio-4); border-radius: var(--radio-lg); background: var(--color-fondo); }
+.sistema-indicadores { display: flex; flex-wrap: wrap; gap: var(--espacio-3); margin: 0; padding: 0; list-style: none; }
+.sistema-muestra-tren { display: inline-flex; align-items: center; gap: var(--espacio-2); }
+/* Muestra de la barra inferior: con texto al 200 % las etiquetas parten en dos líneas dentro de su celda. */
+.sistema-barras .ui-barra-inferior-enlace { min-inline-size: 0; white-space: normal; text-align: center; overflow-wrap: anywhere; }

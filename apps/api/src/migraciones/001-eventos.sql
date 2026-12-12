@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS eventos (
+  id TEXT PRIMARY KEY,
+  tipo TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  creado_en TEXT NOT NULL
+);

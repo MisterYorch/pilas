@@ -1,0 +1,487 @@
+.entrega {
+  display: grid;
+  gap: var(--espacio-5);
+  overflow-wrap: anywhere;
+}
+
+.entrega :is(p, h4) { margin: 0; }
+
+.entrega :is(h1, h2, h3) {
+  font-family: var(--fuente-rotulo);
+  text-wrap: balance;
+}
+
+.entrega-cabecera {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: end;
+  gap: var(--espacio-4);
+}
+
+.entrega-cabecera > div:first-child { display: grid; gap: var(--espacio-1); }
+.entrega-cabecera > .entrega-reloj { justify-self: start; }
+.entrega-tramo { font-size: var(--texto-titulo); font-weight: var(--peso-fuerte); }
+
+.entrega-dato {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+/* v4 (TMP-72, P2-2): bloque en superficie suave, sin raya lateral de color. */
+.entrega-reloj {
+  display: grid;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-alta);
+}
+
+.entrega-reloj > strong {
+  font-size: var(--texto-encabezado);
+  line-height: var(--interlinea-titulo);
+}
+
+.entrega-reloj-cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+.entrega-secundario, .entrega-contexto {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.entrega-contexto { padding-block-end: var(--espacio-3); border-block-end: 1px solid var(--color-linea-suave); }
+
+.entrega-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--espacio-5);
+  align-items: start;
+}
+
+.entrega-compuerta, .entrega-cadena, .entrega-hallazgos, .entrega-hallazgo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-3);
+  min-inline-size: 0;
+}
+
+.entrega-compuerta, .entrega-cadena {
+  padding: var(--espacio-5);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+}
+
+/* Dictamen REV2-V4 P2-1: sin raya superior de estado. El octágono y el título ya dicen el estado; la compuerta lo
+ * acompaña con una superficie suave y la línea fina de 1 px igual en los cuatro lados. */
+.entrega-compuerta[data-estado="bloqueada"] {
+  --entrega-estado: var(--color-bloqueado);
+  background: var(--color-bloqueado-fondo);
+}
+
+.entrega-compuerta[data-estado="en-cadena"] { --entrega-estado: var(--color-pendiente); background: var(--color-pendiente-fondo); }
+.entrega-compuerta[data-estado="lista"],
+.entrega-compuerta[data-estado="sellada"] {
+  --entrega-estado: var(--color-aprobado);
+  background: var(--color-aprobado-fondo);
+}
+
+.entrega-compuerta-titulo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio-3);
+  color: var(--entrega-estado, var(--color-tinta));
+}
+
+.entrega-compuerta[data-estado="cancelada"] .entrega-compuerta-titulo { grid-template-columns: minmax(0, 1fr); }
+.entrega-compuerta[data-estado="cancelada"] .entrega-senal { display: none; }
+
+.entrega-senal {
+  display: grid;
+  overflow: hidden;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  background: currentColor;
+}
+
+.entrega-senal::before {
+  content: "";
+  inline-size: 50%;
+  block-size: 3px;
+  background: var(--color-superficie);
+}
+
+[data-estado="en-cadena"] .entrega-senal {
+  clip-path: none;
+  border-radius: var(--radio-sm);
+}
+
+[data-estado="en-cadena"] .entrega-senal::before {
+  inline-size: var(--icono-tam);
+  block-size: var(--icono-tam);
+  mask: url("../../../../../docs/diseno/iconos/pendiente.svg") center / contain no-repeat;
+}
+
+:is([data-estado="lista"], [data-estado="sellada"]) .entrega-senal {
+  clip-path: none;
+  border-radius: 50%;
+}
+
+:is([data-estado="lista"], [data-estado="sellada"]) .entrega-senal::before {
+  inline-size: 42%;
+  block-size: 25%;
+  border-inline-start: 3px solid var(--color-aprobado-fondo);
+  border-block-end: 3px solid var(--color-aprobado-fondo);
+  background: none;
+  transform: translateY(-15%) rotate(-45deg);
+}
+
+.entrega-sello[data-confirmada] {
+  animation: entrega-sellar var(--mov-sello) both;
+  animation-timing-function: var(--curva-maestra, var(--curva-salida));
+}
+
+.entrega-riel, .entrega-motivos, .entrega-historial ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entrega-riel > li {
+  position: relative;
+  display: grid;
+  gap: var(--espacio-1);
+  border-inline-start: 2px dashed var(--color-linea);
+  margin-inline-start: var(--espacio-2);
+  padding: var(--espacio-2) 0 var(--espacio-4) var(--espacio-5);
+}
+.entrega-riel > li:last-child { padding-block-end: var(--espacio-1); }
+
+.entrega-riel > li::before {
+  position: absolute;
+  inset-block-start: var(--espacio-3);
+  inset-inline-start: -0.45rem;
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  content: "";
+  background: var(--color-superficie);
+  border: 2px solid var(--color-linea);
+}
+
+.entrega-riel > [data-estado="siguiente"]::before { border-color: var(--color-pendiente); transform: rotate(45deg); }
+
+.entrega-riel > [data-estado="registrado"]::before {
+  background: var(--color-via);
+  border-color: var(--color-via);
+}
+
+.entrega-riel > [data-estado="registrado"]::after {
+  position: absolute;
+  inset: var(--espacio-3) auto 0 -2px;
+  inline-size: 2px;
+  content: "";
+  background: var(--color-via);
+}
+
+.entrega-riel > [data-trazar]::after {
+  transform-origin: top;
+  animation: entrega-trazar var(--mov-trazo) both;
+}
+
+.entrega-riel-titulo, .entrega-hallazgo-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-3);
+  flex-wrap: wrap;
+}
+
+.entrega-riel-titulo > span {
+  font-size: var(--texto-etiqueta);
+  color: var(--color-tinta-suave);
+}
+
+.entrega-motivos > li, .entrega-historial li {
+  padding-block: var(--espacio-2);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.entrega :is(a, summary) {
+  color: var(--color-acento-texto);
+  text-underline-offset: 0.18em;
+}
+
+.entrega-motivos a, .entrega-enlace, .entrega-historial summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--objetivo-min);
+  inline-size: fit-content;
+}
+
+.entrega-motivos a { margin-block: var(--espacio-1) calc(-1 * var(--espacio-1)); }
+.entrega-historial summary { display: list-item; align-content: center; cursor: pointer; }
+
+.entrega-boton {
+  --entrega-separador: var(--color-linea);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--boton-hueco);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--boton-alto);
+  padding: var(--espacio-2) var(--boton-relleno);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-size: var(--boton-texto);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--interlinea-titulo);
+  text-align: start;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido), color var(--mov-rapido);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.entrega-accion {
+  justify-self: start;
+  min-block-size: max(var(--alto), var(--objetivo-toque), var(--objetivo-min));
+  padding-block: var(--espacio-2);
+}
+
+/* PULIDO-PANTALLAS r2 (TMP-166): en Túnel de tableta y escritorio, la acción grande («Entregar trabajo») mide 44 como el
+ * resto de los botones; los 48–56 de campo quedan en el teléfono. */
+@media (min-width: 721px) {
+  [data-modo="tunel"] .entrega-accion[data-tamano="lg"] { --alto: var(--objetivo-toque); }
+}
+
+.entrega-boton-principal {
+  --entrega-separador: var(--color-acento-canto);
+  min-block-size: var(--boton-alto-principal);
+  border-color: var(--color-acento-borde);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+}
+
+select.entrega-boton { border-color: var(--color-linea-control); } /* v4: campo, frontera ≥ 3:1 (TMP-72, P1-4) */
+
+.entrega-boton:disabled, .entrega-boton[aria-disabled="true"] {
+  --entrega-separador: var(--color-linea);
+  border: 1px dashed var(--color-linea);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-suave);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .entrega-boton:not(:disabled, [aria-disabled="true"]):hover { background: var(--color-superficie-alta); }
+  .entrega-boton-principal:not(:disabled, [aria-disabled="true"]):hover { background: var(--color-acento-hover); }
+}
+
+/* El mensaje general de la ficha pierde vigencia cuando el servidor confirma que la intervención no existe. */
+.tb-ficha-seccion:has(.entrega-no-encontrada) ~ .tb-nota { display: none; }
+.entrega:has(.entrega-no-encontrada) .ui-volver { justify-self: start; }
+
+.entrega-etapa-accion, .entrega-fallo, .entrega-campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2);
+}
+
+.entrega-archivo {
+  position: relative;
+  min-block-size: var(--objetivo-min);
+}
+
+.entrega-archivo input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.entrega-archivo:has(input:focus-visible) {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.entrega-aviso {
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-sm);
+}
+
+.entrega-solo-lectura {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.entrega-hallazgo {
+  padding-block: var(--espacio-4);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+.entrega-hallazgo:target, .entrega-hallazgo:has(:target, :focus-visible) {
+  border-block-start-color: var(--color-foco);
+}
+
+.entrega-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--espacio-4);
+}
+
+.entrega-evidencia { display: grid; align-content: start; gap: var(--espacio-1); min-inline-size: 0; }
+
+.entrega-evidencia img, .entrega-foto-vacia {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radio-sm);
+  object-fit: contain;
+  background: var(--color-superficie-alta);
+}
+
+.entrega-foto-vacia {
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-2);
+  border: 1px dashed var(--color-linea);
+  color: var(--color-tinta-suave);
+  text-align: center;
+}
+
+.entrega-dialogo-fondo {
+  background: var(--color-sobre-acento);
+  opacity: 0.35;
+}
+.entrega-dialogo {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  block-size: fit-content;
+  inline-size: min(32rem, calc(100vw - 2 * var(--espacio-4)));
+  max-block-size: calc(100dvh - 2 * var(--espacio-4));
+  display: grid;
+  gap: var(--espacio-3);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--espacio-5);
+  border: 0;
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--sombra-flotante);
+}
+
+.entrega-dialogo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3);
+}
+
+@keyframes entrega-trazar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes entrega-sellar {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrega-sello[data-confirmada], .entrega-riel > [data-trazar]::after { animation: none; }
+}
+
+@media (max-width: 850px) {
+  .entrega-columnas { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .entrega-compuerta, .entrega-cadena { padding: var(--espacio-4); }
+  .entrega-compuerta :is(.entrega-boton, .entrega-accion) { inline-size: 100%; }
+}
+
+.entrega-icono {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: var(--entrega-icono) center / contain no-repeat;
+}
+
+.entrega-icono[data-icono="aprobar"] { --entrega-icono: url("../../../../../docs/diseno/iconos/aprobar.svg"); }
+.entrega-icono[data-icono="entregar"] { --entrega-icono: url("../../../../../docs/diseno/iconos/entregar.svg"); }
+.entrega-icono[data-icono="recibir"] { --entrega-icono: url("../../../../../docs/diseno/iconos/recibir.svg"); }
+.entrega-icono[data-icono="verificar"] { --entrega-icono: url("../../../../../docs/diseno/iconos/verificar.svg"); }
+
+[data-modo="tunel"] .entrega-boton:not(:disabled, [aria-disabled="true"]) {
+  border-block-end: var(--tecla-canto) solid var(--entrega-separador);
+}
+
+[data-modo="tunel"] .entrega-boton:not(:disabled, [aria-disabled="true"]):active {
+  transform: translateY(var(--tecla-hundido));
+}
+
+.entrega-campo textarea {
+  width: 100%;
+  min-block-size: var(--objetivo-min);
+  padding: var(--espacio-2);
+  border: 1px solid var(--color-linea-control); /* v4: campo de texto, frontera ≥ 3:1 (TMP-72, P1-4) */
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-modo="tunel"] .entrega-boton:not(:disabled, [aria-disabled="true"]):active { transform: none; }
+}
+
+.entrega-estado:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+/* ---------- Evidencia donde se pide (OF-FICHA, TMP-121) ---------- */
+/* «Subir evidencia» vive en el hueco «Después»; el formulario se abre bajo las fotos. Sin red, la foto en cola se ve
+ * con su aviso hasta que el servidor la confirma. */
+.entrega-foto-pide { aspect-ratio: auto; min-block-size: 8rem; align-content: center; gap: var(--espacio-2); }
+.entrega-foto-pide p { margin: 0; }
+.entrega-subir { inline-size: auto; max-inline-size: 100%; min-block-size: max(var(--objetivo-toque), var(--objetivo-min)); white-space: normal; text-align: start; }
+.entrega-en-cola { margin: 0; font-size: var(--texto-etiqueta); color: var(--color-conflicto); }
+.entrega-form-evidencia {
+  margin-block-start: var(--espacio-3);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-alta);
+}
+.entrega-form-evidencia .entrega-archivo { display: inline-flex; align-items: center; gap: var(--espacio-2); white-space: normal; }
+.entrega-archivo-nombre { overflow-wrap: anywhere; }
+.entrega-form-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-2); }
+.entrega-aviso-campo { margin: 0; color: var(--color-bloqueado); }
+.entrega-aviso-evidencia { margin: var(--espacio-2) 0 0; }
+.entrega-aviso-evidencia:empty, .entrega-aviso-campo:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}

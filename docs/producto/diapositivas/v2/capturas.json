@@ -1,0 +1,238 @@
+{
+  "directorio": "capturas/",
+  "criterio": "Tomas v4 con datos inventados para las láminas del guion de 6 minutos (PITCH.md). La misma orden de bomba enlaza el tablero, la ficha, el hallazgo y la entrega. lamina indica la lámina que consume el PNG; null identifica material de respaldo. Regenerar al final, con CUX2-L2 r3 y TABLERO-INICIO ya en main.",
+  "capturas": [
+    {
+      "lamina": null,
+      "archivo": "02-trabajos-lista-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=lista&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-principal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": 2,
+      "archivo": "02-trabajos-esta-noche-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=tablero&agrupar=estado&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-principal",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true,
+      "criterio": "Encuadrar el tablero de la noche con varias empresas y actividad en varias columnas. Conservar la orden de bomba y su pareja en conflicto. La ronda mínima de dos órdenes necesita órdenes de apoyo inventadas en otros estados."
+    },
+    {
+      "lamina": 4,
+      "archivo": "03-ficha-conflicto-v4.png",
+      "ruta": "/trabajo/{id}?seccion=noche&vista=tablero&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-ficha-seccion[aria-labelledby=\"tb-conflictos\"]",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": null,
+      "archivo": "03-noche-conflicto-v4.png",
+      "ruta": "/noche?noche=2026-12-10&cierre=22:00&apertura=05:00&confianza=alta&conflicto=C-1",
+      "estado": "conflicto",
+      "selector": ".noche-conflictos",
+      "viewport": {
+        "width": 1440,
+        "height": 1320
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": null,
+      "archivo": "03-noche-replanificada-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=linea&noche=2026-12-10&cierre=22:00&apertura=05:00&confianza=alta",
+      "estado": "replanificado",
+      "selector": ".noche-cuerpo",
+      "omitir": ".noche-cuerpo > .noche-lista",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": 5,
+      "archivo": "04-inspeccion-foto-v4.png",
+      "ruta": "/inspeccion/{id}",
+      "estado": "foto",
+      "selector": ".panel-campo",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "tema": "tunel"
+    },
+    {
+      "lamina": 5,
+      "archivo": "04-inspeccion-cola-v4.png",
+      "ruta": "/inspeccion/{id}",
+      "estado": "cola",
+      "selector": ".cola-hoja",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "tema": "tunel"
+    },
+    {
+      "lamina": 5,
+      "archivo": "04-inspeccion-recibo-v4.png",
+      "ruta": "/inspeccion/{id}",
+      "estado": "recibo",
+      "selector": ".cola-hoja",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "tema": "tunel"
+    },
+    {
+      "lamina": 6,
+      "archivo": "05-entrega-bloqueada-v4.png",
+      "ruta": "/entrega/{id}",
+      "estado": "bloqueado",
+      "selector": ".entrega-compuerta",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": 6,
+      "archivo": "05-entrega-aprobada-v4.png",
+      "ruta": "/entrega/{id}",
+      "estado": "aprobado",
+      "selector": ".entrega-cadena",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": null,
+      "archivo": "05-entrega-evidencia-v4.png",
+      "ruta": "/entrega/{id}",
+      "estado": "aprobado",
+      "selector": ".entrega-hallazgos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": null,
+      "archivo": "05-entrega-mascota-v4.png",
+      "ruta": "/trabajo/{id}?seccion=noche&vista=tablero&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "aprobado",
+      "selector": ".tb-ficha-seccion:has(#tb-entrega)",
+      "omitir": ".tb-ficha-seccion:has(#tb-entrega) .entrega-cadena",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": 3,
+      "archivo": "06-importar-filas-v4.png",
+      "ruta": "/importar",
+      "estado": "importacion",
+      "selector": ".importar-informe",
+      "omitir": ".importar-informe :is(.importar-tabla tbody tr:nth-child(n+3), .importar-paginacion)",
+      "viewport": {
+        "width": 900,
+        "height": 900
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": 7,
+      "archivo": "06-cumplimiento-desglose-v4.png",
+      "ruta": "/cumplimiento?desde=2026-12-10&hasta=2026-12-12",
+      "estado": "aprobado",
+      "selector": ".cumplimiento",
+      "omitir": ".cumplimiento > :not(.cumplimiento-resumen, .cumplimiento-listado, #rotulo-captura), .cumplimiento-resumen .cumplimiento-regla, .cumplimiento-listado .cumplimiento-grupo:not(:has(.cumplimiento-grupo-abrir[aria-expanded=true])), .cumplimiento-panel-contenido > :not(.cumplimiento-conciliar), .cumplimiento-conciliar > p:last-child",
+      "viewport": {
+        "width": 900,
+        "height": 1080
+      },
+      "tema": "claro",
+      "recortar": true
+    },
+    {
+      "lamina": null,
+      "archivo": "avisos-v4.png",
+      "ruta": "/trabajos?seccion=avisos&vista=lista",
+      "estado": "bloqueado",
+      "selector": ".tb-incrustada",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "tema": "claro"
+    },
+    {
+      "lamina": null,
+      "archivo": "tablero-1280-tunel-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=tablero&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-principal",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "tema": "tunel"
+    },
+    {
+      "lamina": null,
+      "archivo": "tablero-390-claro-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=tablero&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-principal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "tema": "claro"
+    },
+    {
+      "lamina": null,
+      "archivo": "tablero-390-tunel-v4.png",
+      "ruta": "/trabajos?seccion=noche&vista=tablero&completados=todos&desde=2026-12-10&hasta=2026-12-11",
+      "estado": "conflicto",
+      "selector": ".tb-principal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "tema": "tunel"
+    }
+  ]
+}

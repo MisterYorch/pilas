@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "id": "pantallas",
+      "title": "Pantallas clave",
+      "flow": "row",
+      "sections": [
+        {
+          "title": "Ventana Segura · datos inventados",
+          "frames": [
+            {
+              "title": "Noche · Planificación claro",
+              "file": "noche.html",
+              "width": 1440,
+              "height": 1000
+            },
+            {
+              "title": "Inspección · Modo Túnel",
+              "file": "inspeccion.html",
+              "width": 390,
+              "height": 1650
+            },
+            {
+              "title": "Entrega de vía · Planificación oscuro",
+              "file": "entrega.html",
+              "width": 1440,
+              "height": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sistema",
+      "title": "Sistema",
+      "flow": "row",
+      "sections": [
+        {
+          "title": "Tokens, estados y tipografía",
+          "frames": [
+            {
+              "title": "Sistema de diseño",
+              "file": "index.html",
+              "width": 1280,
+              "height": 1460
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

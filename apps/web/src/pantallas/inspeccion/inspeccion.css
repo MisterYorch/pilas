@@ -1,0 +1,962 @@
+/* Ancho de la columna de campo, compartido por la pantalla y la hoja de la cola (TMP-52 P3-1). */
+:where(.inspeccion, .cola-hoja) { --columna-campo: 40rem; }
+
+.inspeccion {
+  --tira-paso-alto: 10px;
+  --hallazgo-icono-desfase: 0.15em;
+  /* La reserva de foco comparte el alto de las respuestas y escala con el texto. */
+  --respuesta-alto: max(var(--boton-alto), 3.5rem);
+  --hueco-objetivos: var(--espacio-entre-objetivos, var(--espacio-3));
+  display: grid;
+  gap: var(--espacio-5);
+  align-content: start;
+  padding-block: var(--espacio-5) calc(var(--espacio-7) + env(safe-area-inset-bottom));
+}
+
+.inspeccion > * { max-inline-size: var(--columna-campo); min-inline-size: 0; }
+
+.inspeccion .dato,
+.cola-hoja .dato {
+  font-family: var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.inspeccion .icono,
+.cola-hoja .icono {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+.inspeccion-barra {
+  display: grid;
+  gap: var(--espacio-2);
+  min-inline-size: 0;
+}
+
+.inspeccion-condiciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.inspeccion-condiciones .indicador-red { margin-inline-start: auto; }
+
+/* Roles de ADR 0005: titular en Newsreader, interfaz en Geist, códigos y cifras en Geist Mono.
+   Los nombres v2 caen a los v1 mientras la carcasa no los publique. */
+.inspeccion h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--espacio-3);
+  font-family: var(--fuente-titular, var(--fuente-rotulo));
+  font-size: var(--texto-titular, var(--texto-rotulo));
+  font-weight: var(--peso-titular, var(--peso-fuerte));
+  letter-spacing: var(--tracking-titular, normal);
+  line-height: var(--interlinea-titular, var(--interlinea-titulo));
+  overflow-wrap: anywhere;
+}
+
+.inspeccion h1 .dato {
+  font-size: var(--texto-titulo);
+  font-weight: var(--peso-medio);
+  letter-spacing: normal;
+  color: var(--color-tinta-suave);
+}
+
+.inspeccion-contexto {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.marca-condicion {
+  padding: calc(var(--espacio-1) / 2) var(--espacio-2);
+  border: 1px dashed var(--color-linea);
+  border-radius: var(--radio-sm);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.indicador-red[data-tono="sin-red"],
+.indicador-red[data-tono="pendiente"],
+.indicador-red[data-tono="enviando"] {
+  border-color: var(--color-pendiente);
+  background: var(--color-pendiente-fondo);
+}
+
+.indicador-red[data-tono="sin-red"] .icono,
+.indicador-red[data-tono="pendiente"] .icono,
+.indicador-red[data-tono="enviando"] .icono { color: var(--color-pendiente); }
+.indicador-red[data-tono="al-dia"] .icono { color: var(--color-aprobado); }
+/* Una sola línea mientras quepa; con el texto al 200 % parte línea en vez de desbordar (TMP-52 P1-4). */
+.indicador-red .tecla-accion { text-wrap: balance; }
+
+.inspeccion-estado {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding-block: var(--espacio-4);
+  border-block-start: 1px solid var(--color-linea-suave);
+  color: var(--color-tinta-suave);
+}
+
+.inspeccion-estado h2 { color: var(--color-tinta); font-size: var(--texto-titulo); }
+.inspeccion-estado p { margin: 0; }
+
+.inspeccion-avance {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.tira {
+  --hueco-tira: var(--espacio-1);
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: end;
+  gap: var(--hueco-tira);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.tira li {
+  block-size: var(--tira-paso-alto);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-sm);
+  background: transparent;
+}
+
+/* UI-0700: todos los segmentos miden lo mismo; lo crítico se dice en el punto y en «sin críticos abiertos». */
+.tira li[data-respuesta] { border-color: var(--color-tinta-suave); background: var(--color-tinta-suave); }
+.tira li[data-respuesta="sin_veredicto"] { background: var(--color-pendiente); border-color: var(--color-pendiente); }
+.tira li[data-respuesta="no_cumple"] { border-color: var(--color-bloqueado); background: var(--color-bloqueado); }
+/* UI-0700: el punto actual se marca hacia dentro; mide lo mismo que sus vecinos. */
+.tira li[data-actual] {
+  outline: var(--borde-foco) solid var(--color-acento-texto);
+  outline-offset: calc(-1 * var(--borde-foco));
+}
+
+.avance-texto {
+  margin: 0;
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.punto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+.punto > *,
+.medida > *,
+.panel-campo > * { min-inline-size: 0; }
+
+.punto-posicion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-3);
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-variant-numeric: tabular-nums;
+}
+
+.etiqueta-critico {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  padding: calc(var(--espacio-1) / 2) var(--espacio-2);
+  border: 1px solid var(--color-bloqueado);
+  border-radius: var(--radio-sm);
+  background: var(--color-bloqueado-fondo);
+  color: var(--color-tinta);
+  font-weight: var(--peso-fuerte);
+}
+
+.etiqueta-critico .icono { color: var(--color-bloqueado); }
+
+.punto h2 {
+  font-family: var(--fuente-titular, var(--fuente-texto));
+  font-size: var(--texto-encabezado);
+  font-weight: var(--peso-titular, var(--peso-fuerte));
+  letter-spacing: var(--tracking-encabezado, normal);
+  line-height: var(--interlinea-titulo);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: var(--espacio-6);
+}
+
+.punto h2:focus { outline: none; }
+.punto h2:focus-visible { outline: var(--borde-foco) solid var(--color-foco); outline-offset: var(--espacio-1); }
+
+.criterio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--espacio-1) / 2) var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+}
+
+.criterio-rotulo {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.criterio .dato { font-size: var(--texto-titulo); font-weight: var(--peso-fuerte); }
+.criterio[data-origen="no_consta"] > :last-child { color: var(--color-tinta-suave); }
+
+.respuestas {
+  display: grid;
+  gap: var(--hueco-objetivos);
+}
+
+/* Botones: tesela en Planificación y tecla de campo en Modo Túnel (DESIGN.md, «Botones»). */
+.tecla {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--boton-hueco);
+  min-block-size: var(--boton-alto);
+  padding: 0 var(--boton-relleno);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-size: var(--boton-texto);
+  font-weight: var(--peso-medio);
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--mov-rapido), border-color var(--mov-rapido), color var(--mov-rapido), translate var(--mov-rapido);
+}
+
+.tecla:focus-visible,
+.tecla:focus-within:has(input:focus-visible) {
+  outline: var(--borde-foco) solid var(--color-foco);
+  outline-offset: calc(var(--espacio-1) / 2);
+}
+
+.tecla-rotulo {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.tecla-consecuencia {
+  display: none;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-normal);
+}
+
+.tecla .icono {
+  inline-size: var(--icono-tam);
+  block-size: var(--icono-tam);
+  stroke-width: 1.3;
+}
+
+.tecla-icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  inline-size: calc(var(--boton-alto) - 2px);
+  margin-inline-start: calc(-1 * var(--boton-relleno));
+  border-inline-end: var(--boton-separador) solid var(--color-linea);
+  border-start-start-radius: calc(var(--radio-md) - 1px);
+  border-end-start-radius: calc(var(--radio-md) - 1px);
+  background: var(--color-superficie-alta);
+}
+
+.tecla-principal {
+  min-block-size: var(--boton-alto-principal);
+  border-color: var(--color-acento-borde);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  font-weight: var(--peso-fuerte);
+}
+
+.tecla-principal .tecla-icono {
+  inline-size: calc(var(--boton-tesela) - 2px);
+  border-inline-end-color: var(--color-acento-canto);
+  background: var(--color-acento-hover);
+}
+
+.tecla-principal .tecla-consecuencia { color: var(--color-sobre-acento); }
+
+@media (hover: hover) {
+  .tecla:hover { background: var(--color-superficie-alta); }
+  .tecla-principal:hover { background: var(--color-acento-hover); }
+}
+
+.tecla:active { translate: 0 1px; border-color: var(--color-tinta); transition: none; }
+.tecla-principal:active { border-color: var(--color-acento-canto); }
+
+.tecla[aria-disabled="true"],
+.tecla:disabled {
+  border-style: dashed;
+  border-color: var(--color-linea);
+  background: var(--color-superficie-alta);
+  color: var(--color-tinta-suave);
+  cursor: not-allowed;
+}
+
+.tecla[aria-disabled="true"] .tecla-icono,
+.tecla:disabled .tecla-icono {
+  border-inline-end-style: dashed;
+  border-inline-end-color: var(--color-linea);
+  background: transparent;
+}
+
+.tecla[aria-disabled="true"] .tecla-consecuencia,
+.tecla:disabled .tecla-consecuencia { display: block; color: var(--color-tinta-suave); }
+.tecla[aria-disabled="true"]:active,
+.tecla:disabled:active { translate: none; }
+
+[data-modo="tunel"] .tecla {
+  justify-content: space-between;
+  padding: var(--espacio-2) var(--espacio-4);
+  border-block-end-width: var(--tecla-canto);
+}
+
+[data-modo="tunel"] .tecla-consecuencia { display: block; }
+[data-modo="tunel"] .tecla-accion { font-weight: var(--peso-fuerte); }
+[data-modo="tunel"] .tecla-principal { border-color: var(--color-acento-canto); }
+
+[data-modo="tunel"] .tecla-icono,
+[data-modo="tunel"] .tecla-principal .tecla-icono {
+  order: 1;
+  inline-size: auto;
+  margin: 0;
+  border: 0;
+  background: none;
+  align-self: center;
+}
+
+[data-modo="tunel"] .tecla:active {
+  translate: 0 var(--tecla-hundido);
+  border-block-end-width: 1px;
+  margin-block-end: calc(var(--tecla-canto) - 1px);
+}
+
+[data-modo="tunel"] .tecla[aria-disabled="true"],
+[data-modo="tunel"] .tecla:disabled {
+  border-block-end-width: 1px;
+  margin-block-end: calc(var(--tecla-canto) - 1px);
+}
+
+[data-modo="tunel"] .tecla[aria-disabled="true"]:active,
+[data-modo="tunel"] .tecla:disabled:active { translate: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tecla:active,
+  [data-modo="tunel"] .tecla:active { translate: none; }
+}
+
+.respuestas .tecla,
+.inspeccion .acciones .tecla,
+.cola-hoja .acciones .tecla,
+.navegar-puntos .tecla { inline-size: 100%; }
+
+.respuesta .tecla-rotulo { flex: 1; }
+.respuesta { min-block-size: var(--respuesta-alto); }
+
+.respuestas {
+  position: relative;
+  grid-auto-rows: 1fr;
+}
+
+/* Control segmentado (PULIDO-PANTALLAS): cada respuesta pinta su propia marca al elegirla. El anillo compartido
+ * absoluto de antes se salía del grupo dentro de la ficha (donde el grupo es estático) y dejaba una raya. */
+.respuesta[aria-pressed="true"] {
+  border-color: var(--color-tinta);
+  background: var(--color-superficie-alta);
+  box-shadow: inset 0 0 0 1px var(--color-tinta);
+}
+.respuesta[data-veredicto="no_cumple"][aria-pressed="true"] {
+  border-color: var(--color-bloqueado);
+  background: var(--color-bloqueado-fondo);
+  box-shadow: inset 0 0 0 1px var(--color-bloqueado);
+}
+
+.respuesta[data-veredicto="no_cumple"] .icono { color: var(--color-bloqueado); }
+.respuesta[data-veredicto="cumple"] .icono { color: var(--color-aprobado); }
+
+/* PULIDO-PANTALLAS r2 (TMP-166, P2-1): en colores forzados el fondo y la sombra desaparecen y las tres respuestas se
+ * igualaban. La elegida se rellena con el color de selección del sistema: marca persistente, distinta del anillo de
+ * foco (contorno) y visible aunque el foco salga del grupo. */
+@media (forced-colors: active) {
+  .respuesta[data-veredicto][aria-pressed="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    box-shadow: none;
+    color: HighlightText;
+  }
+  .respuesta[data-veredicto][aria-pressed="true"] :is(*, .icono) { color: HighlightText; }
+}
+
+.respuesta-marca {
+  flex: none;
+  padding: calc(var(--espacio-1) / 2) var(--espacio-2);
+  border-radius: var(--radio-pildora);
+  background: var(--color-activo-fondo);
+  color: var(--color-activo-texto);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-fuerte);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Tableta y escritorio: las tres respuestas en una fila de 44 px (segmentado); la consecuencia sigue en el nombre
+ * accesible. Las teclas de campo de 56 con la consecuencia a la vista se quedan en el teléfono. */
+@media (min-width: 721px) {
+  .inspeccion { --respuesta-alto: var(--objetivo-toque); }
+  .respuestas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espacio-2); }
+  .respuestas .tecla { padding-inline-end: var(--espacio-2); }
+  .respuestas .tecla-accion { overflow-wrap: anywhere; }
+  .respuestas .respuesta-marca { display: none; }
+  [data-modo="tunel"] .inspeccion .tecla { min-block-size: var(--objetivo-toque); padding-block: 0; }
+  /* Una tecla no disponible no se hunde: conserva su canto y no suma el píxel de margen que estiraba la fila a 45. */
+  [data-modo="tunel"] .inspeccion .tecla:is([aria-disabled="true"], :disabled) { border-block-end-width: var(--tecla-canto); margin-block-end: 0; }
+  .campo-medida input { block-size: var(--objetivo-toque); min-block-size: var(--objetivo-toque); padding-block: 0; }
+  [data-modo="tunel"] .inspeccion .tecla .tecla-consecuencia {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.aviso-campo,
+.ayuda-campo,
+.hallazgo-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.aviso-campo {
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-bloqueado);
+  border-radius: var(--radio-md);
+  background: var(--color-bloqueado-fondo);
+}
+
+.ayuda-campo { color: var(--color-tinta-suave); }
+.hallazgo-resumen { flex-wrap: nowrap; align-items: flex-start; }
+.hallazgo-resumen > span { min-inline-size: 0; }
+.hallazgo-resumen .icono { margin-block-start: var(--hallazgo-icono-desfase); color: var(--color-bloqueado); }
+
+.enlace-accion {
+  min-block-size: var(--objetivo-min);
+  padding: 0 var(--espacio-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--peso-fuerte);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.medida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-3);
+}
+
+.medida-registrada { margin: 0; font-weight: var(--peso-medio); }
+
+.campo-medida {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.campo-medida > span:first-child { color: var(--color-tinta-suave); font-size: var(--texto-etiqueta); }
+
+/* Campo numérico con su unidad dentro, a la derecha (PULIDO-PANTALLAS). */
+.campo-medida-caja { position: relative; display: block; max-inline-size: 16rem; }
+.campo-medida-caja[data-con-unidad] input { padding-inline-end: calc(var(--espacio-4) + 4ch); }
+.campo-medida-unidad {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--espacio-4);
+  display: flex;
+  align-items: center;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-titulo);
+  pointer-events: none;
+}
+.punto-unidad { color: var(--color-tinta-suave); font-weight: var(--peso-medio); white-space: nowrap; }
+
+.campo-medida input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  /* v4 baja el botón principal de Túnel a 56; el campo de medida conserva el objetivo de 64 para guantes (TMP-52). */
+  min-block-size: max(var(--boton-alto-principal), var(--objetivo-principal));
+  padding: var(--espacio-2) var(--espacio-4);
+  border: 1px solid var(--color-linea-control); /* frontera de 3:1 (V4-SISTEMA P1-4) */
+  border-block-end-width: var(--tecla-canto);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: var(--peso-fuerte) var(--texto-encabezado) / 1 var(--fuente-dato);
+  font-variant-numeric: tabular-nums;
+}
+
+.juicio-medida {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.juicio-medida[data-juicio="cumple"] { color: var(--color-tinta); }
+.juicio-medida[data-juicio="no_cumple"] { color: var(--color-tinta); font-weight: var(--peso-fuerte); }
+
+.severidad-fija {
+  margin: 0;
+  font-weight: var(--peso-medio);
+}
+
+.envio-resumen {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.panel-campo {
+  display: grid;
+  gap: var(--espacio-4);
+  padding-block-start: var(--espacio-4);
+  border-block-start: 1px solid var(--color-linea-suave);
+}
+
+.panel-campo h3 { font-size: var(--texto-titulo); }
+.panel-campo > p { margin: 0; }
+
+.severidad {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.severidad > span { font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+
+.severidad [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hueco-objetivos);
+}
+
+.severidad [role="radio"] {
+  min-block-size: var(--objetivo-min);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
+.severidad [role="radio"][aria-checked="true"] {
+  border-color: var(--color-tinta);
+  background: var(--color-superficie-alta);
+  box-shadow: inset 0 0 0 1px var(--color-tinta);
+  font-weight: var(--peso-fuerte);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.boton-foto { inline-size: 100%; min-block-size: max(var(--boton-alto-principal), var(--objetivo-principal)); border-color: var(--color-tinta); }
+.boton-foto .tecla-icono { inline-size: calc(var(--boton-tesela) - 2px); }
+
+.solo-lector {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.foto-previa {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+}
+
+.foto-previa img {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 40dvh;
+  block-size: auto;
+  object-fit: contain;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-alta);
+}
+
+.foto-previa figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-3);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.campo-texto {
+  display: grid;
+  gap: var(--espacio-2);
+}
+
+.campo-texto > span { font-size: var(--texto-etiqueta); color: var(--color-tinta-suave); }
+
+.campo-texto textarea {
+  min-block-size: calc(var(--objetivo-min) * 1.75);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font: inherit;
+  resize: vertical;
+}
+
+.inspeccion .acciones,
+.cola-hoja .acciones {
+  display: grid;
+  gap: var(--hueco-objetivos);
+}
+
+.recibo {
+  display: grid;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  animation: recibo-aparece var(--mov-rapido) both;
+}
+
+.recibo[data-recibido] {
+  border-color: var(--color-aprobado);
+  background: var(--color-aprobado-fondo);
+}
+
+.recibo[data-recibido] .recibo-sello { animation: recibo-sello var(--mov-sello) both; }
+
+.recibo-sello,
+.recibo-detalle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-1) var(--espacio-2);
+  margin: 0;
+}
+
+.recibo-sello .icono { color: var(--color-pendiente); }
+.recibo[data-recibido] .recibo-sello .icono { color: var(--color-aprobado); }
+
+.recibo-detalle {
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+@keyframes recibo-aparece {
+  from { opacity: 0; transform: translateY(var(--espacio-1)); }
+}
+
+@keyframes recibo-sello {
+  from { opacity: 0; transform: scale(0.94); }
+}
+
+.navegar-puntos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--hueco-objetivos);
+}
+
+.resumen p { margin: 0; max-inline-size: var(--medida-lectura); }
+
+.cola-fondo { background: var(--velo, color-mix(in srgb, var(--color-sobre-acento) 45%, transparent)); }
+
+.cola-hoja {
+  display: grid;
+  gap: var(--espacio-4);
+  inline-size: min(100%, var(--columna-campo));
+  max-block-size: 85dvh;
+  margin-inline: auto;
+  padding: var(--espacio-5) var(--espacio-4) calc(var(--espacio-5) + env(safe-area-inset-bottom));
+  border-radius: var(--radio-xl, var(--radio-lg)) var(--radio-xl, var(--radio-lg)) 0 0;
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-cuerpo);
+  box-shadow: var(--sombra-flotante);
+}
+
+.cola-hoja:focus-visible { outline: var(--borde-foco) solid var(--color-foco); }
+
+.cola-cabecera { display: grid; gap: var(--espacio-2); }
+.cola-cabecera h2 { font-size: var(--texto-titulo); }
+.cola-cabecera p { margin: 0; color: var(--color-tinta-suave); }
+
+.cola-lista {
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.cola-lista ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cola-lista li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--espacio-1) / 2) var(--espacio-3);
+  padding-block: var(--espacio-3);
+  border-block-end: 1px solid var(--color-linea-suave);
+}
+
+.cola-estado {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+.cola-lista li[data-recibido] .cola-estado .icono { color: var(--color-aprobado); }
+.cola-lista li:not([data-recibido]) .cola-estado .icono { color: var(--color-pendiente); }
+
+.credito {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+@media (max-width: 600px) {
+  .inspeccion { gap: var(--espacio-4); padding-block-start: var(--espacio-3); }
+  .inspeccion-barra { gap: var(--espacio-1); }
+  .inspeccion-condiciones .indicador-red { margin-inline-start: 0; }
+  .inspeccion h1 { font-size: var(--texto-encabezado); }
+  .inspeccion h1 .dato { font-size: var(--texto-etiqueta); }
+  .contexto-descripcion { display: none; }
+  .marca-condicion { padding-block: 0; }
+  .criterio { padding: var(--espacio-2) var(--espacio-3); }
+  .punto { gap: var(--espacio-3); }
+  .punto h2 { font-size: var(--texto-titulo); }
+  .navegar-puntos { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 360px) {
+  .severidad [role="radiogroup"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Franja de la acción del punto en Túnel móvil (TMP-52 P1-4): la acción queda en la zona del pulgar
+   al abrir el punto; el rango sigue junto a la pregunta. `display: contents` deja que la franja se
+   pegue dentro del punto entero y no solo del bloque de la medida. */
+@media (max-width: 600px) {
+  [data-modo="tunel"] .medida { display: contents; }
+  [data-modo="tunel"] .punto {
+    --relleno-franja: var(--espacio-2);
+    /* La tecla incluye acción y consecuencia. A texto ampliado ambas pueden ocupar varias líneas. */
+    --reserva-accion: calc(max(var(--boton-alto-principal),
+      1.2 * (2 * var(--boton-texto) + 4 * var(--texto-etiqueta))
+        + 2 * var(--espacio-2) + var(--tecla-canto) + 1px)
+      + 2 * var(--relleno-franja) + var(--borde-foco));
+  }
+  [data-modo="tunel"] .punto .accion-fija {
+    position: sticky;
+    inset-block-end: var(--dock-reserva); /* encima del dock flotante de la carcasa v2 */
+    z-index: 1;
+    padding-block: var(--relleno-franja);
+    background: var(--color-fondo);
+    box-shadow: 0 calc(-1 * var(--espacio-2)) var(--espacio-3) var(--color-fondo);
+  }
+  /* El documento ya reserva el dock en scroll-padding. Aquí se añade el alto de la franja y el anillo. */
+  [data-modo="tunel"] .punto:has(.accion-fija) :is(input, textarea, [tabindex="-1"]) {
+    scroll-margin-block-end: var(--reserva-accion);
+  }
+}
+
+/* Túnel a poca altura (TMP-52 P1-4): la cabecera de la inspección se aprieta para que el título del punto, su
+   criterio y la franja de la acción entren juntos en la primera vista a 320 × 640, por encima del dock. */
+@media (max-width: 600px) and (max-height: 700px) {
+  [data-modo="tunel"] .inspeccion { gap: var(--espacio-2); padding-block-start: var(--espacio-2); }
+  [data-modo="tunel"] .inspeccion-barra { gap: 0; }
+  [data-modo="tunel"] .inspeccion-avance { gap: var(--espacio-1); }
+  [data-modo="tunel"] .punto { gap: var(--espacio-1); }
+}
+
+@media (max-width: 600px) and (min-height: 700px) {
+  [data-modo="tunel"] .punto > .respuestas {
+    position: sticky;
+    inset-block-end: var(--dock-reserva);
+    z-index: 1;
+    padding-block: var(--espacio-2);
+    background: var(--color-fondo);
+    box-shadow: 0 calc(-1 * var(--espacio-2)) var(--espacio-3) var(--color-fondo);
+  }
+  [data-modo="tunel"] .punto:has(> .respuestas) :is(input, textarea, [tabindex="-1"]) {
+    scroll-margin-block-end: calc(3 * var(--respuesta-alto) + 2 * var(--hueco-objetivos) + 2 * var(--relleno-franja) + var(--borde-foco));
+  }
+}
+
+/* Regla del instrumento para las medidas: banda del plan y aguja que sigue lo que se escribe. */
+.regla {
+  display: grid;
+  gap: var(--espacio-1);
+  padding-block: var(--espacio-2);
+  overflow-x: clip;
+}
+
+.regla-pista {
+  position: relative;
+  block-size: var(--espacio-6);
+  border-block-end: var(--borde-foco) solid var(--color-linea);
+}
+
+.regla-banda {
+  position: absolute;
+  inset-block: var(--espacio-2) 0;
+  border: 1px solid var(--color-aprobado);
+  border-block-end: 0;
+  border-start-start-radius: var(--radio-sm);
+  border-start-end-radius: var(--radio-sm);
+  background: var(--color-aprobado-fondo);
+}
+
+.regla-cursor {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate var(--mov-detalle, var(--mov-rapido)), opacity var(--mov-rapido);
+}
+
+.regla-cursor[data-visible] { opacity: 1; }
+
+.regla-aguja {
+  position: absolute;
+  inset-block: 0 calc(-1 * var(--espacio-2));
+  inset-inline-start: calc(-1 * var(--borde-foco) / 2);
+  inline-size: var(--borde-foco);
+  border-radius: var(--radio-sm);
+  background: var(--color-tinta);
+}
+
+.regla[data-juicio="no_cumple"] .regla-aguja { background: var(--color-bloqueado); }
+
+/* Dos mitades iguales: el centro de cada una cae en el 25 y el 75 %, donde empieza y acaba la banda. Con los límites
+   largos del plan (22 decimales), cada marca se parte dentro de su mitad y no se solapa (P1-1 de r2, TMP-166). */
+.regla-marcas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-dato, var(--texto-etiqueta));
+  text-align: center;
+}
+
+.regla-marcas > span {
+  min-inline-size: 0;
+  padding-inline: var(--espacio-1);
+  overflow-wrap: anywhere;
+}
+
+.regla-marcas[data-unica] > span { grid-column: 1 / -1; }
+
+/* Cambio de punto con View Transition (secuencia ordenada). Solo actúa en estas transiciones:
+   la raíz queda viva y pulsable para no congelar la pantalla mientras entra el punto. */
+:root:active-view-transition-type(punto-adelante, punto-atras)::view-transition { pointer-events: none; }
+:root:active-view-transition-type(punto-adelante, punto-atras)::view-transition-old(root) { display: none; }
+:root:active-view-transition-type(punto-adelante, punto-atras)::view-transition-new(root) { animation: none; }
+
+@keyframes punto-entra {
+  from { opacity: 0; translate: var(--punto-desde) 0; }
+}
+
+@keyframes punto-sale {
+  to { opacity: 0; translate: var(--punto-hacia) 0; }
+}
+
+::view-transition-group(.punto-entra-adelante),
+::view-transition-group(.punto-entra-atras),
+::view-transition-group(.punto-sale-adelante),
+::view-transition-group(.punto-sale-atras) { animation: none; }
+
+::view-transition-new(.punto-entra-adelante),
+::view-transition-new(.punto-entra-atras) {
+  --punto-desde: var(--mov-detalle-desplazamiento, var(--espacio-5));
+  animation: punto-entra var(--mov-detalle, var(--mov-rapido)) both;
+}
+
+::view-transition-new(.punto-entra-atras) { --punto-desde: calc(-1 * var(--mov-detalle-desplazamiento, var(--espacio-5))); }
+
+::view-transition-old(.punto-sale-adelante),
+::view-transition-old(.punto-sale-atras) {
+  --punto-hacia: calc(-1 * var(--mov-detalle-desplazamiento-salida, var(--espacio-4)));
+  animation: punto-sale var(--mov-detalle-salida, var(--mov-rapido)) both;
+}
+
+::view-transition-old(.punto-sale-atras) { --punto-hacia: var(--mov-detalle-desplazamiento-salida, var(--espacio-4)); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.punto-entra-adelante),
+  ::view-transition-new(.punto-entra-atras) { --punto-desde: 0px; }
+  ::view-transition-old(.punto-sale-adelante),
+  ::view-transition-old(.punto-sale-atras) { --punto-hacia: 0px; }
+}
+
+/* TMP-52: respuesta ajena con su autor (P1-2) y borrador que solo vive en este teléfono (P2-3). */
+.antecedente,
+.borrador-local {
+  margin: 0;
+  color: var(--color-tinta-suave);
+  font-size: var(--texto-etiqueta);
+}
+
+[data-modo="tunel"] .inspeccion-condiciones .indicador-red {
+  min-block-size: var(--objetivo-min);
+}
+
+.inspeccion :is([role="status"], [role="alert"]):empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Campo y Túnel (ADR 0010): toda tecla mide al menos 56 px, también las secundarias sin consecuencia
+ * («Volver al punto», «Revisar puntos»), que heredaban --boton-alto (48). FICHA-FIX r2, TMP-96. */
+[data-modo="tunel"] .inspeccion .tecla { min-block-size: max(var(--boton-alto), var(--objetivo-min)); }
