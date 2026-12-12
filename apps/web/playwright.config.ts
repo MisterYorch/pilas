@@ -6,6 +6,8 @@ const baseURL = `http://127.0.0.1:${webPort}`;
 
 export default defineConfig({
   testDir: './test-e2e',
+  // En CI se repite una prueba fallida hasta dos veces; el informe la marca como inestable.
+  retries: process.env.CI ? 2 : 0,
   use: { baseURL, ...devices['Desktop Chrome'] },
   webServer: [
     {
