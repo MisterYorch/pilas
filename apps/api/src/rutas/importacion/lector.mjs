@@ -1,8 +1,12 @@
 import { registerHooks } from 'node:module';
 
 const modulosRed = new Set(['dgram', 'dns', 'dns/promises', 'http', 'http2', 'https', 'net', 'tls', 'undici']);
-Object.defineProperty(globalThis, 'fetch', { value: undefined });
-Object.defineProperty(globalThis, 'WebSocket', { value: undefined });
+// Se borra antes de redefinir: desde Node 22.23, leer o redefinir estos globales carga undici,
+// que compila WebAssembly y falla con --no-expose-wasm. PDF.js solo toca Response.prototype al cargar.
+for (const nombre of ['fetch', 'WebSocket', 'Response']) {
+  delete globalThis[nombre];
+  Object.defineProperty(globalThis, nombre, { value: nombre === 'Response' ? class Response {} : undefined });
+}
 const moduloLibro = '@compufest/dominio/importacion/lector';
 const urlLibro = import.meta.resolve(moduloLibro);
 
