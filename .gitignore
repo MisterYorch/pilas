@@ -31,6 +31,7 @@ test-results/
 *.7z
 *.csv
 *.xlsx
+!fixtures/sinteticos/**/*.xlsx
 *.xls
 
 # Herramientas de los agentes del equipo: viven en cada máquina, no en el repositorio del producto.
