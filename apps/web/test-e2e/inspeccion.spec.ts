@@ -226,7 +226,8 @@ test('inspección en Modo Túnel sin red: recibo en el teléfono, cola y acuse d
   await punto.getByRole('button', { name: /^Cumple\b/ }).click();
   await expect(pildora).toHaveText('Con red · al día');
   await expect(page.getByRole('status').filter({ hasText: 'Recibido en el servidor' })).toBeVisible();
-  expect(recibidos).toHaveLength(5);
+  // La cola puede enviar el último evento justo después de que la píldora diga «al día».
+  await expect.poll(() => recibidos.length).toBe(5);
   expect(rechazos).toEqual([]);
 });
 
